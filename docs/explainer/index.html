@@ -1,0 +1,1362 @@
+<meta charset="utf-8">
+<title>Brain Tumour CNN Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a sticky "learning path" rail beside one reading column of numbered building blocks; the rail becomes a top strip on phones. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --sunk: #e9edf1;
+  --ink: #15212c;
+  --muted: #566676;
+  --line: #d6dee6;
+  --accent: #0b7480;      /* signal: the pipeline, things that work */
+  --accent-soft: #d5eef0;
+  --hot: #c0471a;         /* attention: leakage, shortcuts, failures */
+  --hot-soft: #f8e1d6;
+  --good: #1d7a3e;
+  --warn: #9a6200;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c131a; --surface: #131d26; --sunk: #0f1820; --ink: #e4ebf1; --muted: #96a6b5; --line: #24323f;
+    --accent: #47c3cc; --accent-soft: #123a40; --hot: #ff8a57; --hot-soft: #3d2216; --good: #5bd88a; --warn: #f2bd4b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c131a; --surface: #131d26; --sunk: #0f1820; --ink: #e4ebf1; --muted: #96a6b5; --line: #24323f;
+  --accent: #47c3cc; --accent-soft: #123a40; --hot: #ff8a57; --hot-soft: #3d2216; --good: #5bd88a; --warn: #f2bd4b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  background: var(--bg); color: var(--ink); font: 15.5px/1.65 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem); font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: .86em; }
+code { background: var(--sunk); padding: .08em .35em; border-radius: 4px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+figure { margin: 0; }
+figcaption { color: var(--muted); font-size: .86rem; margin-top: .5rem; }
+.num-tab { font-variant-numeric: tabular-nums; }
+
+/* ---------- shell ---------- */
+.shell { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 3rem; }
+.rail { position: sticky; top: env(safe-area-inset-top, 0px); align-self: start; padding-block: 1.5rem; max-height: 100vh; overflow-y: auto; display: grid; gap: 1.1rem; }
+.rail-title { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; }
+.rail nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.rail nav a { display: grid; grid-template-columns: 1.7rem 1fr auto; gap: .4rem; align-items: center; text-decoration: none; color: var(--muted); padding: .3rem .45rem; border-radius: 6px; font-size: .9rem; }
+.rail nav a:hover { background: var(--sunk); color: var(--ink); }
+.rail nav a .n { font-family: var(--font-mono); font-size: .75rem; }
+.rail nav a .tick { width: .9rem; height: .9rem; border-radius: 50%; border: 1.5px solid var(--line); }
+.rail nav a.understood .tick { background: var(--accent); border-color: var(--accent); }
+.rail nav a.weak .tick { border-color: var(--hot); }
+.rail nav a.current { color: var(--ink); background: var(--sunk); }
+.meter { height: 6px; background: var(--sunk); border-radius: 99px; overflow: hidden; }
+.meter > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+.rail small { color: var(--muted); font-size: .8rem; }
+.depth { display: grid; grid-template-columns: 1fr 1fr; background: var(--sunk); border-radius: 8px; padding: 3px; gap: 3px; }
+.depth button { border: 0; background: transparent; padding: .35rem .5rem; border-radius: 6px; cursor: pointer; font-size: .85rem; color: var(--muted); }
+.depth button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .12); font-weight: 600; }
+.weak-list { display: grid; gap: .3rem; font-size: .85rem; }
+.weak-list a { color: var(--hot); }
+
+main { min-width: 0; display: grid; gap: 4.5rem; padding-block: 2rem 0; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .rail { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; max-height: none; background: var(--bg); padding-block: .6rem; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  .rail-title, .rail .weak-wrap, .rail .rail-note { display: none; }
+  .rail nav ol { display: flex; overflow-x: auto; gap: .2rem; padding-bottom: .2rem; }
+  .rail nav a { grid-template-columns: auto auto; white-space: nowrap; }
+  .rail nav a .label { display: none; }
+  main { gap: 3.5rem; }
+}
+
+/* ---------- hero ---------- */
+.hero { display: grid; gap: 1.4rem; padding-top: 1rem; }
+.kicker { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.hero h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem); font-weight: 700; letter-spacing: -.01em; }
+.hero .lead { font-size: 1.12rem; max-width: 62ch; color: var(--ink); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; }
+.stat { border-top: 2px solid var(--line); padding-top: .55rem; }
+.stat b { display: block; font-family: var(--font-display); font-size: 1.65rem; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .86rem; }
+.stat.hot b { color: var(--hot); }
+.flow-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
+.flow-wrap svg { width: 100%; min-width: 640px; height: auto; display: block; }
+.flow-dot { fill: var(--accent); animation: travel 7s linear infinite; }
+.flow-dot.d2 { animation-delay: -2.3s; } .flow-dot.d3 { animation-delay: -4.6s; }
+@keyframes travel { from { transform: translateX(0); opacity: 0; } 4% { opacity: 1; } 96% { opacity: 1; } to { transform: translateX(860px); opacity: 0; } }
+
+.status { display: grid; gap: .5rem; }
+.status-row { display: grid; grid-template-columns: 7.2rem 1fr; gap: .8rem; align-items: baseline; font-size: .93rem; }
+.chip { display: inline-flex; align-items: center; gap: .35rem; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; padding: .15rem .55rem; border-radius: 99px; white-space: nowrap; justify-self: start; }
+.chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+.chip.done { color: var(--good); background: color-mix(in srgb, var(--good) 13%, transparent); }
+.chip.live { color: var(--warn); background: color-mix(in srgb, var(--warn) 15%, transparent); }
+.chip.live::before { animation: pulse 1.6s ease-in-out infinite; }
+.chip.dead { color: var(--hot); background: var(--hot-soft); }
+@keyframes pulse { 50% { opacity: .25; } }
+
+/* ---------- building blocks ---------- */
+.block { display: grid; gap: 1.25rem; scroll-margin-top: 1.5rem; }
+@media (max-width: 900px) { .block { scroll-margin-top: 4.5rem; } }
+.block-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .9rem; align-items: start; }
+.block-num { font-family: var(--font-mono); font-size: .85rem; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 8px; padding: .2rem .45rem; margin-top: .3rem; }
+.eyebrow { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: .25rem; }
+.mini { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: .25rem .55rem; font-size: .78rem; cursor: pointer; color: var(--muted); white-space: nowrap; }
+.mini:hover { color: var(--ink); border-color: var(--muted); }
+.prose { display: grid; gap: .85rem; max-width: 68ch; }
+.prose ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+.big-idea { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; font-size: 1.04rem; max-width: 66ch; }
+.big-idea.hot { border-color: var(--hot); }
+
+.block[data-depth="simple"] .deep-only { display: none; }
+.block[data-depth="deep"] .simple-only { display: none; }
+.deep-only { border-left: 2px dashed var(--line); padding-left: .9rem; }
+.deep-only::before { content: "Technical"; display: block; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; display: grid; gap: .9rem; min-width: 0; }
+.panel-title { font-weight: 600; font-size: .95rem; display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; align-items: baseline; }
+.panel-title small { color: var(--muted); font-weight: 400; }
+.diagram { overflow-x: auto; }
+.diagram svg { width: 100%; height: auto; display: block; color: var(--ink); }
+.diagram.wide svg { min-width: 620px; }
+svg text { font-family: var(--font-body); }
+.s-box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.s-box.accent { stroke: var(--accent); fill: var(--accent-soft); }
+.s-box.hot { stroke: var(--hot); fill: var(--hot-soft); }
+.s-box.sunk { fill: var(--sunk); }
+.s-line { stroke: currentColor; stroke-width: 1.5; fill: none; opacity: .75; }
+.s-line.accent { stroke: var(--accent); opacity: 1; }
+.s-line.hot { stroke: var(--hot); opacity: 1; stroke-dasharray: 5 4; }
+.s-t { fill: currentColor; font-size: 13px; }
+.s-t.b { font-weight: 600; }
+.s-t.sm { font-size: 11px; fill: var(--muted); }
+.s-t.hot { fill: var(--hot); }
+.s-t.acc { fill: var(--accent); }
+.s-t.mono { font-family: var(--font-mono); font-size: 11.5px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; }
+.class-card { display: grid; gap: .45rem; }
+.class-card img { border-radius: 8px; aspect-ratio: 1; object-fit: cover; width: 100%; background: #000; }
+.class-card b { font-family: var(--font-display); }
+.class-card span { color: var(--muted); font-size: .86rem; line-height: 1.45; }
+
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+td.r, th.r { text-align: right; }
+.table-wrap { overflow-x: auto; }
+tr.hot td { color: var(--hot); }
+
+/* glossary terms */
+.term { border: 0; background: none; padding: 0; cursor: help; border-bottom: 1.5px dotted var(--accent); color: inherit; }
+.gloss-pop { position: absolute; z-index: 30; max-width: min(320px, calc(100vw - 32px)); background: var(--ink); color: var(--bg); padding: .7rem .85rem; border-radius: 8px; font-size: .88rem; line-height: 1.5; box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
+.gloss-pop b { display: block; margin-bottom: .15rem; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: .42rem .8rem; border-radius: 7px; cursor: pointer; font-size: .88rem; }
+.btn:hover { border-color: var(--accent); }
+.btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+input[type="range"] { accent-color: var(--accent); width: 100%; }
+.readout { font-family: var(--font-mono); font-size: .86rem; color: var(--muted); }
+.readout b { color: var(--ink); }
+
+/* dHash demo */
+.hash-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; align-items: start; }
+.hash-demo canvas { width: 100%; height: auto; border-radius: 6px; background: #000; image-rendering: pixelated; display: block; }
+.hash-demo .cap { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+.verdict { font-size: 1rem; padding: .6rem .8rem; border-radius: 8px; background: var(--sunk); }
+.verdict b { font-family: var(--font-display); font-size: 1.3rem; }
+
+/* split demo */
+.buckets { display: grid; grid-template-columns: 2fr 1fr; gap: .8rem; }
+.bucket { border: 1px dashed var(--line); border-radius: 8px; padding: .6rem; min-height: 96px; }
+.bucket h4 { margin: 0 0 .45rem; font-size: .78rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.dots { display: flex; flex-wrap: wrap; gap: 5px; }
+.dot { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; font: 600 .7rem var(--font-mono); color: #fff; transition: transform .35s; }
+.dot.leak { outline: 2.5px solid var(--hot); outline-offset: 1px; }
+
+/* conv demo */
+.conv { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; align-items: start; }
+.cgrid { display: grid; gap: 2px; }
+.cell { aspect-ratio: 1; border-radius: 2px; display: grid; place-items: center; font: .62rem var(--font-mono); color: var(--muted); }
+.cell.win { outline: 2px solid var(--hot); outline-offset: -1px; z-index: 1; }
+.kgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; max-width: 150px; }
+.kcell { aspect-ratio: 1; display: grid; place-items: center; font: 600 .85rem var(--font-mono); background: var(--sunk); border-radius: 4px; }
+.math { font-family: var(--font-mono); font-size: .82rem; color: var(--muted); }
+
+/* training loop */
+.loop-node { transition: fill .3s, stroke .3s; }
+.loop-node.on { fill: var(--accent-soft); stroke: var(--accent); }
+.code-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+pre { margin: 0; background: var(--sunk); border-radius: 8px; padding: .8rem; overflow-x: auto; font: .8rem/1.55 var(--font-mono); }
+pre .hl { background: var(--hot-soft); color: var(--hot); }
+pre .cm { color: var(--muted); }
+
+/* confusion matrix */
+.cm { display: grid; grid-template-columns: 6.2rem repeat(4, minmax(0, 1fr)); gap: 3px; font-variant-numeric: tabular-nums; }
+.cm div { padding: .45rem .3rem; text-align: center; border-radius: 4px; font-size: .86rem; }
+.cm .h { font-size: .72rem; color: var(--muted); font-family: var(--font-mono); }
+.cm .v { background: var(--sunk); }
+.cm .v.tp { background: var(--good); color: var(--bg); font-weight: 600; }
+.cm .v.fn { background: var(--hot); color: var(--bg); }
+.cm .v.fp { background: var(--warn); color: var(--bg); }
+.cm .v.tn { background: var(--accent-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .8rem; color: var(--muted); }
+.legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; vertical-align: -.1rem; margin-right: .3rem; }
+
+/* bars */
+.bars { display: grid; gap: .55rem; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) 4.2rem; gap: .7rem; align-items: center; font-size: .88rem; }
+.bar-track { height: 14px; background: var(--sunk); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+.bar-fill.hot { background: var(--hot); }
+.bar-row .val { text-align: right; font-family: var(--font-mono); font-size: .82rem; }
+@media (max-width: 560px) { .bar-row { grid-template-columns: minmax(0, 1fr) 4rem; } .bar-row .bar-track { grid-column: 1 / -1; grid-row: 2; } }
+
+/* quiz */
+.quiz { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; display: grid; gap: .65rem; background: var(--surface); }
+.quiz .q { font-weight: 600; }
+.quiz .q::before { content: "Check yourself"; display: block; font: 500 .7rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .25rem; }
+.opt { text-align: left; border: 1px solid var(--line); background: var(--bg); padding: .5rem .75rem; border-radius: 7px; cursor: pointer; font-size: .92rem; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--bg)); }
+.opt.wrong { border-color: var(--hot); background: var(--hot-soft); }
+.fb { font-size: .92rem; padding: .6rem .8rem; border-radius: 7px; background: var(--sunk); display: grid; gap: .4rem; }
+.why-right, .why-wrong { display: none; }
+.block-foot { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.got-it { border: 1.5px solid var(--accent); color: var(--accent); background: transparent; padding: .45rem .9rem; border-radius: 99px; cursor: pointer; font-size: .88rem; font-weight: 600; }
+.got-it[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+.repo { font: .82rem/1.75 var(--font-mono); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; overflow-x: auto; white-space: pre; }
+.repo .d { color: var(--muted); }
+.repo .f { color: var(--accent); }
+
+footer { color: var(--muted); font-size: .82rem; border-top: 1px solid var(--line); padding-top: 1.2rem; display: grid; gap: .4rem; max-width: 72ch; }
+</style>
+
+<div class="shell">
+  <aside class="rail" aria-label="Learning path">
+    <div class="rail-title">Learning path</div>
+    <div class="depth" role="group" aria-label="Explanation depth">
+      <button type="button" data-set-depth="simple" aria-pressed="true">Simple</button>
+      <button type="button" data-set-depth="deep" aria-pressed="false">Technical</button>
+    </div>
+    <nav><ol id="rail-list"></ol></nav>
+    <div>
+      <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+      <small id="progress-text">0 of 12 blocks understood</small>
+    </div>
+    <div class="weak-wrap" id="weak-wrap" hidden>
+      <small>Worth another look</small>
+      <div class="weak-list" id="weak-list"></div>
+    </div>
+    <small class="rail-note">Progress and answers stay in this browser only.</small>
+  </aside>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <header class="hero" id="top">
+      <p class="kicker">Project explainer · brain-tumor-classification</p>
+      <h1>How our brain tumour classifier was built, block by block</h1>
+      <p class="lead">We trained a CNN to sort brain MRI slices into glioma, meningioma, pituitary tumour or no tumour. It scored 96% on held-out images, and then we proved that part of that score came from a shortcut. This page walks through every step: the data, the clean-up, the model, the discovery and the fix.</p>
+      <div class="stats">
+        <div class="stat"><b>7,200 → 6,070</b><span>images after removing copies and bad labels</span></div>
+        <div class="stat"><b>1.17M</b><span>parameters in our CNN, trained from scratch</span></div>
+        <div class="stat"><b>96.1%</b><span>validation accuracy of model v1</span></div>
+        <div class="stat hot"><b>39%</b><span>of tumours missed on images not sized 512×512</span></div>
+      </div>
+      <figure class="flow-wrap">
+        <svg viewBox="0 -18 900 146" role="img" aria-label="The pipeline: Kaggle images are audited, cleaned and split, used to train the CNN, checked for shortcuts, and served by an API and web app.">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+          <line x1="20" y1="64" x2="880" y2="64" class="s-line" stroke-dasharray="2 6"/>
+          <g class="s-t">
+            <rect class="s-box" x="10" y="34" width="104" height="60" rx="8"/><text x="62" y="60" text-anchor="middle" class="s-t b">Kaggle v2</text><text x="62" y="78" text-anchor="middle" class="s-t sm">7,200 images</text>
+            <rect class="s-box hot" x="138" y="34" width="104" height="60" rx="8"/><text x="190" y="60" text-anchor="middle" class="s-t b">Audit</text><text x="190" y="78" text-anchor="middle" class="s-t sm">copies, bad labels</text>
+            <rect class="s-box" x="266" y="34" width="104" height="60" rx="8"/><text x="318" y="60" text-anchor="middle" class="s-t b">Clean + split</text><text x="318" y="78" text-anchor="middle" class="s-t sm">6,070 · by group</text>
+            <rect class="s-box accent" x="394" y="34" width="104" height="60" rx="8"/><text x="446" y="60" text-anchor="middle" class="s-t b">Train CNN</text><text x="446" y="78" text-anchor="middle" class="s-t sm">Kaggle GPU</text>
+            <rect class="s-box" x="522" y="34" width="104" height="60" rx="8"/><text x="574" y="60" text-anchor="middle" class="s-t b">Evaluate</text><text x="574" y="78" text-anchor="middle" class="s-t sm">96.1% val acc</text>
+            <rect class="s-box hot" x="650" y="34" width="104" height="60" rx="8"/><text x="702" y="60" text-anchor="middle" class="s-t b">Shortcut test</text><text x="702" y="78" text-anchor="middle" class="s-t sm">3 checks</text>
+            <rect class="s-box accent" x="778" y="34" width="104" height="60" rx="8"/><text x="830" y="60" text-anchor="middle" class="s-t b">API + app</text><text x="830" y="78" text-anchor="middle" class="s-t sm">FastAPI · Streamlit</text>
+          </g>
+          <path d="M702 34 C 702 8, 446 8, 446 30" class="s-line hot" marker-end="url(#ah)"/>
+          <text x="574" y="-4" text-anchor="middle" class="s-t sm hot">found a shortcut → fix v2, retrain</text>
+          <circle class="flow-dot" cx="20" cy="112" r="4"/><circle class="flow-dot d2" cx="20" cy="112" r="4"/><circle class="flow-dot d3" cx="20" cy="112" r="4"/>
+        </svg>
+        <figcaption>The whole project on one line. Orange marks where we found problems; the loop back is the fix now in training.</figcaption>
+      </figure>
+      <div class="panel">
+        <div class="panel-title">Where the project stands <small>Living page: updated as work lands</small></div>
+        <div class="status">
+          <div class="status-row"><span class="chip done">Done</span><span>Dataset audit, cleaning, leakage-aware splits</span></div>
+          <div class="status-row"><span class="chip done">Done</span><span>Custom CNN v1 trained on a Kaggle GPU, 96.1% validation accuracy</span></div>
+          <div class="status-row"><span class="chip done">Done</span><span>Shortcut measured three ways and written up</span></div>
+          <div class="status-row"><span class="chip done">Done</span><span>Inference API and web app serving v1, with warnings</span></div>
+          <div class="status-row"><span class="chip dead">Dead end</span><span>Three "external" datasets checked: all contain our training images</span></div>
+          <div class="status-row"><span class="chip live">Training</span><span>Fix v2a (head crop) trained; v2b (crop + style augmentation) training now</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= 1. PROBLEM ================= -->
+    <section class="block" id="problem" data-title="The problem">
+      <div class="block-head"><span class="block-num">01</span><div><p class="eyebrow">What we're asking the computer</p><h2>One slice in, one of four answers out</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose">
+        <p>An MRI scanner takes many thin pictures ("slices") through the head. Our model looks at <b>one slice at a time</b> and picks one of four answers. That's called <button class="term" data-term="classification">classification</button>. Three answers are tumour types and one is "no tumour", so the same model also does <b>detection</b>: anything except "no tumour" means it thinks a tumour is there.</p>
+      </div>
+      <div class="grid-4">
+        <div class="class-card"><img src="assets/ex_glioma.jpg" alt="MRI slice labelled glioma" loading="lazy"><b>Glioma</b><span>Grows from the brain's own support (glial) cells, inside the brain tissue.</span></div>
+        <div class="class-card"><img src="assets/ex_meningioma.jpg" alt="MRI slice labelled meningioma" loading="lazy"><b>Meningioma</b><span>Grows from the meninges, the membranes wrapping the brain; often at the edge.</span></div>
+        <div class="class-card"><img src="assets/ex_pituitary.jpg" alt="MRI slice labelled pituitary tumour" loading="lazy"><b>Pituitary</b><span>Grows at the pituitary gland, a small gland at the base of the brain.</span></div>
+        <div class="class-card"><img src="assets/ex_no_tumor.jpg" alt="MRI slice labelled no tumour" loading="lazy"><b>No tumour</b><span>A slice with no visible tumour.</span></div>
+      </div>
+      <p class="big-idea">Two different mistakes matter differently. Calling a tumour "no tumour" (a missed tumour) is worse than mixing up two tumour types, so we always measure missed tumours on their own.</p>
+      <div class="deep-only prose">
+        <p>Formally: a 4-way softmax classifier over single 2-D grayscale slices, <code>f: ℝ<sup>1×224×224</sup> → Δ<sup>3</sup></code>. Detection is derived: tumour probability = 1 − P(no_tumor). We report <b>tumour-detection sensitivity</b> (share of tumour slices not predicted as no_tumor) separately from per-class recall, because the clinical cost of a false negative is asymmetric. The system is a research prototype trained on one public dataset; nothing here is clinically validated.</p>
+      </div>
+      <div class="quiz" data-quiz="problem" data-answer="1">
+        <p class="q">The model says "meningioma" for a glioma image. Which kind of error is that?</p>
+        <button class="opt" type="button">A missed tumour</button>
+        <button class="opt" type="button">A wrong tumour type, but the tumour was still detected</button>
+        <button class="opt" type="button">A false alarm</button>
+        <div class="why-right">Right. It still said "tumour", so detection worked; only the type was wrong. A missed tumour is when it says "no tumour".</div>
+        <div class="why-wrong">Not quite. Any answer other than "no tumour" means the model detected a tumour. Here it found one but named the wrong type. A <b>missed</b> tumour is only when it answers "no tumour".</div>
+        <p class="fb" hidden></p>
+      </div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= 2. DATA ================= -->
+    <section class="block" id="data" data-title="The data">
+      <div class="block-head"><span class="block-num">02</span><div><p class="eyebrow">The raw material</p><h2>One Kaggle dataset, stitched from three older ones</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose">
+        <p>We trained on the <b>"Brain Tumor MRI Dataset" v2</b> by Masoud Nickparvar on Kaggle: 7,200 images, 1,800 per class, already split into a Training and a Testing folder. It isn't one collection. It merges three older public datasets, and where each class came from turns out to matter a lot later.</p>
+      </div>
+      <figure class="panel">
+        <div class="diagram wide">
+          <svg viewBox="0 0 760 250" role="img" aria-label="Three source datasets merge into Kaggle v2. Br35H supplies all no-tumour images, which are small; figshare supplies 512 by 512 tumour images.">
+            <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+            <rect class="s-box" x="10" y="14" width="230" height="64" rx="8"/>
+            <text x="24" y="38" class="s-t b">figshare (Cheng et al.)</text><text x="24" y="58" class="s-t sm">tumours · mostly 512×512 · 233 patients</text>
+            <rect class="s-box" x="10" y="94" width="230" height="64" rx="8"/>
+            <text x="24" y="118" class="s-t b">SARTAJ</text><text x="24" y="138" class="s-t sm">tumours · glioma labels unreliable</text>
+            <rect class="s-box hot" x="10" y="174" width="230" height="64" rx="8"/>
+            <text x="24" y="198" class="s-t b">Br35H</text><text x="24" y="218" class="s-t sm hot">all no-tumour images · small, varied sizes</text>
+            <path d="M240 46 C 330 46, 330 126, 418 126" class="s-line" marker-end="url(#ah2)"/>
+            <path d="M240 126 L 418 126" class="s-line" marker-end="url(#ah2)"/>
+            <path d="M240 206 C 330 206, 330 126, 418 126" class="s-line hot" marker-end="url(#ah2)"/>
+            <text x="300" y="116" text-anchor="middle" class="s-t sm">merged</text>
+            <rect class="s-box accent" x="420" y="74" width="160" height="104" rx="10"/>
+            <text x="500" y="106" text-anchor="middle" class="s-t b">Kaggle v2</text>
+            <text x="500" y="126" text-anchor="middle" class="s-t sm">7,200 images</text>
+            <text x="500" y="144" text-anchor="middle" class="s-t sm">Training 5,600</text>
+            <text x="500" y="160" text-anchor="middle" class="s-t sm">Testing 1,600</text>
+            <path d="M580 126 L 640 126" class="s-line" marker-end="url(#ah2)"/>
+            <text x="700" y="110" text-anchor="middle" class="s-t b">our project</text>
+            <text x="700" y="130" text-anchor="middle" class="s-t sm">re-audited,</text>
+            <text x="700" y="146" text-anchor="middle" class="s-t sm">re-split</text>
+          </svg>
+        </div>
+        <figcaption>Where each class came from. The orange path matters: every "no tumour" image comes from one source with its own image style, while most tumour images share another.</figcaption>
+      </figure>
+      <p class="big-idea hot">Keep this picture in mind. Because label and source line up so closely, a model can learn "which source does this look like?" instead of "is there a tumour?". That's exactly what happened in block 08.</p>
+      <div class="deep-only prose">
+        <p>The figshare set (Cheng et al., 2015) has 3,064 contrast-enhanced T1 slices from 233 patients with patient IDs in its original <code>.mat</code> release; the Kaggle merge dropped those IDs, so a true patient-level split is impossible here. v2's changelog says duplicates were removed, classes balanced and Training/Testing overlap eliminated; SARTAJ gliomas were replaced with figshare gliomas. Block 03 tests those claims. Licence: CC BY 4.0.</p>
+        <p>Measured on our cleaned data: 98.5% of no-tumour images are <i>not</i> 512×512, while 91–97% of each tumour class <i>is</i>. Image size is a usable proxy for source.</p>
+      </div>
+      <div class="quiz" data-quiz="data" data-answer="2">
+        <p class="q">Why is it risky that all "no tumour" images come from Br35H?</p>
+        <button class="opt" type="button">Br35H images are lower quality, so they're useless</button>
+        <button class="opt" type="button">There are too few no-tumour images</button>
+        <button class="opt" type="button">The model can tell the classes apart by image style instead of anatomy</button>
+        <div class="why-right">Exactly. When source and label coincide, "looks like a Br35H picture" predicts "no tumour" almost perfectly, without the model ever learning what a tumour looks like.</div>
+        <div class="why-wrong">The quality and count aren't the core problem. The risk is the <b>coincidence</b>: one image style = one label. A model can latch onto the style (size, sharpness, borders) instead of the anatomy. Look at the orange path in the diagram again.</div>
+        <p class="fb" hidden></p>
+      </div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= 3. AUDIT ================= -->
+    <section class="block" id="audit" data-title="The audit">
+      <div class="block-head"><span class="block-num">03</span><div><p class="eyebrow">Before training anything</p><h2>Fingerprinting every image to catch copies</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose">
+        <p>If the same picture is in both the training and the test set, the model can simply remember it, and the test score becomes a memory test. That's called <button class="term" data-term="leakage">data leakage</button>. To catch copies, even resized or re-saved ones, we give every image a <button class="term" data-term="phash">fingerprint</button>.</p>
+        <p class="simple-only">The fingerprint works like this: shrink the image to a tiny 17×16 grid, then for every pixel ask one yes/no question: <i>is the pixel to my right brighter than me?</i> That gives 256 yes/no answers. Two images are near-copies if only a few answers differ.</p>
+      </div>
+      <div class="panel" id="hash-panel">
+        <div class="panel-title">Try it: fingerprint a real scan, then change it <small>256-bit difference hash, computed live in your browser</small></div>
+        <div class="controls" role="group" aria-label="Change the image">
+          <button class="btn" type="button" data-variant="bright" aria-pressed="true">Brighter</button>
+          <button class="btn" type="button" data-variant="noise" aria-pressed="false">Add noise</button>
+          <button class="btn" type="button" data-variant="shift" aria-pressed="false">Shift</button>
+          <button class="btn" type="button" data-variant="flip" aria-pressed="false">Mirror</button>
+          <button class="btn" type="button" data-variant="other" aria-pressed="false">A different scan</button>
+        </div>
+        <div class="hash-demo">
+          <div><canvas id="h-orig" width="256" height="256" aria-label="Original scan"></canvas><p class="cap">Original</p></div>
+          <div><canvas id="h-var" width="256" height="256" aria-label="Changed scan"></canvas><p class="cap" id="h-var-cap">Changed</p></div>
+          <div><canvas id="h-bits" width="256" height="256" aria-label="Fingerprint comparison"></canvas><p class="cap">Fingerprint: 16×16 bits. <span style="color:var(--hot)">Orange</span> = bits that differ.</p></div>
+        </div>
+        <p class="verdict" id="h-verdict">Loading the scan…</p>
+      </div>
+      <div class="prose">
+        <p>Brightness and noise barely move the fingerprint, so re-saved copies are caught. A mirror image changes it a lot, which is why <b>flipped or rotated copies can hide</b> from this method. We hit exactly that later.</p>
+      </div>
+      <h3>What the audit found in Kaggle v2</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Finding</th><th class="r">Count</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr class="hot"><td>Pixel-identical extra copies</td><td class="r">322</td><td>The "duplicates removed" claim doesn't hold</td></tr>
+            <tr class="hot"><td>…of which copy sets sit in both Training and Testing</td><td class="r">111 sets</td><td>The official test set contains training images</td></tr>
+            <tr><td>Near-identical groups (resized / re-saved) across both folders</td><td class="r">270</td><td>More leakage the exact check misses</td></tr>
+            <tr class="hot"><td>"Augmented" meningiomas (<code>*-aug-*</code>), 103 in Testing</td><td class="r">203</td><td>Rotated/shifted copies of other scans, not new patients</td></tr>
+            <tr><td>Same scan with two different labels</td><td class="r">3</td><td>At least one label in each is wrong</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure>
+        <img src="assets/audit_mixed_labels.jpg" alt="Rows of MRI images; the first rows show the same scan labelled glioma in one folder and meningioma in another" loading="lazy" style="max-height:420px;object-fit:cover;object-position:top;width:100%;border-radius:8px">
+        <figcaption>Top rows: the same scan labelled glioma in one folder and meningioma in another. Lower rows: different scans that just look alike, which aren't label errors.</figcaption>
+      </figure>
+      <div class="panel" id="thr-panel">
+        <div class="panel-title">How close counts as "the same image"? <small>real distances from all 7,200 images</small></div>
+        <div class="diagram"><svg id="thr-svg" viewBox="0 0 640 190" role="img" aria-label="Histogram of each image's distance to its nearest neighbour, with a movable threshold line."></svg></div>
+        <label for="thr-range" class="readout">Threshold: <b id="thr-val">32</b> bits of 256</label>
+        <input type="range" id="thr-range" min="0" max="8" step="1" value="6">
+        <div class="grid-4" id="thr-stats"></div>
+        <p class="readout" id="thr-note"></p>
+      </div>
+      <div class="deep-only prose">
+        <p>Fingerprint: 256-bit dHash (<code>src/data/splits.py</code>): resize to 17×16 (Lanczos), compare horizontal neighbours. Hamming distance for all 26M pairs is one matrix product, <code>|a⊕b| = Σa + Σb − 2a·b</code>, chunked; groups are connected components via union-find. The histogram shows nearest-neighbour distance per image. There's no clean gap: copies cluster at 0–7, but same-patient neighbouring slices reach ~42 bits while unrelated images start ~40. At 40 bits chaining merges 373 images into one group, so we chose 32 (largest group 57 → 48 after cleaning). Report: <code>reports/kaggle_v2_audit/</code>, script <code>scripts/audit_duplicates.py</code>.</p>
+      </div>
+      <div class="quiz" data-quiz="audit" data-answer="0">
+        <p class="q">A test image is a mirrored copy of a training image. Will the fingerprint catch it?</p>
+        <button class="opt" type="button">Probably not: mirroring changes many fingerprint bits</button>
+        <button class="opt" type="button">Yes: it's the same picture, so the fingerprint is the same</button>
+        <button class="opt" type="button">Only if it's also brighter</button>
+        <div class="why-right">Right. The fingerprint compares each pixel to its right-hand neighbour, so mirroring flips most answers. That's why the 203 augmented images had to be found by name and visual checks, not just by fingerprint.</div>
+        <div class="why-wrong">Try the <b>Mirror</b> button in the demo above. The fingerprint asks "is the pixel to my right brighter?", so a mirror image answers most questions the opposite way and the distance jumps far past the threshold.</div>
+        <p class="fb" hidden></p>
+      </div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= 4. CLEANING ================= -->
+    <section class="block" id="cleaning" data-title="Cleaning & splitting">
+      <div class="block-head"><span class="block-num">04</span><div><p class="eyebrow">Making a fair exam</p><h2>Remove copies, then split by group, never by image</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose">
+        <p>We ignored Kaggle's own Training/Testing folders (they leak) and built our own split in two steps:</p>
+        <ul>
+          <li><b>Clean:</b> keep one copy of each duplicate, and drop the augmented images and the conflicting labels. 7,200 → <b>6,070</b> images.</li>
+          <li><b>Split by group:</b> images whose fingerprints are close form a group (often neighbouring slices of the same scan). A whole group goes to train, validation <i>or</i> test, never split across them.</li>
+        </ul>
+      </div>
+      <div class="panel" id="split-panel">
+        <div class="panel-title">Why group splitting matters <small>each colour is one group of near-identical images</small></div>
+        <div class="controls">
+          <button class="btn" type="button" id="split-random" aria-pressed="true">Split image by image</button>
+          <button class="btn" type="button" id="split-group" aria-pressed="false">Split by group</button>
+          <button class="btn" type="button" id="split-shuffle">Shuffle again</button>
+        </div>
+        <div class="buckets">
+          <div class="bucket"><h4>Train</h4><div class="dots" id="b-train"></div></div>
+          <div class="bucket"><h4>Test</h4><div class="dots" id="b-test"></div></div>
+        </div>
+        <p class="readout" id="split-readout"></p>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title">What was removed</div>
+          <div class="bars" id="removed-bars"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Final split <small>images per class</small></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Class</th><th class="r">Train</th><th class="r">Val</th><th class="r">Test</th></tr></thead>
+            <tbody>
+              <tr><td>Glioma</td><td class="r">1,269</td><td class="r">253</td><td class="r">254</td></tr>
+              <tr><td>Meningioma</td><td class="r">1,058</td><td class="r">212</td><td class="r">212</td></tr>
+              <tr><td>Pituitary</td><td class="r">1,254</td><td class="r">251</td><td class="r">251</td></tr>
+              <tr><td>No tumour</td><td class="r">754</td><td class="r">151</td><td class="r">151</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+      <p class="big-idea">Three sets, three jobs. <b>Train</b>: the model learns from these. <b>Validation</b>: we pick the best version of the model with these. <b>Test</b>: locked away and used once, at the very end, for the honest final score.</p>
+      <div class="deep-only prose">
+        <p><code>splits.py</code>: exact dedupe by pixel MD5, near dedupe ≤3 bits (keep the largest version), glob-pattern exclusion file with a written reason per entry (<code>data/exclusions/kaggle_v2.txt</code>), then <code>StratifiedGroupKFold</code> twice (test ≈ 1/7, then val) at threshold 32. An assertion fails the run if any group straddles splits. Every removal is logged in <code>removed.csv</code>. Normalisation mean/std is computed on train images only. No-tumour lost 41% of its images (1,800 → 1,056), so training uses inverse-frequency class weights. The split files are committed so every run uses the same images.</p>
+      </div>
+      <div class="quiz" data-quiz="cleaning" data-answer="2">
+        <p class="q">Why do we choose the best model on the validation set instead of the test set?</p>
+        <button class="opt" type="button">The validation set is bigger</button>
+        <button class="opt" type="button">The test set has harder images</button>
+        <button class="opt" type="button">Choosing with the test set would make its final score optimistic</button>
+        <div class="why-right">Yes. Every decision made by looking at a set "fits" the model to that set a little. Keeping the test set untouched until the end is what makes its score honest.</div>
+        <div class="why-wrong">The sets are about the same size and difficulty. The point is <b>who gets to influence decisions</b>: if we pick the model using test scores, the test set has quietly helped train it, and its score stops being an honest estimate.</div>
+        <p class="fb" hidden></p>
+      </div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= 5. MODEL ================= -->
+    <section class="block" id="model" data-title="The CNN">
+      <div class="block-head"><span class="block-num">05</span><div><p class="eyebrow">The model</p><h2>A convolutional network built from scratch</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose">
+        <p>A <button class="term" data-term="cnn">CNN</button> looks at an image through many small 3×3 windows called <button class="term" data-term="kernel">kernels</button>. Each kernel is a tiny pattern detector: one fires on edges, another on bright blobs. Sliding it across the image produces a <button class="term" data-term="featuremap">feature map</button>, which shows where that pattern appears. The network <i>learns</i> what the kernels should be.</p>
+      </div>
+      <div class="panel" id="conv-panel">
+        <div class="panel-title">Watch a kernel slide over a "scan" <small>a 9×9 toy image with a bright lesion</small></div>
+        <div class="controls">
+          <button class="btn" type="button" data-kernel="edge" aria-pressed="true">Edge detector</button>
+          <button class="btn" type="button" data-kernel="blob" aria-pressed="false">Blob detector</button>
+          <button class="btn" type="button" data-kernel="blur" aria-pressed="false">Blur</button>
+          <button class="btn primary" type="button" id="conv-play">Play</button>
+          <button class="btn" type="button" id="conv-step">Step</button>
+          <button class="btn" type="button" id="conv-relu" aria-pressed="false">Apply ReLU</button>
+        </div>
+        <div class="conv">
+          <div><div class="cgrid" id="c-in" style="grid-template-columns:repeat(9,1fr)"></div><p class="cap readout">Input (bright = 1)</p></div>
+          <div><div class="kgrid" id="c-k"></div><p class="math" id="c-math">Press Play or Step.</p></div>
+          <div><div class="cgrid" id="c-out" style="grid-template-columns:repeat(7,1fr)"></div><p class="cap readout">Feature map: <span style="color:var(--accent)">teal</span> positive, <span style="color:var(--hot)">orange</span> negative</p></div>
+        </div>
+      </div>
+      <figure class="panel">
+        <div class="panel-title">Our network, layer by layer <small>image shrinks, number of feature maps grows</small></div>
+        <div class="diagram wide">
+          <svg viewBox="0 0 760 230" role="img" aria-label="The CNN: a 224 by 224 grayscale image passes through four conv blocks that halve the size and double the feature maps, then global average pooling and a linear layer give four class scores.">
+            <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+            <rect class="s-box sunk" x="10" y="35" width="22" height="150" rx="3"/>
+            <text x="21" y="205" text-anchor="middle" class="s-t mono">1×224²</text><text x="21" y="24" text-anchor="middle" class="s-t sm">input</text>
+            <rect class="s-box accent" x="80" y="60" width="34" height="100" rx="3"/>
+            <text x="97" y="205" text-anchor="middle" class="s-t mono">32×112²</text><text x="97" y="24" text-anchor="middle" class="s-t sm">block 1</text>
+            <rect class="s-box accent" x="168" y="80" width="48" height="60" rx="3"/>
+            <text x="192" y="205" text-anchor="middle" class="s-t mono">64×56²</text><text x="192" y="24" text-anchor="middle" class="s-t sm">block 2</text>
+            <rect class="s-box accent" x="268" y="92" width="66" height="36" rx="3"/>
+            <text x="301" y="205" text-anchor="middle" class="s-t mono">128×28²</text><text x="301" y="24" text-anchor="middle" class="s-t sm">block 3</text>
+            <rect class="s-box accent" x="386" y="100" width="92" height="20" rx="3"/>
+            <text x="432" y="205" text-anchor="middle" class="s-t mono">256×14²</text><text x="432" y="24" text-anchor="middle" class="s-t sm">block 4</text>
+            <rect class="s-box" x="530" y="105" width="70" height="10" rx="2"/>
+            <text x="565" y="205" text-anchor="middle" class="s-t mono">256</text><text x="565" y="24" text-anchor="middle" class="s-t sm">avg pool</text>
+            <rect class="s-box hot" x="660" y="78" width="16" height="64" rx="3"/>
+            <text x="668" y="205" text-anchor="middle" class="s-t mono">4</text><text x="668" y="24" text-anchor="middle" class="s-t sm">scores</text>
+            <g class="s-t sm"><text x="690" y="88">glioma</text><text x="690" y="104">meningioma</text><text x="690" y="120">pituitary</text><text x="690" y="136">no tumour</text></g>
+            <path d="M34 110 L 76 110" class="s-line" marker-end="url(#ah3)"/>
+            <path d="M116 110 L 164 110" class="s-line" marker-end="url(#ah3)"/>
+            <path d="M218 110 L 264 110" class="s-line" marker-end="url(#ah3)"/>
+            <path d="M336 110 L 382 110" class="s-line" marker-end="url(#ah3)"/>
+            <path d="M480 110 L 526 110" class="s-line" marker-end="url(#ah3)"/>
+            <path d="M602 110 L 656 110" class="s-line" marker-end="url(#ah3)"/>
+            <text x="55" y="226" text-anchor="middle" class="s-t sm">each block: conv → norm → ReLU, twice, then halve size</text>
+          </svg>
+        </div>
+        <figcaption>Early layers see small details (edges, textures); deeper layers combine them into larger patterns (shapes, regions). 1,173,668 learnable numbers in total.</figcaption>
+      </figure>
+      <div class="deep-only prose">
+        <p><code>src/models/custom_cnn.py</code>: four blocks of <code>[Conv3×3 → BatchNorm → ReLU] ×2 → MaxPool2</code> (widths 32/64/128/256; conv bias off because BatchNorm adds its own shift), <code>AdaptiveAvgPool2d(1)</code>, <code>Dropout(0.3)</code>, <code>Linear(256→4)</code>. Two stacked 3×3 convs give a 5×5 receptive field per block. The net outputs <b>logits</b>, not probabilities: <code>CrossEntropyLoss</code> applies log-softmax internally, so a softmax layer in the model would apply it twice. Softmax is applied only at inference.</p>
+      </div>
+      <div class="quiz" data-quiz="model" data-answer="1">
+        <p class="q">What does the network learn during training?</p>
+        <button class="opt" type="button">The order of the layers</button>
+        <button class="opt" type="button">The numbers inside the kernels (and the final layer)</button>
+        <button class="opt" type="button">The size of the input image</button>
+        <div class="why-right">Correct. We fix the architecture; training adjusts the 1.17 million numbers (the kernel weights and the final layer) until the predictions get better.</div>
+        <div class="why-wrong">The architecture (layer order, sizes) is chosen by us and stays fixed. What changes are the <b>weights</b>: the numbers in each kernel, like the 3×3 grid in the demo. Training nudges them so useful patterns get detected.</div>
+        <p class="fb" hidden></p>
+      </div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= 6. TRAINING ================= -->
+    <section class="block" id="training" data-title="Training">
+      <div class="block-head"><span class="block-num">06</span><div><p class="eyebrow">Learning from mistakes, millions of times</p><h2>The training loop, written twice</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose">
+        <p>Training repeats four steps on small batches of images. One full pass over all training images is an <button class="term" data-term="epoch">epoch</button>; we ran 40.</p>
+      </div>
+      <figure class="panel">
+        <div class="diagram">
+          <svg viewBox="0 0 640 250" role="img" aria-label="The training loop: forward pass, measure the loss, backpropagate gradients, update the weights, then repeat with the next batch.">
+            <defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+            <rect class="s-box loop-node" data-step="0" x="230" y="10" width="180" height="56" rx="10"/>
+            <text x="320" y="34" text-anchor="middle" class="s-t b">1 · Forward pass</text><text x="320" y="52" text-anchor="middle" class="s-t sm">images → predictions</text>
+            <rect class="s-box loop-node" data-step="1" x="450" y="97" width="180" height="56" rx="10"/>
+            <text x="540" y="121" text-anchor="middle" class="s-t b">2 · Loss</text><text x="540" y="139" text-anchor="middle" class="s-t sm">how wrong were we?</text>
+            <rect class="s-box loop-node" data-step="2" x="230" y="184" width="180" height="56" rx="10"/>
+            <text x="320" y="208" text-anchor="middle" class="s-t b">3 · Backward pass</text><text x="320" y="226" text-anchor="middle" class="s-t sm">blame each weight</text>
+            <rect class="s-box loop-node" data-step="3" x="10" y="97" width="180" height="56" rx="10"/>
+            <text x="100" y="121" text-anchor="middle" class="s-t b">4 · Update</text><text x="100" y="139" text-anchor="middle" class="s-t sm">nudge weights a little</text>
+            <path d="M412 40 C 500 40, 540 60, 540 93" class="s-line" marker-end="url(#ah4)"/>
+            <path d="M540 155 C 540 190, 480 212, 414 212" class="s-line" marker-end="url(#ah4)"/>
+            <path d="M228 212 C 140 212, 100 190, 100 157" class="s-line" marker-end="url(#ah4)"/>
+            <path d="M100 95 C 100 60, 150 40, 226 40" class="s-line" marker-end="url(#ah4)"/>
+            <text x="320" y="130" text-anchor="middle" class="s-t sm">next batch of 64</text>
+          </svg>
+        </div>
+        <figcaption>One turn of this loop is one batch of 64 images. About 68 turns make an epoch.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>We wrote the loop <b>by hand in plain PyTorch</b> first, so nothing is hidden, then wrote the same model in <b>PyTorch Lightning</b>, which runs the loop for you. On a test run both gave identical results (accuracy 0.490, F1 0.407), which proves Lightning runs the same mathematics.</p>
+      </div>
+      <div class="code-pair">
+        <figure><pre><span class="cm"># plain PyTorch: you write every step</span>
+for x, y in loader:
+    logits = model(x)            <span class="cm"># 1</span>
+    loss = criterion(logits, y)  <span class="cm"># 2</span>
+    <span class="hl">optimizer.zero_grad()</span>
+    <span class="hl">loss.backward()</span>              <span class="cm"># 3</span>
+    <span class="hl">optimizer.step()</span>             <span class="cm"># 4</span></pre><figcaption><code>vanilla_train.py</code></figcaption></figure>
+        <figure><pre><span class="cm"># Lightning: you write what's specific</span>
+def training_step(self, batch, i):
+    x, y = batch
+    logits = self(x)             <span class="cm"># 1</span>
+    return F.cross_entropy(     <span class="cm"># 2</span>
+        logits, y)
+<span class="cm"># 3 and 4 happen automatically</span></pre><figcaption><code>lit_module.py</code>: the highlighted lines disappear</figcaption></figure>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title">Where it trained</div>
+          <div class="bars" id="speed-bars"></div>
+          <p class="readout">Your laptop CPU vs Kaggle's free T4 GPU, seconds per epoch at 224 px.</p>
+        </div>
+        <figure class="panel">
+          <img src="assets/v1_curves.png" alt="Training curves: loss falling for train and validation; validation accuracy and F1 rising to about 0.96" loading="lazy">
+          <figcaption>v1's training curves. Train and validation loss fall together, so it isn't memorising. Validation jumps around early and settles as the learning rate decays.</figcaption>
+        </figure>
+      </div>
+      <div class="deep-only prose">
+        <p>AdamW (lr 1e-3, weight decay 1e-4), cosine LR decay over 40 epochs, batch 64, class-weighted cross-entropy, 224 px grayscale, augmentation: ±10° rotation, ±5% shift, 0.9–1.1 scale, horizontal flip, mild brightness/contrast jitter (no vertical flips). The best epoch by validation macro-F1 is checkpointed. Kaggle's image lacks Lightning and the offline notebook can't pip-install, so it falls back to the vanilla loop. Checkpoints store their preprocessing spec so evaluation and the API rebuild the identical transform. Notebooks are generated from the repo by <code>scripts/build_kaggle_notebooks.py</code>.</p>
+      </div>
+      <div class="quiz" data-quiz="training" data-answer="0">
+        <p class="q">Train loss keeps falling but validation loss starts rising. What's happening?</p>
+        <button class="opt" type="button">Overfitting: it's memorising training images</button>
+        <button class="opt" type="button">The learning rate is perfect</button>
+        <button class="opt" type="button">The validation set is broken</button>
+        <div class="why-right">Yes. It's getting better at the images it has seen and worse at new ones. Our v1 curves didn't do this: both losses fell together.</div>
+        <div class="why-wrong">When the two curves split apart like that, the model is learning details specific to the training images: <button class="term" data-term="overfitting">overfitting</button>. Healthy training (like our v1 curves) shows both losses falling together.</div>
+        <p class="fb" hidden></p>
+      </div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= 7. EVALUATION ================= -->
+    <section class="block" id="evaluation" data-title="Evaluation">
+      <div class="block-head"><span class="block-num">07</span><div><p class="eyebrow">Grading the model</p><h2>Accuracy hides things. A confusion matrix doesn't.</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose">
+        <p>v1 scored <b>96.1% accuracy</b> on 867 validation images. But a single number can hide a weak class. The <button class="term" data-term="confusion">confusion matrix</button> shows every right and wrong answer: rows are the truth, columns are what the model said.</p>
+      </div>
+      <div class="panel" id="cm-panel">
+        <div class="panel-title">v1 on validation: pick a class to see its four counts</div>
+        <div class="controls" id="cm-pick"></div>
+        <div class="table-wrap"><div class="cm" id="cm-grid"></div></div>
+        <div class="legend"><span><i style="background:var(--good)"></i>correct (TP)</span><span><i style="background:var(--hot)"></i>missed (FN)</span><span><i style="background:var(--warn)"></i>wrongly called this (FP)</span><span><i style="background:var(--accent-soft)"></i>correctly not this (TN)</span></div>
+        <div class="grid-4" id="cm-metrics"></div>
+      </div>
+      <div class="deep-only prose">
+        <p>Per class k: precision = TP/(TP+FP), recall (sensitivity) = TP/(TP+FN), specificity = TN/(TN+FP), F1 = harmonic mean of precision and recall. <b>Macro-F1</b> averages F1 across classes equally, so a weak small class can't hide behind big ones; we select checkpoints on it. Tumour-detection sensitivity collapses the three tumour classes: 1 − 14/716 = 0.980. All metrics are computed by hand from the confusion matrix in <code>src/evaluation/metrics.py</code>; <code>evaluate.py</code> scores any checkpoint and writes per-image predictions.</p>
+      </div>
+      <div class="quiz" data-quiz="evaluation" data-answer="2">
+        <p class="q">Meningioma has 199 correct and 13 others in its row (missed or called another type). What is its recall?</p>
+        <button class="opt" type="button">199 / 867</button>
+        <button class="opt" type="button">13 / 212</button>
+        <button class="opt" type="button">199 / 212 ≈ 0.94</button>
+        <div class="why-right">Right. Recall = how many of the real meningiomas we found = 199 out of the 212 in its row.</div>
+        <div class="why-wrong">Recall asks "of the real meningiomas, how many did we find?". The real meningiomas are the whole <b>row</b> (199 + 13 = 212), and we found 199 of them. Pick Meningioma in the matrix above and look at the green and orange cells.</div>
+        <p class="fb" hidden></p>
+      </div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= 8. SHORTCUT ================= -->
+    <section class="block" id="shortcut" data-title="The shortcut">
+      <div class="block-head"><span class="block-num">08</span><div><p class="eyebrow">The most important finding</p><h2>96% accurate, partly for the wrong reason</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose">
+        <p>The most confident mistakes were meningiomas with a clearly visible mass, called "no tumour" at 97–99.7% confidence. They were all small images, the size typical of Br35H. Suspicion: the model had partly learned <b>what kind of picture</b> it was looking at, not whether a tumour was in it. That's <button class="term" data-term="shortcut">shortcut learning</button>. We tested it three independent ways.</p>
+      </div>
+      <figure class="panel">
+        <div class="diagram wide">
+          <svg viewBox="0 0 700 200" role="img" aria-label="Two routes to the label: the intended route reads the anatomy; the shortcut reads the image style, which matches the label because of how the dataset was assembled.">
+            <defs>
+              <marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+              <marker id="ah5h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--hot)"/></marker>
+            </defs>
+            <rect class="s-box" x="10" y="70" width="140" height="60" rx="8"/><text x="80" y="96" text-anchor="middle" class="s-t b">MRI image</text><text x="80" y="114" text-anchor="middle" class="s-t sm">what the model sees</text>
+            <rect class="s-box accent" x="270" y="10" width="170" height="56" rx="8"/><text x="355" y="34" text-anchor="middle" class="s-t b">Anatomy</text><text x="355" y="52" text-anchor="middle" class="s-t sm">is there a mass?</text>
+            <rect class="s-box hot" x="270" y="134" width="170" height="56" rx="8"/><text x="355" y="158" text-anchor="middle" class="s-t b">Image style</text><text x="355" y="176" text-anchor="middle" class="s-t sm">size, sharpness, borders</text>
+            <rect class="s-box" x="550" y="70" width="140" height="60" rx="8"/><text x="620" y="96" text-anchor="middle" class="s-t b">Label</text><text x="620" y="114" text-anchor="middle" class="s-t sm">tumour type</text>
+            <path d="M150 90 C 210 90, 220 38, 266 38" class="s-line" marker-end="url(#ah5)"/>
+            <path d="M150 110 C 210 110, 220 162, 266 162" class="s-line hot" marker-end="url(#ah5h)"/>
+            <path d="M440 38 C 500 38, 500 90, 546 90" class="s-line accent" marker-end="url(#ah5)"/>
+            <path d="M440 162 C 500 162, 500 110, 546 110" class="s-line hot" marker-end="url(#ah5h)"/>
+            <text x="495" y="30" class="s-t sm acc">intended</text>
+            <text x="490" y="186" class="s-t sm hot">shortcut: works on this dataset only</text>
+          </svg>
+        </div>
+        <figcaption>Both routes reach the right label on this dataset, which is why accuracy can't tell them apart. Only the top route works at a different hospital.</figcaption>
+      </figure>
+
+      <h3>Check 1 · Split the score by image source</h3>
+      <div class="panel">
+        <div class="bars" id="miss-bars"></div>
+        <p class="readout">Tumours called "no tumour". The overall 98% detection hid this because 95% of tumour images are 512×512.</p>
+      </div>
+
+      <h3>Check 2 · Change only the image style</h3>
+      <div class="prose"><p>We took 667 tumour images the model got right and only changed their resolution or JPEG quality, leaving the anatomy the same. A model that reads anatomy shouldn't care.</p></div>
+      <div class="panel">
+        <div class="bars" id="interv-bars"></div>
+        <p class="readout">Share of correct answers that changed. The 225 px row matters most: the model sees 224 px anyway, so almost nothing it could use was removed, yet 8.2% of answers changed.</p>
+      </div>
+
+      <h3>Check 3 · Ask the model where it looked (Grad-CAM)</h3>
+      <figure>
+        <img src="assets/v1_gradcam.jpg" alt="Grid of MRI scans with heatmaps. In missed tumours, heat sits on the skull edge and corners instead of the visible lesion." loading="lazy" style="border-radius:8px">
+        <figcaption>Top two rows: missed tumours, with heat on the skull rim and corners while the lesion stays cold. Middle: correct answers on small images, with heat on the lesion. Bottom: correct "no tumour", with evidence on the edges.</figcaption>
+      </figure>
+      <div class="deep-only prose">
+        <p><button class="term" data-term="gradcam">Grad-CAM</button>: weight each last-layer feature map by the mean gradient of the class score, sum, ReLU, upsample. Normalised by background area (heat share outside the head ÷ background share): correct 512² tumours 0.36, correct other-size tumours 0.24, correct no-tumour 0.62, missed tumours 0.65. "No tumour" decisions lean on background ~1.7× more. Check 1 uses Wilson 95% intervals (other-size: 13/33 = 39.4%, CI 24.7–56.3%). Caveats: image size is a proxy for source, n=33 is small, and Grad-CAM shows where evidence is, not why. The conclusion rests on three independent checks agreeing. Tools: <code>shortcut_analysis.py</code>, <code>gradcam.py</code>; report <code>reports/custom_cnn_v1/</code>.</p>
+      </div>
+      <div class="quiz" data-quiz="shortcut" data-answer="1">
+        <p class="q">Why was the "shrink to 225 px" test so convincing?</p>
+        <button class="opt" type="button">Because 225 px images are blurry, so the model should fail</button>
+        <button class="opt" type="button">Because the model already sees 224 px, so shrinking removed almost nothing it could use, yet answers changed</button>
+        <button class="opt" type="button">Because it made every prediction wrong</button>
+        <div class="why-right">Exactly. If removing information the model never used still changes its answers, it must be reacting to something else: the resampling and sharpness fingerprint of the image source.</div>
+        <div class="why-wrong">The key is what the model <b>already</b> sees: every image gets resized to 224 px before entering the network. Shrinking a 512 px image to 225 px first leaves the model's input almost identical, so a model reading anatomy should give the same answer. 8.2% changed, so it's reacting to the image's style.</div>
+        <p class="fb" hidden></p>
+      </div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= 9. FIX ================= -->
+    <section class="block" id="fix" data-title="The fix">
+      <div class="block-head"><span class="block-num">09</span><div><p class="eyebrow">In progress</p><h2>Take the style cue away, then measure again</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose">
+        <p>If the model can't tell sources apart, it has to use anatomy. Two changes, tested separately so we know which helps:</p>
+        <ul>
+          <li><b>v2a · Crop to the head.</b> Every image is cropped to the head and padded to a square, so the framing and borders look the same whatever the source.</li>
+          <li><b>v2b · v2a + random style.</b> During training, images are randomly shrunk, blurred and JPEG-compressed, so sharpness and compression stop being reliable clues.</li>
+        </ul>
+      </div>
+      <figure class="panel">
+        <div class="diagram wide">
+          <svg viewBox="0 0 760 150" role="img" aria-label="The v2 preprocessing: crop to the head, then (training only) random style noise, then resize to 224 pixels and normal augmentation.">
+            <defs><marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+            <rect class="s-box" x="10" y="45" width="120" height="60" rx="8"/><text x="70" y="71" text-anchor="middle" class="s-t b">Raw image</text><text x="70" y="89" text-anchor="middle" class="s-t sm">any size</text>
+            <rect class="s-box accent" x="170" y="45" width="150" height="60" rx="8"/><text x="245" y="71" text-anchor="middle" class="s-t b">Crop to head</text><text x="245" y="89" text-anchor="middle" class="s-t sm">pad to square · v2a, v2b</text>
+            <rect class="s-box accent" x="360" y="45" width="170" height="60" rx="8" stroke-dasharray="5 4"/><text x="445" y="71" text-anchor="middle" class="s-t b">Random style</text><text x="445" y="89" text-anchor="middle" class="s-t sm">shrink · blur · JPEG · v2b</text>
+            <rect class="s-box" x="570" y="45" width="180" height="60" rx="8"/><text x="660" y="71" text-anchor="middle" class="s-t b">Resize 224 + augment</text><text x="660" y="89" text-anchor="middle" class="s-t sm">as in v1</text>
+            <path d="M130 75 L 166 75" class="s-line" marker-end="url(#ah6)"/><path d="M320 75 L 356 75" class="s-line" marker-end="url(#ah6)"/><path d="M530 75 L 566 75" class="s-line" marker-end="url(#ah6)"/>
+            <text x="445" y="130" text-anchor="middle" class="s-t sm">training only (dashed)</text>
+          </svg>
+        </div>
+        <figcaption>Cropping also runs when the model is used, so the API serves images exactly as the model was trained on them.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/crop_check.jpg" alt="Pairs of rows showing MRI scans before and after cropping to the head" loading="lazy" style="border-radius:8px;max-width:520px;width:100%">
+        <figcaption>Before (upper row of each pair) and after cropping: no-tumour, 512×512 tumour, other-size tumour. A head that sat small in its frame (row 3, first image) gets enlarged; nothing is cut off.</figcaption>
+      </figure>
+      <div class="panel">
+        <div class="panel-title">What success looks like <span class="chip live">Training now</span></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Measure</th><th class="r">v1</th><th>v2 goal</th></tr></thead>
+          <tbody>
+            <tr><td>Validation accuracy</td><td class="r">96.1%</td><td>stays high</td></tr>
+            <tr class="hot"><td>Tumours missed on non-512×512 images</td><td class="r">39.4%</td><td>falls clearly</td></tr>
+            <tr class="hot"><td>Answers changed by the 225 px test</td><td class="r">8.2%</td><td>falls clearly</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="deep-only prose">
+        <p><code>CropToHead</code> (<code>src/data/preprocess.py</code>): blur, threshold at 10% of max, largest connected component (ignores corner text and markers), bbox + 3% margin, pad to square; skipped if the region is under 20% of the image side. Normalisation stats are recomputed on cropped train images. <code>RandomAcquisitionStyle</code> (p=0.8): downscale longest side to 150–400 px with a random filter, Gaussian blur r 0.3–1.2 (p 0.3), JPEG q 30–90 (p 0.5). Same seed, epochs and optimiser as v1; the notebook trains both and prints a comparison table against v1's committed numbers.</p>
+      </div>
+      <div class="quiz" data-quiz="fix" data-answer="0">
+        <p class="q">Why train v2a and v2b separately instead of just one model with both changes?</p>
+        <button class="opt" type="button">So we can tell which change actually helped</button>
+        <button class="opt" type="button">Because both changes can't run together</button>
+        <button class="opt" type="button">To use more GPU time</button>
+        <div class="why-right">Yes. That's an ablation: change one thing at a time so the effect can be attributed. If only v2b improves, we learn style augmentation is what mattered.</div>
+        <div class="why-wrong">They can run together (v2b does exactly that). Training v2a alone too lets us <b>attribute</b> the improvement: if v2a already fixes it, cropping was enough; if only v2b does, the style changes were the key. Changing one thing at a time is called an <button class="term" data-term="ablation">ablation</button>.</div>
+        <p class="fb" hidden></p>
+      </div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= 10. EXTERNAL ================= -->
+    <section class="block" id="external" data-title="External data">
+      <div class="block-head"><span class="block-num">10</span><div><p class="eyebrow">A search that kept failing</p><h2>Three "independent" datasets, all containing our images</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose">
+        <p>The real test of a medical model is data from <b>another hospital</b> it has never seen. We looked for a public dataset with the same four classes, trustworthy labels, and no overlap with our training data. Then, rather than trusting descriptions, we fingerprinted every candidate against our 7,200 training-source images.</p>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Dataset</th><th>It claims</th><th>Fingerprinting found</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>BRISC 2025</td><td>Radiologist-reviewed</td><td>Built from the same Kaggle dataset (its own paper says so)</td><td><span class="chip dead">Not external</span></td></tr>
+          <tr><td>BDNeuro-MRI</td><td>Clinical, one hospital</td><td>3,322 pixel-identical images; 66% copies; labels match Kaggle 99.95%; plus noisy/shifted copies</td><td><span class="chip dead">Not external</span></td></tr>
+          <tr><td>PMRAM</td><td>Three named hospitals</td><td>≥56% resized Kaggle images, including every pituitary image</td><td><span class="chip dead">Not external</span></td></tr>
+        </tbody>
+      </table></div>
+      <figure>
+        <img src="assets/bdneuro_pairs.jpg" alt="Pairs of MRI images: each BDNeuro image next to its matching Kaggle image; many are identical or have added noise" loading="lazy" style="border-radius:8px;max-width:560px;width:100%">
+        <figcaption>BDNeuro-MRI (left of each pair) next to its nearest Kaggle image. Top rows are copies; lower rows are the same scans with added noise or shifts.</figcaption>
+      </figure>
+      <p class="big-idea hot">Lesson: never trust a dataset's description of where it came from. Check it. Testing on any of these would have mostly re-tested the model on its own training images and made it look better than it is.</p>
+      <div class="deep-only prose">
+        <p><code>scripts/check_overlap.py</code> fingerprints a candidate against the training source, reports exact pixel matches, nearest-neighbour distance histograms, label agreement, and a pairs sheet. Stretching to a fixed 512×512 inflates hash distance, so measured overlap is a lower bound (PMRAM pairs up to ~57 bits were still the same scans). For app testing we use our own held-out test split instead (868 images in <code>test-scans/</code>), which is not external. Real external validation with assured labels would mean BraTS (gliomas, meningiomas) plus IXI (healthy volunteers): no pituitary class, 3-D volumes, registration required.</p>
+      </div>
+      <div class="quiz" data-quiz="external" data-answer="2">
+        <p class="q">Why can't we just test on BDNeuro-MRI and report the score?</p>
+        <button class="opt" type="button">Its images are a different size</button>
+        <button class="opt" type="button">It only has three classes</button>
+        <button class="opt" type="button">Most of it is our training data, so the score would be inflated</button>
+        <div class="why-right">Right. A test only means something if the model hasn't seen the images. Two-thirds of BDNeuro are our training images, some with noise added.</div>
+        <div class="why-wrong">It does have our four classes, and size isn't the issue. Fingerprinting showed 66% of its images are copies of the Kaggle images we <b>trained on</b>. Testing on them measures memory, not generalisation.</div>
+        <p class="fb" hidden></p>
+      </div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= 11. DEPLOY ================= -->
+    <section class="block" id="deploy" data-title="API & web app">
+      <div class="block-head"><span class="block-num">11</span><div><p class="eyebrow">Using the model</p><h2>An API that knows its own weaknesses</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose">
+        <p>The model runs behind a <button class="term" data-term="api">web API</button> built with FastAPI. A Streamlit web app gives it a face: upload a scan (or pick a sample) and see the prediction, the probabilities and a Grad-CAM heatmap. The app never touches the model directly; it only talks to the API.</p>
+      </div>
+      <figure class="panel">
+        <div class="diagram wide">
+          <svg viewBox="0 0 760 240" role="img" aria-label="Request flow: the Streamlit app posts an image to the FastAPI predict endpoint; the predictor preprocesses it as in training, runs the CNN and Grad-CAM, and returns a prediction with warnings drawn from the model card.">
+            <defs><marker id="ah7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+            <rect class="s-box" x="10" y="20" width="150" height="70" rx="8"/><text x="85" y="48" text-anchor="middle" class="s-t b">Streamlit app</text><text x="85" y="68" text-anchor="middle" class="s-t sm mono">:8501</text>
+            <rect class="s-box accent" x="300" y="20" width="160" height="70" rx="8"/><text x="380" y="48" text-anchor="middle" class="s-t b">FastAPI</text><text x="380" y="68" text-anchor="middle" class="s-t sm mono">:8000 /predict</text>
+            <rect class="s-box" x="590" y="20" width="160" height="70" rx="8"/><text x="670" y="48" text-anchor="middle" class="s-t b">Predictor</text><text x="670" y="68" text-anchor="middle" class="s-t sm">preprocess → CNN</text>
+            <rect class="s-box sunk" x="590" y="140" width="160" height="80" rx="8"/><text x="670" y="166" text-anchor="middle" class="s-t b">models/custom_cnn_v1</text><text x="670" y="186" text-anchor="middle" class="s-t sm mono">model.pt</text><text x="670" y="204" text-anchor="middle" class="s-t sm mono">model_card.json</text>
+            <path d="M160 45 L 296 45" class="s-line" marker-end="url(#ah7)"/><text x="228" y="38" text-anchor="middle" class="s-t sm">POST image</text>
+            <path d="M460 45 L 586 45" class="s-line" marker-end="url(#ah7)"/><text x="523" y="38" text-anchor="middle" class="s-t sm">checked upload</text>
+            <path d="M670 136 L 670 94" class="s-line" marker-end="url(#ah7)"/><text x="678" y="120" class="s-t sm">loads once</text>
+            <path d="M586 70 L 464 70" class="s-line accent" marker-end="url(#ah7)"/>
+            <path d="M296 70 L 164 70" class="s-line accent" marker-end="url(#ah7)"/>
+            <text x="228" y="88" text-anchor="middle" class="s-t sm acc">JSON: class, probabilities,</text>
+            <text x="228" y="104" text-anchor="middle" class="s-t sm acc">warnings, Grad-CAM</text>
+            <circle r="5" class="flow-dot" style="animation: req 3.2s ease-in-out infinite" cx="160" cy="45"/>
+          </svg>
+        </div>
+        <figcaption>The model card travels with the weights: it holds the measured miss rates, so the API warns on inputs like the ones v1 is bad at (any non-512×512 image).</figcaption>
+      </figure>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Endpoint</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET /health</code></td><td>Is it running, and which model is loaded</td></tr>
+          <tr><td><code>GET /model</code></td><td>The model card: metrics, miss rates by image size, known limitations</td></tr>
+          <tr><td><code>POST /predict</code></td><td>Upload an image → prediction, probabilities, tumour probability, warnings; <code>?explain=true</code> adds Grad-CAM</td></tr>
+        </tbody>
+      </table></div>
+      <div class="deep-only prose">
+        <p>Upload checks: 413 over 10 MB, 415 if PIL can't decode it (with a decompression-bomb guard), 422 if under 64 px. Inference runs in FastAPI's threadpool; a lock serialises Grad-CAM, which keeps per-call state. Colour images get a warning. Swapping models is an environment variable (<code>BTC_MODEL_DIR</code>); no code changes, because each exported model carries its preprocessing spec. 10 pytest tests run against the real exported model, including that the four labelled examples are classified correctly and that the small meningioma gets the reliability warning.</p>
+      </div>
+      <div class="quiz" data-quiz="deploy" data-answer="1">
+        <p class="q">Where does the API's warning "this model missed 39% of tumours on images like this" come from?</p>
+        <button class="opt" type="button">It's hard-coded in the web app</button>
+        <button class="opt" type="button">From the model card, which stores the numbers we measured in block 08</button>
+        <button class="opt" type="button">The model calculates it live for each image</button>
+        <div class="why-right">Yes. The warning is data, not code: a better model with a better model card simply stops triggering it.</div>
+        <div class="why-wrong">The app just displays what the API returns, and the model can't measure its own reliability per image. The numbers come from our <b>evaluation</b> (block 08), saved in <code>model_card.json</code> next to the weights.</div>
+        <p class="fb" hidden></p>
+      </div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= 12. REPO ================= -->
+    <section class="block" id="repo" data-title="Where things live">
+      <div class="block-head"><span class="block-num">12</span><div><p class="eyebrow">Find your way around</p><h2>The repository map</h2></div><button class="mini" type="button" data-block-depth>Technical view</button></div>
+      <div class="prose"><p>Everything is public on GitHub at <a href="https://github.com/bamideletewogbade/brain-tumor-classification">bamideletewogbade/brain-tumor-classification</a>. Images and trained experiments stay on your machine; code, splits, reports and the deployable model are in the repo.</p></div>
+      <div class="repo"><span class="d">brain-tumor-classification/</span>
+├─ <span class="f">src/data/</span>          splits.py · dataset.py · preprocess.py   <span class="d">← blocks 03, 04, 09</span>
+├─ <span class="f">src/models/</span>        custom_cnn.py                             <span class="d">← block 05</span>
+├─ <span class="f">src/training/</span>      vanilla_train.py · lit_module.py · lit_train.py   <span class="d">← 06</span>
+├─ <span class="f">src/evaluation/</span>    metrics.py · evaluate.py · shortcut_analysis.py   <span class="d">← 07, 08</span>
+├─ <span class="f">src/explainability/</span> gradcam.py                               <span class="d">← 08</span>
+├─ <span class="f">src/inference/</span>     predictor.py                              <span class="d">← 11</span>
+├─ <span class="f">api/</span>               main.py  (FastAPI)                        <span class="d">← 11</span>
+├─ <span class="f">app/</span>               streamlit_app.py · examples/              <span class="d">← 11</span>
+├─ <span class="f">models/</span>            custom_cnn_v1/ model.pt · model_card.json
+├─ <span class="f">notebooks/</span>         train_kaggle_gpu[_offline].ipynb          <span class="d">← 06, 09</span>
+├─ <span class="f">scripts/</span>           audit_duplicates · check_overlap · export_model · build_kaggle_notebooks
+├─ <span class="f">data/splits/kaggle/</span> splits.csv · removed.csv · stats.json   <span class="d">← 04</span>
+├─ <span class="f">reports/</span>           kaggle_v2_audit · custom_cnn_v1 · bdneuro_overlap · pmram_overlap
+└─ <span class="f">tests/</span>             test_api.py  (10 tests)</div>
+      <div class="block-foot"><button class="got-it" type="button">I understand this block</button></div>
+    </section>
+
+    <!-- ================= NEXT ================= -->
+    <section class="block" id="next" data-title="What's next">
+      <div class="block-head"><span class="block-num">→</span><div><p class="eyebrow">Roadmap</p><h2>What comes next</h2></div></div>
+      <div class="status">
+        <div class="status-row"><span class="chip live">Running</span><span>Compare v2a and v2b against v1 on the three shortcut checks; export the winner and point the API at it</span></div>
+        <div class="status-row"><span class="chip">Planned</span><span>Transfer learning: ResNet50 and EfficientNet-B0 on the same splits, same checks</span></div>
+        <div class="status-row"><span class="chip">Planned</span><span>Segmentation (U-Net) to outline the tumour, judged by Dice and IoU</span></div>
+        <div class="status-row"><span class="chip">Planned</span><span>A genuinely external test (BraTS + IXI), and the one-time final test-set score</span></div>
+      </div>
+      <div class="panel" id="summary-panel">
+        <div class="panel-title">Your learning summary</div>
+        <p id="summary-text" class="readout"></p>
+        <div class="controls"><button class="btn" type="button" id="reset-progress">Reset my progress</button></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Research and teaching prototype; not a medical device. All numbers come from this project's own runs and reports.</p>
+      <p>MRI images: "Brain Tumor MRI Dataset" v2 by Masoud Nickparvar (Kaggle, CC BY 4.0), compiled from figshare, SARTAJ and Br35H; comparison images also include BDNeuro-MRI (Mendeley Data, CC BY 4.0). Resized and annotated here.</p>
+    </footer>
+  </main>
+</div>
+
+<div class="gloss-pop" id="gloss-pop" role="tooltip" hidden></div>
+
+<style>
+@keyframes req { 0% { transform: translate(0,0); opacity: 0; } 8% { opacity: 1; } 45% { transform: translate(430px,0); } 50% { transform: translate(430px,25px); } 92% { transform: translate(0,25px); opacity: 1; } 100% { transform: translate(0,25px); opacity: 0; } }
+</style>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("btcg:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("btcg:" + k, JSON.stringify(v)); } catch (e) { /* storage unavailable: progress just isn't remembered */ } },
+  };
+  const fmt = (n) => n.toLocaleString("en-US");
+
+  /* ---------------- glossary ---------------- */
+  const GLOSS = {
+    classification: ["Classification", "Picking one answer from a fixed list of categories, here four: glioma, meningioma, pituitary, no tumour."],
+    leakage: ["Data leakage", "When information from the test images sneaks into training, for example the same picture in both. The test score then measures memory, not skill."],
+    phash: ["Perceptual fingerprint (hash)", "A short code summarising what an image looks like. Similar-looking images get similar codes, so near-copies can be found by comparing codes."],
+    cnn: ["Convolutional neural network", "A network that scans an image with many small learned pattern detectors, stacking them so later layers recognise bigger structures."],
+    kernel: ["Kernel (filter)", "A small grid of numbers, here 3×3, slid across the image. At each position it multiplies and sums the pixels under it: a pattern detector."],
+    featuremap: ["Feature map", "The output of one kernel over the whole image: a map of where its pattern appears."],
+    epoch: ["Epoch", "One full pass over all training images. We trained for 40."],
+    overfitting: ["Overfitting", "Learning the training images too specifically, like memorising answers, so performance on new images gets worse."],
+    confusion: ["Confusion matrix", "A table of true class (rows) against predicted class (columns). The diagonal is correct answers; everything else is a specific kind of mistake."],
+    shortcut: ["Shortcut learning", "When a model solves the task using an accidental clue in the data (here image style) instead of the thing that actually matters (the anatomy)."],
+    gradcam: ["Grad-CAM", "A heatmap showing which regions most increased the model's score for its answer. It shows where the evidence was, not why."],
+    ablation: ["Ablation", "Changing one thing at a time to see which change caused an effect."],
+    api: ["Web API", "A program other programs talk to over the network. You send it an image; it sends back the answer as structured data (JSON)."],
+  };
+  const pop = $("#gloss-pop");
+  let popFor = null;
+  function hidePop() { pop.hidden = true; popFor = null; }
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest(".term");
+    if (!t) { if (!e.target.closest("#gloss-pop")) hidePop(); return; }
+    e.preventDefault();
+    if (popFor === t) { hidePop(); return; }
+    const g = GLOSS[t.dataset.term];
+    if (!g) return;
+    pop.innerHTML = "";
+    const b = document.createElement("b"); b.textContent = g[0];
+    const s = document.createElement("span"); s.textContent = g[1];
+    pop.append(b, s);
+    pop.hidden = false;
+    const r = t.getBoundingClientRect();
+    const w = pop.offsetWidth;
+    const left = Math.min(Math.max(12, r.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - w - 12);
+    pop.style.left = left + "px";
+    pop.style.top = (r.bottom + window.scrollY + 8) + "px";
+    popFor = t;
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hidePop(); });
+
+  /* ---------------- rail, depth, progress ---------------- */
+  const blocks = $$(".block[data-title]");
+  const list = $("#rail-list");
+  blocks.forEach((b) => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + b.id;
+    a.dataset.for = b.id;
+    const n = document.createElement("span"); n.className = "n"; n.textContent = $(".block-num", b).textContent;
+    const l = document.createElement("span"); l.className = "label"; l.textContent = b.dataset.title;
+    const t = document.createElement("span"); t.className = "tick";
+    a.append(n, l, t); li.append(a); list.append(li);
+  });
+  const learnBlocks = blocks.filter((b) => $(".got-it", b));
+
+  function setDepth(d, save = true) {
+    document.documentElement.dataset.depth = d;
+    blocks.forEach((b) => { b.dataset.depth = d; syncBlockToggle(b); });
+    $$("[data-set-depth]").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.setDepth === d)));
+    if (save) store.set("depth", d);
+  }
+  function syncBlockToggle(b) {
+    const btn = $("[data-block-depth]", b);
+    if (btn) btn.textContent = b.dataset.depth === "deep" ? "Simple view" : "Technical view";
+  }
+  $$("[data-set-depth]").forEach((btn) => btn.addEventListener("click", () => setDepth(btn.dataset.setDepth)));
+  $$("[data-block-depth]").forEach((btn) => btn.addEventListener("click", () => {
+    const b = btn.closest(".block");
+    b.dataset.depth = b.dataset.depth === "deep" ? "simple" : "deep";
+    syncBlockToggle(b);
+  }));
+  setDepth(store.get("depth", "simple"), false);
+
+  const understood = new Set(store.get("understood", []));
+  const quiz = store.get("quiz", {});
+
+  function renderProgress() {
+    const total = learnBlocks.length;
+    const done = learnBlocks.filter((b) => understood.has(b.id)).length;
+    $("#meter").style.width = (100 * done / total) + "%";
+    $("#progress-text").textContent = `${done} of ${total} blocks understood`;
+    $$("#rail-list a").forEach((a) => {
+      a.classList.toggle("understood", understood.has(a.dataset.for));
+      a.classList.toggle("weak", quiz[a.dataset.for] === false);
+    });
+    $$(".got-it").forEach((btn) => {
+      const id = btn.closest(".block").id;
+      const on = understood.has(id);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.textContent = on ? "Understood ✓" : "I understand this block";
+    });
+    const weak = Object.keys(quiz).filter((k) => quiz[k] === false);
+    const wl = $("#weak-list"); wl.innerHTML = "";
+    weak.forEach((id) => {
+      const b = document.getElementById(id); if (!b) return;
+      const a = document.createElement("a"); a.href = "#" + id; a.textContent = b.dataset.title; wl.append(a);
+    });
+    $("#weak-wrap").hidden = weak.length === 0;
+    const answered = Object.keys(quiz).length;
+    const right = Object.values(quiz).filter(Boolean).length;
+    const qTotal = $$(".quiz").length;
+    let msg = `You've marked ${done} of ${total} blocks as understood and answered ${answered} of ${qTotal} checks (${right} right on the first try).`;
+    if (weak.length) msg += ` Worth revisiting: ${weak.map((id) => document.getElementById(id)?.dataset.title).join(", ")}. Those blocks have switched to the simple view for you.`;
+    else if (answered === qTotal && answered) msg += " Every check correct on the first try. Try the Technical view for the details.";
+    $("#summary-text").textContent = msg;
+  }
+  $$(".got-it").forEach((btn) => btn.addEventListener("click", () => {
+    const id = btn.closest(".block").id;
+    understood.has(id) ? understood.delete(id) : understood.add(id);
+    store.set("understood", [...understood]);
+    renderProgress();
+  }));
+  $("#reset-progress").addEventListener("click", () => {
+    understood.clear(); Object.keys(quiz).forEach((k) => delete quiz[k]);
+    store.set("understood", []); store.set("quiz", {});
+    $$(".quiz").forEach(resetQuiz);
+    renderProgress();
+  });
+
+  /* ---------------- quizzes (adaptive) ---------------- */
+  function resetQuiz(q) {
+    $$(".opt", q).forEach((o) => { o.disabled = false; o.classList.remove("right", "wrong"); });
+    const fb = $(".fb", q); fb.hidden = true; fb.innerHTML = "";
+  }
+  $$(".quiz").forEach((q) => {
+    const id = q.dataset.quiz, ans = Number(q.dataset.answer);
+    const opts = $$(".opt", q), fb = $(".fb", q);
+    opts.forEach((o, i) => o.addEventListener("click", () => {
+      const ok = i === ans;
+      if (!(id in quiz)) { quiz[id] = ok; store.set("quiz", quiz); }
+      opts.forEach((x, j) => { x.disabled = true; x.classList.toggle("right", j === ans); x.classList.toggle("wrong", j === i && !ok); });
+      fb.innerHTML = (ok ? $(".why-right", q) : $(".why-wrong", q)).innerHTML;
+      if (!ok) {
+        const blk = q.closest(".block");
+        blk.dataset.depth = "simple"; syncBlockToggle(blk);
+        const again = document.createElement("button");
+        again.type = "button"; again.className = "mini"; again.textContent = "Try again";
+        again.addEventListener("click", () => resetQuiz(q));
+        fb.append(again);
+      }
+      fb.hidden = false;
+      renderProgress();
+    }));
+  });
+  // Blocks the reader got wrong before open in the simple view.
+  Object.keys(quiz).forEach((id) => { if (quiz[id] === false) { const b = document.getElementById(id); if (b) { b.dataset.depth = "simple"; syncBlockToggle(b); } } });
+  renderProgress();
+
+  // Highlight the block in view.
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) $$("#rail-list a").forEach((a) => a.classList.toggle("current", a.dataset.for === en.target.id)); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    blocks.forEach((b) => io.observe(b));
+  }
+
+  /* ---------------- dHash demo ---------------- */
+  const loadImg = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  function fit(img) {
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    const x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 256, 256);
+    const s = Math.min(256 / img.width, 256 / img.height), w = img.width * s, h = img.height * s;
+    x.drawImage(img, (256 - w) / 2, (256 - h) / 2, w, h); return c;
+  }
+  function variant(base, kind, other) {
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    const x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 256, 256);
+    if (kind === "flip") { x.translate(256, 0); x.scale(-1, 1); x.drawImage(base, 0, 0); x.setTransform(1, 0, 0, 1, 0, 0); }
+    else if (kind === "shift") x.drawImage(base, 22, 16);
+    else if (kind === "other") x.drawImage(other, 0, 0);
+    else x.drawImage(base, 0, 0);
+    if (kind === "bright" || kind === "noise") {
+      const d = x.getImageData(0, 0, 256, 256), p = d.data; let seed = 12345;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < p.length; i += 4) {
+        const delta = kind === "noise" ? (rnd() - 0.5) * 80 : 0;
+        for (let k = 0; k < 3; k++) {
+          const v = kind === "bright" ? p[i + k] * 1.25 : p[i + k] + delta;
+          p[i + k] = v < 0 ? 0 : v > 255 ? 255 : v;
+        }
+      }
+      x.putImageData(d, 0, 0);
+    }
+    return c;
+  }
+  function dhash(c) {
+    // Step-down resize first so the 17x16 thumbnail averages pixels instead of sampling them.
+    let src = c;
+    for (const s of [128, 64, 32]) { const t = document.createElement("canvas"); t.width = s; t.height = s; const tx = t.getContext("2d"); tx.imageSmoothingQuality = "high"; tx.drawImage(src, 0, 0, s, s); src = t; }
+    const t = document.createElement("canvas"); t.width = 17; t.height = 16;
+    const x = t.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, 17, 16);
+    const p = x.getImageData(0, 0, 17, 16).data, g = (i) => 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+    const bits = [];
+    for (let y = 0; y < 16; y++) for (let xx = 0; xx < 16; xx++) bits.push(g((y * 17 + xx + 1) * 4) > g((y * 17 + xx) * 4) ? 1 : 0);
+    return bits;
+  }
+  const hashState = { base: null, other: null, kind: "bright" };
+  const VAR_CAP = { bright: "25% brighter", noise: "Random noise added", shift: "Shifted by 9%", flip: "Mirrored left↔right", other: "A different scan" };
+  function drawHash() {
+    if (!hashState.base) return;
+    const v = variant(hashState.base, hashState.kind, hashState.other);
+    $("#h-orig").getContext("2d").drawImage(hashState.base, 0, 0);
+    $("#h-var").getContext("2d").drawImage(v, 0, 0);
+    $("#h-var-cap").textContent = VAR_CAP[hashState.kind];
+    const a = dhash(hashState.base), b = dhash(v);
+    let diff = 0;
+    const bc = $("#h-bits"), x = bc.getContext("2d"), cell = 16;
+    const on = css("--ink"), off = css("--sunk"), hot = css("--hot");
+    x.fillStyle = css("--surface"); x.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 256; i++) {
+      const d = a[i] !== b[i]; if (d) diff++;
+      x.fillStyle = d ? hot : (a[i] ? on : off);
+      x.fillRect((i % 16) * cell + 1, Math.floor(i / 16) * cell + 1, cell - 2, cell - 2);
+    }
+    const same = diff <= 32;
+    $("#h-verdict").innerHTML = `<b>${diff}</b> of 256 bits differ. ` + (same
+      ? `That's within our threshold of 32, so the two would be <b>grouped as copies</b> and kept on the same side of the split.`
+      : `That's past our threshold of 32, so they'd be <b>treated as different images</b>.` + (hashState.kind === "flip" ? " A mirrored copy slips through, which is why augmented copies needed extra checks." : ""));
+  }
+  $$("[data-variant]").forEach((btn) => btn.addEventListener("click", () => {
+    hashState.kind = btn.dataset.variant;
+    $$("[data-variant]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    drawHash();
+  }));
+  Promise.all([loadImg("assets/ex_meningioma.jpg"), loadImg("assets/ex_glioma.jpg")]).then(([a, b]) => {
+    hashState.base = fit(a); hashState.other = fit(b); drawHash();
+  }).catch(() => { $("#h-verdict").textContent = "The sample scan couldn't load, so the demo is unavailable here."; });
+
+  /* ---------------- threshold explorer ---------------- */
+  const HIST = [1470, 250, 94, 91, 184, 356, 543, 753, 655, 609, 484, 352, 277, 237, 196, 148, 134, 129, 82, 59, 47, 27, 12, 9, 1, 0, 1];
+  const SWEEP = [
+    { t: 3, groups: 536, imgs: 1470, largest: 22, span: 270, mixed: 1, note: "Only exact and resized copies. Safe, but neighbouring slices of the same scan stay apart and can leak." },
+    { t: 8, groups: 529, imgs: 1740, largest: 23, span: 286, mixed: 2, note: "Catches re-saved copies too." },
+    { t: 16, groups: 512, imgs: 1940, largest: 33, span: 296, mixed: 2, note: "The 'copies' hump is fully covered." },
+    { t: 20, groups: 573, imgs: 2168, largest: 33, span: 320, mixed: 2, note: "Our first default. Visual checks showed pairs at 20–36 bits were still the same scan with different processing." },
+    { t: 24, groups: 711, imgs: 2571, largest: 57, span: 376, mixed: 3, note: "Starts pulling in neighbouring slices of the same patient." },
+    { t: 28, groups: 867, imgs: 3143, largest: 57, span: 450, mixed: 3, note: "More same-patient slices grouped." },
+    { t: 32, groups: 1057, imgs: 3892, largest: 57, span: 530, mixed: 9, note: "Our choice: most same-scan neighbours grouped, and the largest group is still under 1% of the data." },
+    { t: 36, groups: 1113, imgs: 4531, largest: 57, span: 578, mixed: 17, note: "Unrelated scans of different classes begin to link up (17 mixed-label groups)." },
+    { t: 40, groups: 1089, imgs: 5137, largest: 373, span: 578, mixed: 15, note: "Chaining: one group swallows 373 images. Too loose." },
+  ];
+  function drawThr(idx) {
+    const s = SWEEP[idx], svg = $("#thr-svg");
+    const W = 640, H = 190, L = 40, B = 160, T = 14, bw = (W - L - 10) / HIST.length, max = 1500;
+    const y = (v) => B - (B - T) * Math.min(v, max) / max;
+    let out = "";
+    [0, 500, 1000, 1500].forEach((v) => { out += `<line x1="${L}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" class="s-t sm">${v}</text>`; });
+    HIST.forEach((c, i) => {
+      const x = L + i * bw, grouped = i * 4 < s.t;
+      out += `<rect x="${x + 1}" y="${y(c)}" width="${bw - 2}" height="${B - y(c)}" fill="${grouped ? "var(--hot)" : "var(--accent)"}" opacity="${grouped ? 1 : 0.55}"><title>${i * 4}–${i * 4 + 3} bits: ${c} images</title></rect>`;
+    });
+    for (let v = 0; v <= 100; v += 20) out += `<text x="${L + (v / 4) * bw}" y="${B + 16}" text-anchor="middle" class="s-t sm">${v}</text>`;
+    const tx = L + (s.t / 4) * bw;
+    out += `<line x1="${tx}" x2="${tx}" y1="${T - 6}" y2="${B}" stroke="var(--ink)" stroke-width="2"/><text x="${tx + 6}" y="${T + 6}" class="s-t b">${s.t} bits</text>`;
+    out += `<text x="${W - 10}" y="${H - 2}" text-anchor="end" class="s-t sm">distance to nearest other image (bits) · orange = grouped as copies</text>`;
+    svg.innerHTML = out;
+    $("#thr-val").textContent = s.t;
+    $("#thr-stats").innerHTML = [
+      ["Groups", fmt(s.groups)], ["Images in groups", fmt(s.imgs)], ["Largest group", fmt(s.largest)], ["Mixed-label groups", fmt(s.mixed)],
+    ].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
+    $("#thr-note").textContent = `${s.span} groups contain images from both Kaggle Training and Testing. ${s.note}`;
+  }
+  $("#thr-range").addEventListener("input", (e) => drawThr(Number(e.target.value)));
+  drawThr(6);
+
+  /* ---------------- split demo ---------------- */
+  const GROUP_COLORS = ["#0b7480", "#c0471a", "#6b4fbb", "#1d7a3e", "#9a6200", "#b0306a", "#2f5fb3", "#5b6b2f"];
+  const items = []; [3, 4, 3, 2, 4, 3, 3, 2].forEach((n, g) => { for (let i = 0; i < n; i++) items.push(g); });
+  let splitMode = "random", seed = 7;
+  const rand = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  function drawSplit() {
+    const tr = $("#b-train"), te = $("#b-test"); tr.innerHTML = ""; te.innerHTML = "";
+    const groupToTest = GROUP_COLORS.map(() => rand() < 0.28);
+    const where = items.map((g) => splitMode === "group" ? groupToTest[g] : rand() < 0.28);
+    const sides = GROUP_COLORS.map(() => new Set());
+    items.forEach((g, i) => sides[g].add(where[i]));
+    let leaks = 0;
+    items.forEach((g, i) => {
+      const d = document.createElement("span"); d.className = "dot"; d.style.background = GROUP_COLORS[g];
+      d.textContent = String.fromCharCode(65 + g);
+      const leak = sides[g].size > 1; if (leak && where[i]) { d.classList.add("leak"); leaks++; }
+      (where[i] ? te : tr).append(d);
+    });
+    const leakGroups = sides.filter((s) => s.size > 1).length;
+    $("#split-readout").innerHTML = splitMode === "group"
+      ? `Every group sits entirely on one side: <b>0</b> test images have a near-copy in training.`
+      : `<b style="color:var(--hot)">${leakGroups}</b> of 8 groups are split across train and test, so <b style="color:var(--hot)">${leaks}</b> test images (outlined) have a near-copy the model trained on.`;
+  }
+  $("#split-random").addEventListener("click", () => { splitMode = "random"; $("#split-random").setAttribute("aria-pressed", "true"); $("#split-group").setAttribute("aria-pressed", "false"); drawSplit(); });
+  $("#split-group").addEventListener("click", () => { splitMode = "group"; $("#split-group").setAttribute("aria-pressed", "true"); $("#split-random").setAttribute("aria-pressed", "false"); drawSplit(); });
+  $("#split-shuffle").addEventListener("click", drawSplit);
+  drawSplit();
+
+  /* ---------------- bar charts ---------------- */
+  function bars(el, rows, max) {
+    el.innerHTML = rows.map((r) => `<div class="bar-row"><span>${r[0]}</span><div class="bar-track"><div class="bar-fill ${r[3] || ""}" data-w="${100 * r[1] / max}" style="width:0"></div></div><span class="val">${r[2]}</span></div>`).join("");
+  }
+  bars($("#removed-bars"), [["Exact copies", 314, "314"], ["Near copies (≤3 bits)", 611, "611"], ["Augmented images", 203, "203", "hot"], ["Conflicting labels", 2, "2", "hot"], ["Kept", 6070, "6,070"]], 6070);
+  bars($("#speed-bars"), [["Laptop CPU (estimate)", 900, "~900 s", "hot"], ["Kaggle T4, first epoch", 44, "44 s"], ["Kaggle T4, later epochs", 25, "25 s"]], 900);
+  bars($("#miss-bars"), [["512×512 tumour images (n=683)", 0.15, "0.1%"], ["Other-size tumour images (n=33)", 39.4, "39.4%", "hot"]], 50);
+  bars($("#interv-bars"), [["Unchanged", 0, "0%"], ["JPEG re-save only", 0, "0%"], ["Shrink to 225 px", 8.2, "8.2%", "hot"], ["Shrink 225 px + JPEG", 14.1, "14.1%", "hot"], ["Shrink 160 px + strong JPEG", 39.4, "39.4%"]], 45);
+  const fillBars = () => $$(".bar-fill").forEach((b) => { b.style.width = b.dataset.w + "%"; });
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const bo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { $$(".bar-fill", e.target).forEach((b) => { b.style.width = b.dataset.w + "%"; }); bo.unobserve(e.target); } }), { threshold: 0.2 });
+    $$(".bars").forEach((b) => bo.observe(b));
+    setTimeout(fillBars, 2500); // never leave a chart empty
+  } else fillBars();
+
+  /* ---------------- convolution demo ---------------- */
+  const IN = [
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, .2, .2, .2, .2, .2, .2, .2, 0],
+    [0, .2, .3, .3, .3, .3, .3, .2, 0],
+    [0, .2, .3, .9, 1, .9, .3, .2, 0],
+    [0, .2, .3, 1, 1, 1, .3, .2, 0],
+    [0, .2, .3, .9, 1, .9, .3, .2, 0],
+    [0, .2, .3, .3, .3, .3, .3, .2, 0],
+    [0, .2, .2, .2, .2, .2, .2, .2, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0],
+  ];
+  const KERNELS = {
+    edge: [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]],
+    blob: [[-1, -1, -1], [-1, 8, -1], [-1, -1, -1]],
+    blur: [[1 / 9, 1 / 9, 1 / 9], [1 / 9, 1 / 9, 1 / 9], [1 / 9, 1 / 9, 1 / 9]],
+  };
+  const conv = { k: "edge", pos: -1, relu: false, timer: null, out: [] };
+  const inCells = [], outCells = [];
+  IN.flat().forEach((v) => { const c = document.createElement("div"); c.className = "cell"; c.style.background = `color-mix(in srgb, var(--ink) ${Math.round(v * 100)}%, var(--sunk))`; $("#c-in").append(c); inCells.push(c); });
+  for (let i = 0; i < 49; i++) { const c = document.createElement("div"); c.className = "cell"; c.style.background = "var(--sunk)"; $("#c-out").append(c); outCells.push(c); }
+  function drawKernel() {
+    const k = KERNELS[conv.k];
+    $("#c-k").innerHTML = k.flat().map((v) => `<div class="kcell">${Number.isInteger(v) ? v : "1/9"}</div>`).join("");
+  }
+  function computeAt(p) {
+    const r = Math.floor(p / 7), c = p % 7, k = KERNELS[conv.k];
+    let s = 0; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) s += IN[r + i][c + j] * k[i][j];
+    return conv.relu ? Math.max(0, s) : s;
+  }
+  function paintOut(p, v) {
+    const scale = conv.k === "blur" ? 1 : 4, a = Math.min(100, Math.round(Math.abs(v) / scale * 100));
+    outCells[p].style.background = v >= 0 ? `color-mix(in srgb, var(--accent) ${a}%, var(--sunk))` : `color-mix(in srgb, var(--hot) ${a}%, var(--sunk))`;
+  }
+  function stepConv() {
+    inCells.forEach((c) => c.classList.remove("win"));
+    conv.pos = (conv.pos + 1) % 49;
+    if (conv.pos === 0) outCells.forEach((c) => { c.style.background = "var(--sunk)"; });
+    const r = Math.floor(conv.pos / 7), c = conv.pos % 7;
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) inCells[(r + i) * 9 + c + j].classList.add("win");
+    const v = computeAt(conv.pos); paintOut(conv.pos, v);
+    $("#c-math").textContent = `Window at row ${r + 1}, col ${c + 1}: multiply 9 pixels by the 9 kernel numbers and add them up = ${v.toFixed(2)}${conv.relu ? " (after ReLU)" : ""}`;
+  }
+  function stopConv() { clearInterval(conv.timer); conv.timer = null; $("#conv-play").textContent = "Play"; }
+  function fullConv() { for (let p = 0; p < 49; p++) paintOut(p, computeAt(p)); }
+  $("#conv-play").addEventListener("click", () => {
+    if (conv.timer) return stopConv();
+    $("#conv-play").textContent = "Pause";
+    conv.timer = setInterval(() => { stepConv(); if (conv.pos === 48) stopConv(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 40 : 160);
+  });
+  $("#conv-step").addEventListener("click", () => { stopConv(); stepConv(); });
+  $("#conv-relu").addEventListener("click", (e) => { conv.relu = !conv.relu; e.target.setAttribute("aria-pressed", String(conv.relu)); stopConv(); fullConv(); });
+  $$("[data-kernel]").forEach((btn) => btn.addEventListener("click", () => {
+    conv.k = btn.dataset.kernel; $$("[data-kernel]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    stopConv(); conv.pos = -1; inCells.forEach((c) => c.classList.remove("win")); drawKernel(); fullConv();
+    $("#c-math").textContent = { edge: "Responds where brightness changes left→right: the lesion's left edge goes orange, its right edge teal.", blob: "Responds where a pixel is brighter than its surroundings: the lesion lights up.", blur: "Averages each 3×3 patch: smooths the image." }[conv.k];
+  }));
+  drawKernel(); fullConv();
+
+  /* ---------------- training loop highlight ---------------- */
+  const loopNodes = $$(".loop-node");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let ls = 0; setInterval(() => { loopNodes.forEach((n) => n.classList.toggle("on", Number(n.dataset.step) === ls)); ls = (ls + 1) % 4; }, 1100);
+  } else loopNodes[0].classList.add("on");
+
+  /* ---------------- confusion matrix ---------------- */
+  const CLASSES = ["Glioma", "Meningioma", "Pituitary", "No tumour"];
+  const CM = [[242, 9, 0, 2], [3, 199, 1, 9], [0, 6, 242, 3], [1, 0, 0, 150]];
+  let cmSel = 1;
+  function drawCM() {
+    const g = $("#cm-grid");
+    let h = `<div class="h">true ↓ / said →</div>` + CLASSES.map((c) => `<div class="h">${c}</div>`).join("");
+    CM.forEach((row, i) => {
+      h += `<div class="h" style="text-align:left">${CLASSES[i]}</div>`;
+      row.forEach((v, j) => {
+        let cls = "tn";
+        if (i === cmSel && j === cmSel) cls = "tp"; else if (i === cmSel) cls = "fn"; else if (j === cmSel) cls = "fp";
+        h += `<div class="v ${cls}">${v}</div>`;
+      });
+    });
+    g.innerHTML = h;
+    const tp = CM[cmSel][cmSel], fn = CM[cmSel].reduce((a, b) => a + b) - tp, fp = CM.reduce((a, r) => a + r[cmSel], 0) - tp;
+    const tn = CM.flat().reduce((a, b) => a + b) - tp - fn - fp;
+    const p = tp / (tp + fp), r = tp / (tp + fn), sp = tn / (tn + fp), f1 = 2 * p * r / (p + r);
+    $("#cm-metrics").innerHTML = [["Precision", p, `${tp} / (${tp}+${fp})`], ["Recall", r, `${tp} / (${tp}+${fn})`], ["Specificity", sp, `${tn} / (${tn}+${fp})`], ["F1", f1, "balance of the two"]]
+      .map(([k, v, f]) => `<div class="stat"><b>${(v * 100).toFixed(1)}%</b><span>${k} · ${f}</span></div>`).join("");
+    $$("#cm-pick .btn").forEach((b, i) => b.setAttribute("aria-pressed", String(i === cmSel)));
+  }
+  $("#cm-pick").innerHTML = CLASSES.map((c) => `<button class="btn" type="button">${c}</button>`).join("");
+  $$("#cm-pick .btn").forEach((b, i) => b.addEventListener("click", () => { cmSel = i; drawCM(); }));
+  drawCM();
+
+  // Repaint theme-dependent canvases when the theme flips.
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  if (mq.addEventListener) mq.addEventListener("change", drawHash);
+  new MutationObserver(drawHash).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
