@@ -121,6 +121,21 @@ The v1 model partly learned the image *source* (no-tumour images are almost all
 Br35H) rather than the tumour: see the report for the three checks. Test split
 not yet used.
 
+## External test data: none trustworthy found yet
+
+Every public 4-class "independent" dataset checked so far turns out to contain
+our training images. Always run `scripts/check_overlap.py` before trusting one.
+
+| dataset | claim | what fingerprinting found | report |
+|---|---|---|---|
+| BRISC 2025 | radiologist-reviewed | built from the same Kaggle dataset by design (stated in its paper) | not downloaded |
+| BDNeuro-MRI | clinical, one hospital | 3,322 pixel-identical, 66% copies, plus noisy/shifted copies; labels match Kaggle's 99.95% | [`reports/bdneuro_overlap/`](reports/bdneuro_overlap/README.md) |
+| PMRAM | three named hospitals | >= 56% resized Kaggle images (all pituitary); copies extend to ~57 bits | [`reports/pmram_overlap/`](reports/pmram_overlap/README.md) |
+
+Data with assured labels and clear provenance exists for some classes
+(BraTS gliomas/meningiomas, IXI healthy volunteers) but needs registration and
+3D-to-2D slice extraction, and has no pituitary class.
+
 ## Inference API and web app
 
 FastAPI serves the model; a Streamlit app calls the API (it never loads the
