@@ -29,8 +29,11 @@ class LitClassifier(L.LightningModule):
         dropout: float = 0.3,
         max_epochs: int = 30,
         class_weights: torch.Tensor | None = None,
+        preprocess: dict | None = None,
     ):
         super().__init__()
+        # `preprocess` is not used here; it is stored in hparams (and so in every
+        # checkpoint) so evaluation and the API rebuild the same eval transform.
         self.save_hyperparameters(ignore=["class_weights"])  # goes into every checkpoint
         self.model = BrainTumorCNN(num_classes=num_classes, dropout=dropout)
         # A buffer moves to the GPU with the module but is not a trainable weight.

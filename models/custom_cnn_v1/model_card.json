@@ -1,0 +1,51 @@
+{
+  "name": "custom_cnn_v1",
+  "exported": "2026-12-01",
+  "architecture": "BrainTumorCNN (4 conv blocks, from scratch)",
+  "parameters": 1173668,
+  "classes": [
+    "glioma",
+    "meningioma",
+    "pituitary",
+    "no_tumor"
+  ],
+  "input": "grayscale MRI slice, resized to 224x224",
+  "preprocess": {
+    "image_size": 224,
+    "mean": 0.17861930252569794,
+    "std": 0.19493300211133952,
+    "crop_head": false
+  },
+  "training_data": "Kaggle 'Brain Tumor MRI Dataset' v2 (Masoud Nickparvar, CC BY 4.0), cleaned and leakage-aware split; see reports/kaggle_v2_audit/",
+  "intended_use": "Teaching and research on CNNs for MRI classification.",
+  "disclaimer": "Research and educational prototype. Not a medical device, not clinically validated, and must not be used to diagnose, triage or treat anyone.",
+  "report": "reports/custom_cnn_v1/README.md",
+  "validation": {
+    "n": 867,
+    "accuracy": 0.9608,
+    "macro_f1": 0.9591,
+    "tumour_detection_sensitivity": 0.9804,
+    "per_class_recall": {
+      "glioma": 0.9565,
+      "meningioma": 0.9387,
+      "pituitary": 0.9641,
+      "no_tumor": 0.9934
+    }
+  },
+  "reliability_by_input_size": {
+    "512x512": {
+      "tumour_images": 683,
+      "tumours_missed": 1,
+      "miss_rate": 0.0015
+    },
+    "other size": {
+      "tumour_images": 33,
+      "tumours_missed": 13,
+      "miss_rate": 0.3939
+    }
+  },
+  "known_limitations": [
+    "On validation images not sized 512x512 the model called 13 of 33 tumours 'no tumour' (39%). It partly learned the image source (no-tumour training images were almost all small Br35H images) rather than the tumour.",
+    "Trained and validated on one public dataset only; no external validation."
+  ]
+}

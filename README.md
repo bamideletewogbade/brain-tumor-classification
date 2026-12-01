@@ -18,6 +18,10 @@ from scratch, then transfer learning, Grad-CAM, segmentation, and an API.
 | `src/training/lit_module.py`, `lit_train.py` | The same model and loop in PyTorch Lightning |
 | `src/evaluation/evaluate.py` | Scores any checkpoint (vanilla `.pt` or Lightning `.ckpt`) on one split: metrics, confusion matrix, per-image predictions |
 | `src/evaluation/shortcut_analysis.py` | Per-source metrics with confidence intervals, plus an intervention test: does changing only resolution/JPEG quality flip predictions? |
+| `src/data/preprocess.py` | Head cropping and acquisition-style augmentation (the shortcut fix; `--crop-head`, `--style-aug`) |
+| `src/inference/predictor.py`, `api/main.py` | Single-image inference with warnings and Grad-CAM, served by FastAPI |
+| `app/streamlit_app.py` | Web UI over the API |
+| `scripts/export_model.py` | Turns a training checkpoint into a deployable model folder with a model card |
 | `src/explainability/gradcam.py` | Grad-CAM gallery and how much of the model's attention falls outside the head |
 | `notebooks/train_kaggle_gpu.ipynb` | Full training run on a free Kaggle GPU, with a dataset-version check, curves, validation evaluation and error gallery (clones the repo, so needs Kaggle internet) |
 | `notebooks/train_kaggle_gpu_offline.ipynb` | Same run with no internet: source files and splits embedded |
@@ -116,6 +120,37 @@ a different dataset (BRISC).
 The v1 model partly learned the image *source* (no-tumour images are almost all
 Br35H) rather than the tumour: see the report for the three checks. Test split
 not yet used.
+
+## Inference API and web app
+
+FastAPI serves the model; a Streamlit app calls the API (it never loads the
+model itself). Both run from the repo root with the project's virtualenv:
+
+```powershell
+uvicorn api.main:app --port 8000
+```
+```powershell
+streamlit run app/streamlit_app.py
+```
+
+Then open http://localhost:8501 for the app, or http://localhost:8000/docs for the API.
+
+| endpoint | what it does |
+|---|---|
+| `GET /health` | liveness and the loaded model's name |
+| `GET /model` | model card: validation metrics, per-input-size miss rates, known limitations, disclaimer |
+| `POST /predict` | multipart upload (`file`): prediction, probabilities, tumour probability, warnings; `?explain=true` adds a Grad-CAM PNG |
+
+- **Models are folders** under `models/` (`model.pt` + `model_card.json`), made by
+  `scripts/export_model.py`. Each carries its own preprocessing (size,
+  normalisation, head crop), so the API always serves a model exactly as it was
+  trained. Switch with `BTC_MODEL_DIR=models/<name>`.
+- **Warnings come from the model card.** custom_cnn_v1 flags any input that isn't
+  512x512, because that's where it misses 39% of tumours; colour images are flagged too.
+- **Errors:** 413 over 10 MB (`BTC_MAX_UPLOAD_MB`), 415 not a readable image, 422 under 64 px.
+- **Tests:** `python -m pytest tests -q` runs the API against the real exported model.
+- The app's sample images (`app/examples/`) include a known failure, so the
+  limitation is visible in the demo rather than hidden.
 
 ## Training on a GPU
 

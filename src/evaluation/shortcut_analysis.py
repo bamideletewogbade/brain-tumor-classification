@@ -27,7 +27,7 @@ import pandas as pd
 import torch
 from PIL import Image
 
-from src.data.dataset import build_transforms, load_stats
+from src.data.dataset import eval_transform, load_stats
 from src.evaluation.evaluate import load_model
 
 TUMOURS = ("glioma", "meningioma", "pituitary")
@@ -140,8 +140,8 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     stats = load_stats(args.splits)
     classes = stats["classes"]
-    transform = build_transforms(args.image_size, stats["mean"], stats["std"], train=False)
-    model = load_model(args.checkpoint, len(classes), device)
+    model, spec = load_model(args.checkpoint, device, fallback_stats=stats, fallback_image_size=args.image_size)
+    transform = eval_transform(spec)  # includes head cropping if the model was trained with it
 
     preds = pd.read_csv(args.predictions)
     sizes = pd.read_csv(args.splits / "splits.csv")[["path", "width", "height"]]

@@ -76,13 +76,16 @@ def main() -> None:
     ap.add_argument("--num-workers", type=int, default=2)
     ap.add_argument("--class-weights", action="store_true", help="Weight the loss by inverse class frequency")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--crop-head", action="store_true", help="Crop each image to the head and pad to square")
+    ap.add_argument("--style-aug", action="store_true", help="Random downscale/blur/JPEG during training")
     ap.add_argument("--eval-test", action="store_true", help="Evaluate the best checkpoint on the test split")
     args = ap.parse_args()
 
     seed_everything(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    loaders, classes, weights = build_dataloaders(
-        args.splits, args.raw_root, args.image_size, args.batch_size, args.num_workers
+    loaders, classes, weights, spec = build_dataloaders(
+        args.splits, args.raw_root, args.image_size, args.batch_size, args.num_workers,
+        crop_head=args.crop_head, style_aug=args.style_aug,
     )
 
     model = BrainTumorCNN(num_classes=len(classes), dropout=args.dropout).to(device)
@@ -111,7 +114,8 @@ def main() -> None:
             best_f1 = val_m["macro_f1"]
             # Plain types only, so torch.load(weights_only=True) can read it back.
             run_args = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
-            torch.save({"model": model.state_dict(), "epoch": epoch, "classes": classes, "args": run_args},
+            torch.save({"model": model.state_dict(), "epoch": epoch, "classes": classes, "args": run_args,
+                        "preprocess": spec, "val_metrics": {k: val_m[k] for k in ("accuracy", "macro_f1", "loss")}},
                        args.out / "best.pt")
         print(f"epoch {epoch:3d} | lr {lr:.2e} | train loss {train_m['loss']:.4f} acc {train_m['accuracy']:.3f} "
               f"| val loss {val_m['loss']:.4f} acc {val_m['accuracy']:.3f} f1 {val_m['macro_f1']:.3f}"
@@ -121,7 +125,7 @@ def main() -> None:
     print(f"best val macro-F1 {best_f1:.4f}; checkpoint at {args.out / 'best.pt'}")
 
     if args.eval_test:
-        ckpt = torch.load(args.out / "best.pt", map_location=device)
+        ckpt = torch.load(args.out / "best.pt", map_location=device, weights_only=False)
         model.load_state_dict(ckpt["model"])
         test_m = run_epoch(model, loaders["test"], criterion, device, classes)
         (args.out / "test_metrics.json").write_text(json.dumps(test_m, indent=2))

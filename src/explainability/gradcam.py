@@ -26,7 +26,7 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-from src.data.dataset import build_transforms, load_stats
+from src.data.dataset import display_image, eval_transform, load_stats
 from src.evaluation.evaluate import load_model
 
 TUMOURS = ("glioma", "meningioma", "pituitary")
@@ -41,7 +41,8 @@ class GradCAM:
 
     def _save(self, module, inputs, output):
         self.activations = output
-        output.register_hook(lambda g: setattr(self, "gradients", g))
+        if output.requires_grad:  # plain predictions run under no_grad; nothing to hook then
+            output.register_hook(lambda g: setattr(self, "gradients", g))
 
     def __call__(self, x: torch.Tensor, class_idx: int | None = None) -> tuple[np.ndarray, int, np.ndarray]:
         """x: (1, C, H, W). Returns (cam in [0,1] at HxW, explained class, softmax probs)."""
@@ -99,8 +100,8 @@ def main() -> None:
     device = torch.device("cpu")  # hooks + per-image backward; CPU is plenty for a few hundred images
     stats = load_stats(args.splits)
     classes = stats["classes"]
-    tf = build_transforms(args.image_size, stats["mean"], stats["std"], train=False)
-    model = load_model(args.checkpoint, len(classes), device)
+    model, spec = load_model(args.checkpoint, device, fallback_stats=stats, fallback_image_size=args.image_size)
+    tf = eval_transform(spec)
     gc = GradCAM(model, last_conv_relu(model))
 
     preds = pd.read_csv(args.predictions).merge(
@@ -131,8 +132,8 @@ def main() -> None:
     def explain(path: str):
         with Image.open(args.raw_root / path) as im:
             g = im.convert("L")
-            x = tf(g)[None].to(device).requires_grad_(False)
-            gray = np.asarray(g.resize((args.image_size, args.image_size)), dtype=np.float32) / 255.0
+            x = tf(g)[None].to(device)
+            gray = display_image(g, spec)  # what the network saw (cropped if the model crops)
         cam, c, probs = gc(x)
         return gray, cam, c, probs
 

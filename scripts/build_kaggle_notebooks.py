@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO_URL = "https://github.com/bamideletewogbade/brain-tumor-classification"
 SPLITS_DIR = ROOT / "data" / "splits" / "kaggle"
 SOURCE_FILES = [
+    "src/data/preprocess.py",
     "src/data/dataset.py",
     "src/models/custom_cnn.py",
     "src/evaluation/metrics.py",

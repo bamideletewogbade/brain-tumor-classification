@@ -10,3 +10,5 @@ checkpoints/
 experiments/
 lightning_logs/
 wandb/
+.claude/
+.pytest_cache/

@@ -19,24 +19,39 @@ import numpy as np
 import pandas as pd
 import torch
 
-from src.data.dataset import build_dataloaders
+from src.data.dataset import eval_transform, load_stats, split_loader
 from src.evaluation.metrics import classification_metrics, confusion_matrix
 from src.models.custom_cnn import BrainTumorCNN
 
 
-def load_model(path: Path, num_classes: int, device) -> BrainTumorCNN:
-    # weights_only=False: Lightning checkpoints carry training state beyond
-    # tensors. Only load checkpoints you produced yourself.
+def load_model(path: Path, device, fallback_stats: dict | None = None, fallback_image_size: int = 224):
+    """Load any of our checkpoint formats. Returns (model in eval mode, preprocessing spec).
+
+    Formats: vanilla_train best.pt, Lightning .ckpt, and the slim exported
+    model.pt (scripts/export_model.py). Checkpoints from before the spec was
+    saved (custom CNN v1) fall back to the splits' stats.json, no cropping.
+    weights_only=False: Lightning checkpoints carry training state beyond
+    tensors. Only load checkpoints you produced yourself.
+    """
     ckpt = torch.load(path, map_location=device, weights_only=False)
     if "state_dict" in ckpt:  # Lightning
         hp = ckpt.get("hyper_parameters", {})
-        model = BrainTumorCNN(num_classes=hp.get("num_classes", num_classes), dropout=hp.get("dropout", 0.3))
+        spec = hp.get("preprocess")
+        num_classes, dropout = hp.get("num_classes", 4), hp.get("dropout", 0.3)
         state = {k.removeprefix("model."): v for k, v in ckpt["state_dict"].items() if k.startswith("model.")}
-    else:  # vanilla
-        model = BrainTumorCNN(num_classes=num_classes, dropout=ckpt.get("args", {}).get("dropout", 0.3))
+    else:  # vanilla best.pt or exported model.pt
+        spec = ckpt.get("preprocess")
+        num_classes = len(ckpt.get("classes", [])) or 4
+        dropout = ckpt.get("args", {}).get("dropout", 0.3)
         state = ckpt["model"]
+    if spec is None:
+        if fallback_stats is None:
+            raise ValueError(f"{path} has no saved preprocessing; pass the splits' stats.json as fallback")
+        spec = {"image_size": fallback_image_size, "mean": fallback_stats["mean"], "std": fallback_stats["std"],
+                "crop_head": False, "classes": fallback_stats["classes"]}
+    model = BrainTumorCNN(num_classes=num_classes, dropout=dropout)
     model.load_state_dict(state)
-    return model.to(device).eval()
+    return model.to(device).eval(), spec
 
 
 @torch.no_grad()
@@ -82,26 +97,20 @@ def main() -> None:
     args = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    loaders, classes, _ = build_dataloaders(args.splits, args.raw_root, args.image_size, args.batch_size, args.num_workers)
-    loader = loaders[args.split]
-    if args.split == "train":
-        # The train loader shuffles and augments; evaluate on clean, ordered images instead.
-        from torch.utils.data import DataLoader
-        from src.data.dataset import MRIDataset, build_transforms, load_stats
-        stats = load_stats(args.splits)
-        df = pd.read_csv(args.splits / "splits.csv")
-        ds = MRIDataset(df[df["split"] == "train"], args.raw_root,
-                        build_transforms(args.image_size, stats["mean"], stats["std"], train=False))
-        loader = DataLoader(ds, batch_size=args.batch_size, num_workers=args.num_workers)
-
-    model = load_model(args.checkpoint, len(classes), device)
+    stats = load_stats(args.splits)
+    classes = stats["classes"]
+    model, spec = load_model(args.checkpoint, device, fallback_stats=stats, fallback_image_size=args.image_size)
+    # Always ordered and un-augmented, built from the preprocessing the model was trained with.
+    loader = split_loader(args.splits, args.raw_root, args.split, eval_transform(spec),
+                          args.batch_size, args.num_workers)
     probs = predict(model, loader, device)
     y_true = np.asarray(loader.dataset.labels)
     y_pred = probs.argmax(axis=1)
 
     cm = confusion_matrix(y_true, y_pred, len(classes))
     metrics = classification_metrics(cm, classes)
-    metrics.update({"checkpoint": str(args.checkpoint), "split": args.split, "n": int(len(y_true))})
+    metrics.update({"checkpoint": str(args.checkpoint), "split": args.split, "n": int(len(y_true)),
+                    "preprocess": spec})
 
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "metrics.json").write_text(json.dumps(metrics, indent=2))

@@ -34,12 +34,15 @@ def main() -> None:
     ap.add_argument("--patience", type=int, default=8, help="Early-stopping patience in epochs")
     ap.add_argument("--logger", choices=["csv", "wandb"], default="csv")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--crop-head", action="store_true", help="Crop each image to the head and pad to square")
+    ap.add_argument("--style-aug", action="store_true", help="Random downscale/blur/JPEG during training")
     ap.add_argument("--eval-test", action="store_true", help="Evaluate the best checkpoint on the test split")
     args = ap.parse_args()
 
     L.seed_everything(args.seed, workers=True)
-    loaders, classes, weights = build_dataloaders(
-        args.splits, args.raw_root, args.image_size, args.batch_size, args.num_workers
+    loaders, classes, weights, spec = build_dataloaders(
+        args.splits, args.raw_root, args.image_size, args.batch_size, args.num_workers,
+        crop_head=args.crop_head, style_aug=args.style_aug,
     )
 
     model = LitClassifier(
@@ -49,6 +52,7 @@ def main() -> None:
         dropout=args.dropout,
         max_epochs=args.epochs,
         class_weights=weights if args.class_weights else None,
+        preprocess=spec,
     )
 
     if args.logger == "wandb":
