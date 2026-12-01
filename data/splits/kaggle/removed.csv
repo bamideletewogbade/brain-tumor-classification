@@ -1,0 +1,1131 @@
+path,label,reason
+Testing/glioma/Te-gl_140.jpg,glioma,near copy (<=3 bits) of Testing/glioma/Te-gl_76.jpg
+Testing/glioma/Te-gl_160.jpg,glioma,"excluded: label conflict: same scan as Te-me_159, Tr-me_1122 (meningioma)"
+Testing/glioma/Te-gl_178.jpg,glioma,exact copy of Testing/glioma/Te-gl_170.jpg
+Testing/glioma/Te-gl_225.jpg,glioma,exact copy of Testing/glioma/Te-gl_216.jpg
+Testing/glioma/Te-gl_228.jpg,glioma,exact copy of Testing/glioma/Te-gl_171.jpg
+Testing/glioma/Te-gl_238.jpg,glioma,exact copy of Testing/glioma/Te-gl_140.jpg
+Testing/glioma/Te-gl_259.jpg,glioma,exact copy of Testing/glioma/Te-gl_204.jpg
+Testing/glioma/Te-gl_272.jpg,glioma,exact copy of Testing/glioma/Te-gl_212.jpg
+Testing/glioma/Te-gl_278.jpg,glioma,exact copy of Testing/glioma/Te-gl_166.jpg
+Testing/glioma/Te-gl_29.jpg,glioma,exact copy of Testing/glioma/Te-gl_270.jpg
+Testing/glioma/Te-gl_303.jpg,glioma,exact copy of Testing/glioma/Te-gl_129.jpg
+Testing/glioma/Te-gl_338.jpg,glioma,exact copy of Testing/glioma/Te-gl_212.jpg
+Testing/glioma/Te-gl_359.jpg,glioma,exact copy of Testing/glioma/Te-gl_162.jpg
+Testing/glioma/Te-gl_36.jpg,glioma,exact copy of Testing/glioma/Te-gl_177.jpg
+Testing/glioma/Te-gl_364.jpg,glioma,exact copy of Testing/glioma/Te-gl_299.jpg
+Testing/glioma/Te-gl_389.jpg,glioma,exact copy of Testing/glioma/Te-gl_32.jpg
+Testing/glioma/Te-gl_59.jpg,glioma,exact copy of Testing/glioma/Te-gl_144.jpg
+Testing/glioma/Te-gl_68.jpg,glioma,"excluded: label conflict: same scan as Te-me_50/61/96, Tr-me_458/468/714 (meningioma)"
+Testing/glioma/Te-gl_72.jpg,glioma,exact copy of Testing/glioma/Te-gl_143.jpg
+Testing/glioma/Te-gl_85.jpg,glioma,exact copy of Testing/glioma/Te-gl_253.jpg
+Testing/meningioma/Te-aug-me_1.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_10.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_100.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_101.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_102.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_103.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_11.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_12.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_13.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_14.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_15.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_16.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_17.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_18.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_19.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_2.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_20.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_21.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_22.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_23.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_24.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_25.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_26.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_27.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_28.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_29.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_3.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_30.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_31.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_32.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_33.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_34.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_35.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_36.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_37.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_38.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_39.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_4.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_40.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_41.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_42.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_43.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_44.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_45.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_46.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_47.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_48.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_49.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_5.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_50.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_51.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_52.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_53.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_54.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_55.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_56.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_57.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_58.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_59.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_6.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_60.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_61.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_62.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_63.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_64.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_65.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_66.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_67.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_68.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_69.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_7.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_70.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_71.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_72.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_73.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_74.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_75.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_76.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_77.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_78.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_79.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_8.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_80.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_81.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_82.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_83.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_84.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_85.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_86.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_87.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_88.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_89.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_9.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_90.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_91.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_92.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_93.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_94.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_95.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_96.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_97.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_98.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-aug-me_99.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Testing/meningioma/Te-me_157.jpg,meningioma,near copy (<=3 bits) of Testing/meningioma/Te-me_230.jpg
+Testing/meningioma/Te-me_198.jpg,meningioma,exact copy of Testing/meningioma/Te-me_179.jpg
+Testing/meningioma/Te-me_214.jpg,meningioma,near copy (<=3 bits) of Testing/meningioma/Te-me_262.jpg
+Testing/meningioma/Te-me_235.jpg,meningioma,exact copy of Testing/meningioma/Te-me_116.jpg
+Testing/meningioma/Te-me_252.jpg,meningioma,near copy (<=3 bits) of Testing/meningioma/Te-me_2.jpg
+Testing/meningioma/Te-me_42.jpg,meningioma,near copy (<=3 bits) of Testing/meningioma/Te-me_262.jpg
+Testing/meningioma/Te-me_45.jpg,meningioma,exact copy of Testing/meningioma/Te-me_182.jpg
+Testing/meningioma/Te-me_70.jpg,meningioma,exact copy of Testing/meningioma/Te-me_295.jpg
+Testing/meningioma/Te-me_96.jpg,meningioma,near copy (<=3 bits) of Testing/meningioma/Te-me_61.jpg
+Testing/notumor/Te-no_101.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_185.jpg
+Testing/notumor/Te-no_110.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_342.jpg
+Testing/notumor/Te-no_129.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_131.jpg
+Testing/notumor/Te-no_140.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1062.jpg
+Testing/notumor/Te-no_146.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_83.jpg
+Testing/notumor/Te-no_147.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_131.jpg
+Testing/notumor/Te-no_160.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_100.jpg
+Testing/notumor/Te-no_161.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Testing/notumor/Te-no_168.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Testing/notumor/Te-no_173.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_142.jpg
+Testing/notumor/Te-no_175.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Testing/notumor/Te-no_189.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_271.jpg
+Testing/notumor/Te-no_190.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_200.jpg
+Testing/notumor/Te-no_195.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_185.jpg
+Testing/notumor/Te-no_196.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_306.jpg
+Testing/notumor/Te-no_198.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_85.jpg
+Testing/notumor/Te-no_202.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_117.jpg
+Testing/notumor/Te-no_203.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_124.jpg
+Testing/notumor/Te-no_207.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_170.jpg
+Testing/notumor/Te-no_209.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_113.jpg
+Testing/notumor/Te-no_213.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_21.jpg
+Testing/notumor/Te-no_216.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_182.jpg
+Testing/notumor/Te-no_222.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_14.jpg
+Testing/notumor/Te-no_235.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Testing/notumor/Te-no_242.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1364.jpg
+Testing/notumor/Te-no_243.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Testing/notumor/Te-no_25.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_85.jpg
+Testing/notumor/Te-no_256.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_128.jpg
+Testing/notumor/Te-no_258.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_139.jpg
+Testing/notumor/Te-no_260.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_271.jpg
+Testing/notumor/Te-no_261.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_249.jpg
+Testing/notumor/Te-no_262.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_171.jpg
+Testing/notumor/Te-no_264.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_323.jpg
+Testing/notumor/Te-no_265.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_498.jpg
+Testing/notumor/Te-no_266.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1364.jpg
+Testing/notumor/Te-no_267.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_136.jpg
+Testing/notumor/Te-no_270.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_153.jpg
+Testing/notumor/Te-no_274.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_306.jpg
+Testing/notumor/Te-no_275.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_322.jpg
+Testing/notumor/Te-no_283.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_184.jpg
+Testing/notumor/Te-no_285.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_163.jpg
+Testing/notumor/Te-no_294.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_263.jpg
+Testing/notumor/Te-no_303.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_185.jpg
+Testing/notumor/Te-no_305.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_15.jpg
+Testing/notumor/Te-no_308.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_301.jpg
+Testing/notumor/Te-no_312.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_299.jpg
+Testing/notumor/Te-no_317.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_2.jpg
+Testing/notumor/Te-no_32.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_155.jpg
+Testing/notumor/Te-no_320.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_226.jpg
+Testing/notumor/Te-no_326.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_282.jpg
+Testing/notumor/Te-no_327.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Testing/notumor/Te-no_328.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_105.jpg
+Testing/notumor/Te-no_329.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Testing/notumor/Te-no_333.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_108.jpg
+Testing/notumor/Te-no_334.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_113.jpg
+Testing/notumor/Te-no_337.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_21.jpg
+Testing/notumor/Te-no_340.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_226.jpg
+Testing/notumor/Te-no_343.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_280.jpg
+Testing/notumor/Te-no_344.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_163.jpg
+Testing/notumor/Te-no_345.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_236.jpg
+Testing/notumor/Te-no_346.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_286.jpg
+Testing/notumor/Te-no_349.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_164.jpg
+Testing/notumor/Te-no_35.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Testing/notumor/Te-no_350.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_289.jpg
+Testing/notumor/Te-no_352.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_29.jpg
+Testing/notumor/Te-no_353.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_197.jpg
+Testing/notumor/Te-no_357.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Testing/notumor/Te-no_360.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_296.jpg
+Testing/notumor/Te-no_366.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_137.jpg
+Testing/notumor/Te-no_368.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_181.jpg
+Testing/notumor/Te-no_369.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_232.jpg
+Testing/notumor/Te-no_370.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_199.jpg
+Testing/notumor/Te-no_372.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_163.jpg
+Testing/notumor/Te-no_374.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_124.jpg
+Testing/notumor/Te-no_382.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_117.jpg
+Testing/notumor/Te-no_383.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Testing/notumor/Te-no_386.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_224.jpg
+Testing/notumor/Te-no_387.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_176.jpg
+Testing/notumor/Te-no_388.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1062.jpg
+Testing/notumor/Te-no_390.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_244.jpg
+Testing/notumor/Te-no_393.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_151.jpg
+Testing/notumor/Te-no_395.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_131.jpg
+Testing/notumor/Te-no_396.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Testing/notumor/Te-no_397.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_171.jpg
+Testing/notumor/Te-no_42.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_141.jpg
+Testing/notumor/Te-no_5.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_16.jpg
+Testing/notumor/Te-no_50.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_204.jpg
+Testing/notumor/Te-no_57.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_282.jpg
+Testing/notumor/Te-no_58.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_134.jpg
+Testing/notumor/Te-no_59.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_223.jpg
+Testing/notumor/Te-no_6.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_384.jpg
+Testing/notumor/Te-no_60.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_133.jpg
+Testing/notumor/Te-no_61.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Testing/notumor/Te-no_62.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_392.jpg
+Testing/notumor/Te-no_63.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_1.jpg
+Testing/notumor/Te-no_64.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_27.jpg
+Testing/notumor/Te-no_66.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_164.jpg
+Testing/notumor/Te-no_68.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_323.jpg
+Testing/notumor/Te-no_7.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_394.jpg
+Testing/notumor/Te-no_71.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Testing/notumor/Te-no_75.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_157.jpg
+Testing/notumor/Te-no_76.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_363.jpg
+Testing/notumor/Te-no_80.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_361.jpg
+Testing/notumor/Te-no_88.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_180.jpg
+Testing/notumor/Te-no_89.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_185.jpg
+Testing/notumor/Te-no_90.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_85.jpg
+Testing/notumor/Te-no_91.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_137.jpg
+Testing/notumor/Te-no_93.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_126.jpg
+Testing/notumor/Te-no_96.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_667.jpg
+Testing/notumor/Te-no_98.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_378.jpg
+Training/glioma/Tr-gl_1057.jpg,glioma,exact copy of Testing/glioma/Te-gl_311.jpg
+Training/glioma/Tr-gl_1271.jpg,glioma,exact copy of Testing/glioma/Te-gl_169.jpg
+Training/glioma/Tr-gl_361.jpg,glioma,exact copy of Testing/glioma/Te-gl_299.jpg
+Training/glioma/Tr-gl_420.jpg,glioma,exact copy of Testing/glioma/Te-gl_233.jpg
+Training/meningioma/Tr-aug-me_1.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_10.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_100.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_11.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_12.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_13.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_14.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_15.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_16.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_17.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_18.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_19.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_2.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_20.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_21.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_22.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_23.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_24.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_25.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_26.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_27.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_28.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_29.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_3.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_30.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_31.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_32.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_33.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_34.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_35.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_36.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_37.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_38.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_39.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_4.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_40.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_41.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_42.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_43.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_44.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_45.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_46.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_47.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_48.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_49.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_5.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_50.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_51.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_52.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_53.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_54.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_55.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_56.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_57.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_58.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_59.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_6.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_60.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_61.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_62.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_63.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_64.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_65.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_66.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_67.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_68.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_69.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_7.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_70.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_71.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_72.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_73.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_74.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_75.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_76.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_77.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_78.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_79.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_8.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_80.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_81.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_82.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_83.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_84.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_85.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_86.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_87.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_88.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_89.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_9.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_90.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_91.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_92.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_93.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_94.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_95.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_96.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_97.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_98.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-aug-me_99.jpg,meningioma,"excluded: augmented copy, not an independent scan"
+Training/meningioma/Tr-me_1044.jpg,meningioma,exact copy of Testing/meningioma/Te-me_157.jpg
+Training/meningioma/Tr-me_1057.jpg,meningioma,exact copy of Testing/meningioma/Te-me_270.jpg
+Training/meningioma/Tr-me_1069.jpg,meningioma,exact copy of Testing/meningioma/Te-me_2.jpg
+Training/meningioma/Tr-me_1083.jpg,meningioma,exact copy of Testing/meningioma/Te-me_5.jpg
+Training/meningioma/Tr-me_109.jpg,meningioma,exact copy of Testing/meningioma/Te-me_30.jpg
+Training/meningioma/Tr-me_1091.jpg,meningioma,exact copy of Testing/meningioma/Te-me_95.jpg
+Training/meningioma/Tr-me_110.jpg,meningioma,exact copy of Testing/meningioma/Te-me_174.jpg
+Training/meningioma/Tr-me_1110.jpg,meningioma,exact copy of Testing/meningioma/Te-me_42.jpg
+Training/meningioma/Tr-me_1112.jpg,meningioma,exact copy of Testing/meningioma/Te-me_165.jpg
+Training/meningioma/Tr-me_1121.jpg,meningioma,exact copy of Testing/meningioma/Te-me_86.jpg
+Training/meningioma/Tr-me_1122.jpg,meningioma,exact copy of Testing/meningioma/Te-me_159.jpg
+Training/meningioma/Tr-me_1146.jpg,meningioma,exact copy of Testing/meningioma/Te-me_241.jpg
+Training/meningioma/Tr-me_1163.jpg,meningioma,exact copy of Testing/meningioma/Te-me_274.jpg
+Training/meningioma/Tr-me_1166.jpg,meningioma,exact copy of Testing/meningioma/Te-me_31.jpg
+Training/meningioma/Tr-me_1168.jpg,meningioma,exact copy of Testing/meningioma/Te-me_71.jpg
+Training/meningioma/Tr-me_1194.jpg,meningioma,exact copy of Testing/meningioma/Te-me_158.jpg
+Training/meningioma/Tr-me_1198.jpg,meningioma,exact copy of Testing/meningioma/Te-me_66.jpg
+Training/meningioma/Tr-me_1225.jpg,meningioma,exact copy of Testing/meningioma/Te-me_39.jpg
+Training/meningioma/Tr-me_1249.jpg,meningioma,exact copy of Testing/meningioma/Te-me_266.jpg
+Training/meningioma/Tr-me_126.jpg,meningioma,exact copy of Testing/meningioma/Te-me_265.jpg
+Training/meningioma/Tr-me_1262.jpg,meningioma,exact copy of Testing/meningioma/Te-me_207.jpg
+Training/meningioma/Tr-me_1282.jpg,meningioma,near copy (<=3 bits) of Testing/meningioma/Te-me_125.jpg
+Training/meningioma/Tr-me_1286.jpg,meningioma,exact copy of Testing/meningioma/Te-me_4.jpg
+Training/meningioma/Tr-me_1289.jpg,meningioma,exact copy of Testing/meningioma/Te-me_285.jpg
+Training/meningioma/Tr-me_1290.jpg,meningioma,exact copy of Testing/meningioma/Te-me_37.jpg
+Training/meningioma/Tr-me_131.jpg,meningioma,exact copy of Testing/meningioma/Te-me_93.jpg
+Training/meningioma/Tr-me_145.jpg,meningioma,exact copy of Testing/meningioma/Te-me_296.jpg
+Training/meningioma/Tr-me_154.jpg,meningioma,exact copy of Testing/meningioma/Te-me_52.jpg
+Training/meningioma/Tr-me_158.jpg,meningioma,exact copy of Testing/meningioma/Te-me_231.jpg
+Training/meningioma/Tr-me_167.jpg,meningioma,exact copy of Testing/meningioma/Te-me_276.jpg
+Training/meningioma/Tr-me_19.jpg,meningioma,exact copy of Testing/meningioma/Te-me_184.jpg
+Training/meningioma/Tr-me_200.jpg,meningioma,exact copy of Testing/meningioma/Te-me_54.jpg
+Training/meningioma/Tr-me_205.jpg,meningioma,exact copy of Testing/meningioma/Te-me_232.jpg
+Training/meningioma/Tr-me_219.jpg,meningioma,exact copy of Training/meningioma/Tr-me_1094.jpg
+Training/meningioma/Tr-me_238.jpg,meningioma,exact copy of Testing/meningioma/Te-me_230.jpg
+Training/meningioma/Tr-me_239.jpg,meningioma,exact copy of Testing/meningioma/Te-me_167.jpg
+Training/meningioma/Tr-me_3.jpg,meningioma,exact copy of Testing/meningioma/Te-me_195.jpg
+Training/meningioma/Tr-me_330.jpg,meningioma,exact copy of Testing/meningioma/Te-me_216.jpg
+Training/meningioma/Tr-me_331.jpg,meningioma,exact copy of Testing/meningioma/Te-me_18.jpg
+Training/meningioma/Tr-me_339.jpg,meningioma,exact copy of Testing/meningioma/Te-me_116.jpg
+Training/meningioma/Tr-me_36.jpg,meningioma,exact copy of Testing/meningioma/Te-me_1.jpg
+Training/meningioma/Tr-me_373.jpg,meningioma,exact copy of Testing/meningioma/Te-me_20.jpg
+Training/meningioma/Tr-me_404.jpg,meningioma,exact copy of Testing/meningioma/Te-me_101.jpg
+Training/meningioma/Tr-me_421.jpg,meningioma,exact copy of Testing/meningioma/Te-me_208.jpg
+Training/meningioma/Tr-me_424.jpg,meningioma,exact copy of Testing/meningioma/Te-me_49.jpg
+Training/meningioma/Tr-me_432.jpg,meningioma,exact copy of Testing/meningioma/Te-me_179.jpg
+Training/meningioma/Tr-me_437.jpg,meningioma,exact copy of Testing/meningioma/Te-me_197.jpg
+Training/meningioma/Tr-me_450.jpg,meningioma,exact copy of Testing/meningioma/Te-me_251.jpg
+Training/meningioma/Tr-me_453.jpg,meningioma,exact copy of Testing/meningioma/Te-me_171.jpg
+Training/meningioma/Tr-me_458.jpg,meningioma,exact copy of Testing/meningioma/Te-me_96.jpg
+Training/meningioma/Tr-me_464.jpg,meningioma,near copy (<=3 bits) of Testing/meningioma/Te-me_262.jpg
+Training/meningioma/Tr-me_465.jpg,meningioma,exact copy of Testing/meningioma/Te-me_202.jpg
+Training/meningioma/Tr-me_468.jpg,meningioma,exact copy of Testing/meningioma/Te-me_50.jpg
+Training/meningioma/Tr-me_472.jpg,meningioma,exact copy of Testing/meningioma/Te-me_190.jpg
+Training/meningioma/Tr-me_479.jpg,meningioma,exact copy of Testing/meningioma/Te-me_278.jpg
+Training/meningioma/Tr-me_486.jpg,meningioma,exact copy of Testing/meningioma/Te-me_8.jpg
+Training/meningioma/Tr-me_489.jpg,meningioma,exact copy of Testing/meningioma/Te-me_213.jpg
+Training/meningioma/Tr-me_497.jpg,meningioma,exact copy of Testing/meningioma/Te-me_228.jpg
+Training/meningioma/Tr-me_50.jpg,meningioma,exact copy of Testing/meningioma/Te-me_277.jpg
+Training/meningioma/Tr-me_52.jpg,meningioma,exact copy of Testing/meningioma/Te-me_187.jpg
+Training/meningioma/Tr-me_530.jpg,meningioma,exact copy of Testing/meningioma/Te-me_105.jpg
+Training/meningioma/Tr-me_534.jpg,meningioma,exact copy of Testing/meningioma/Te-me_116.jpg
+Training/meningioma/Tr-me_543.jpg,meningioma,exact copy of Testing/meningioma/Te-me_252.jpg
+Training/meningioma/Tr-me_553.jpg,meningioma,exact copy of Testing/meningioma/Te-me_259.jpg
+Training/meningioma/Tr-me_557.jpg,meningioma,exact copy of Testing/meningioma/Te-me_138.jpg
+Training/meningioma/Tr-me_561.jpg,meningioma,exact copy of Testing/meningioma/Te-me_179.jpg
+Training/meningioma/Tr-me_583.jpg,meningioma,exact copy of Testing/meningioma/Te-me_82.jpg
+Training/meningioma/Tr-me_597.jpg,meningioma,exact copy of Testing/meningioma/Te-me_290.jpg
+Training/meningioma/Tr-me_616.jpg,meningioma,exact copy of Testing/meningioma/Te-me_180.jpg
+Training/meningioma/Tr-me_639.jpg,meningioma,exact copy of Testing/meningioma/Te-me_214.jpg
+Training/meningioma/Tr-me_661.jpg,meningioma,exact copy of Testing/meningioma/Te-me_205.jpg
+Training/meningioma/Tr-me_666.jpg,meningioma,exact copy of Testing/meningioma/Te-me_137.jpg
+Training/meningioma/Tr-me_678.jpg,meningioma,exact copy of Testing/meningioma/Te-me_62.jpg
+Training/meningioma/Tr-me_684.jpg,meningioma,exact copy of Testing/meningioma/Te-me_29.jpg
+Training/meningioma/Tr-me_688.jpg,meningioma,exact copy of Testing/meningioma/Te-me_229.jpg
+Training/meningioma/Tr-me_706.jpg,meningioma,exact copy of Testing/meningioma/Te-me_121.jpg
+Training/meningioma/Tr-me_714.jpg,meningioma,exact copy of Testing/meningioma/Te-me_61.jpg
+Training/meningioma/Tr-me_715.jpg,meningioma,exact copy of Testing/meningioma/Te-me_9.jpg
+Training/meningioma/Tr-me_717.jpg,meningioma,exact copy of Testing/meningioma/Te-me_75.jpg
+Training/meningioma/Tr-me_726.jpg,meningioma,exact copy of Testing/meningioma/Te-me_252.jpg
+Training/meningioma/Tr-me_737.jpg,meningioma,exact copy of Testing/meningioma/Te-me_175.jpg
+Training/meningioma/Tr-me_740.jpg,meningioma,exact copy of Testing/meningioma/Te-me_81.jpg
+Training/meningioma/Tr-me_753.jpg,meningioma,exact copy of Testing/meningioma/Te-me_206.jpg
+Training/meningioma/Tr-me_758.jpg,meningioma,exact copy of Testing/meningioma/Te-me_162.jpg
+Training/meningioma/Tr-me_760.jpg,meningioma,exact copy of Testing/meningioma/Te-me_234.jpg
+Training/meningioma/Tr-me_771.jpg,meningioma,exact copy of Testing/meningioma/Te-me_19.jpg
+Training/meningioma/Tr-me_776.jpg,meningioma,exact copy of Testing/meningioma/Te-me_253.jpg
+Training/meningioma/Tr-me_799.jpg,meningioma,exact copy of Testing/meningioma/Te-me_293.jpg
+Training/meningioma/Tr-me_836.jpg,meningioma,exact copy of Training/meningioma/Tr-me_1101.jpg
+Training/meningioma/Tr-me_845.jpg,meningioma,exact copy of Testing/meningioma/Te-me_126.jpg
+Training/meningioma/Tr-me_846.jpg,meningioma,exact copy of Testing/meningioma/Te-me_117.jpg
+Training/meningioma/Tr-me_86.jpg,meningioma,exact copy of Testing/meningioma/Te-me_116.jpg
+Training/meningioma/Tr-me_865.jpg,meningioma,exact copy of Testing/meningioma/Te-me_111.jpg
+Training/meningioma/Tr-me_877.jpg,meningioma,exact copy of Testing/meningioma/Te-me_109.jpg
+Training/meningioma/Tr-me_880.jpg,meningioma,exact copy of Testing/meningioma/Te-me_243.jpg
+Training/meningioma/Tr-me_897.jpg,meningioma,exact copy of Testing/meningioma/Te-me_279.jpg
+Training/meningioma/Tr-me_905.jpg,meningioma,exact copy of Testing/meningioma/Te-me_83.jpg
+Training/meningioma/Tr-me_920.jpg,meningioma,exact copy of Testing/meningioma/Te-me_219.jpg
+Training/meningioma/Tr-me_946.jpg,meningioma,exact copy of Testing/meningioma/Te-me_94.jpg
+Training/meningioma/Tr-me_954.jpg,meningioma,exact copy of Testing/meningioma/Te-me_280.jpg
+Training/meningioma/Tr-me_957.jpg,meningioma,exact copy of Testing/meningioma/Te-me_156.jpg
+Training/meningioma/Tr-me_960.jpg,meningioma,exact copy of Testing/meningioma/Te-me_149.jpg
+Training/meningioma/Tr-me_962.jpg,meningioma,exact copy of Testing/meningioma/Te-me_113.jpg
+Training/meningioma/Tr-me_965.jpg,meningioma,exact copy of Testing/meningioma/Te-me_223.jpg
+Training/meningioma/Tr-me_980.jpg,meningioma,exact copy of Testing/meningioma/Te-me_288.jpg
+Training/meningioma/Tr-me_99.jpg,meningioma,exact copy of Testing/meningioma/Te-me_26.jpg
+Training/notumor/Tr-no_1.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_184.jpg
+Training/notumor/Tr-no_1002.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_332.jpg
+Training/notumor/Tr-no_1004.jpg,no_tumor,exact copy of Testing/notumor/Te-no_194.jpg
+Training/notumor/Tr-no_1008.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_339.jpg
+Training/notumor/Tr-no_1009.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_215.jpg
+Training/notumor/Tr-no_1010.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_244.jpg
+Training/notumor/Tr-no_1012.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_363.jpg
+Training/notumor/Tr-no_1017.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_83.jpg
+Training/notumor/Tr-no_1022.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_174.jpg
+Training/notumor/Tr-no_1027.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_351.jpg
+Training/notumor/Tr-no_1029.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_276.jpg
+Training/notumor/Tr-no_1032.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_220.jpg
+Training/notumor/Tr-no_1034.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_348.jpg
+Training/notumor/Tr-no_1035.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_128.jpg
+Training/notumor/Tr-no_1039.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_163.jpg
+Training/notumor/Tr-no_104.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_389.jpg
+Training/notumor/Tr-no_1045.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_284.jpg
+Training/notumor/Tr-no_1049.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_138.jpg
+Training/notumor/Tr-no_105.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1000.jpg
+Training/notumor/Tr-no_1050.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_180.jpg
+Training/notumor/Tr-no_1051.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_163.jpg
+Training/notumor/Tr-no_1052.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_211.jpg
+Training/notumor/Tr-no_1053.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_158.jpg
+Training/notumor/Tr-no_1060.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_351.jpg
+Training/notumor/Tr-no_1061.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_324.jpg
+Training/notumor/Tr-no_1063.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1343.jpg
+Training/notumor/Tr-no_1064.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_302.jpg
+Training/notumor/Tr-no_1068.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1023.jpg
+Training/notumor/Tr-no_1071.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_113.jpg
+Training/notumor/Tr-no_1076.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_296.jpg
+Training/notumor/Tr-no_1078.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_139.jpg
+Training/notumor/Tr-no_108.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_394.jpg
+Training/notumor/Tr-no_1081.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_201.jpg
+Training/notumor/Tr-no_1082.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_324.jpg
+Training/notumor/Tr-no_1083.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_1084.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_336.jpg
+Training/notumor/Tr-no_1086.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_163.jpg
+Training/notumor/Tr-no_1087.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_205.jpg
+Training/notumor/Tr-no_109.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_1091.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_163.jpg
+Training/notumor/Tr-no_1096.jpg,no_tumor,exact copy of Testing/notumor/Te-no_77.jpg
+Training/notumor/Tr-no_11.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_1102.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_351.jpg
+Training/notumor/Tr-no_1103.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_114.jpg
+Training/notumor/Tr-no_1108.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_145.jpg
+Training/notumor/Tr-no_1116.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_240.jpg
+Training/notumor/Tr-no_1117.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_82.jpg
+Training/notumor/Tr-no_1124.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_113.jpg
+Training/notumor/Tr-no_1126.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_14.jpg
+Training/notumor/Tr-no_1128.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_229.jpg
+Training/notumor/Tr-no_1130.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_667.jpg
+Training/notumor/Tr-no_1133.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_277.jpg
+Training/notumor/Tr-no_1134.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1061.jpg
+Training/notumor/Tr-no_1136.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_342.jpg
+Training/notumor/Tr-no_1138.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_113.jpg
+Training/notumor/Tr-no_1142.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_8.jpg
+Training/notumor/Tr-no_1144.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_223.jpg
+Training/notumor/Tr-no_1145.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1044.jpg
+Training/notumor/Tr-no_1150.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_145.jpg
+Training/notumor/Tr-no_1153.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_144.jpg
+Training/notumor/Tr-no_1157.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_257.jpg
+Training/notumor/Tr-no_1158.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1051.jpg
+Training/notumor/Tr-no_1163.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_392.jpg
+Training/notumor/Tr-no_1165.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_47.jpg
+Training/notumor/Tr-no_1167.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_142.jpg
+Training/notumor/Tr-no_1170.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_1178.jpg,no_tumor,exact copy of Training/notumor/Tr-no_112.jpg
+Training/notumor/Tr-no_1183.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_1185.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_291.jpg
+Training/notumor/Tr-no_1188.jpg,no_tumor,exact copy of Training/notumor/Tr-no_115.jpg
+Training/notumor/Tr-no_1192.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1122.jpg
+Training/notumor/Tr-no_1195.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_131.jpg
+Training/notumor/Tr-no_1196.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_378.jpg
+Training/notumor/Tr-no_1200.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1015.jpg
+Training/notumor/Tr-no_1203.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_134.jpg
+Training/notumor/Tr-no_1204.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_148.jpg
+Training/notumor/Tr-no_1207.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1058.jpg
+Training/notumor/Tr-no_1209.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1006.jpg
+Training/notumor/Tr-no_121.jpg,no_tumor,exact copy of Training/notumor/Tr-no_116.jpg
+Training/notumor/Tr-no_1214.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1132.jpg
+Training/notumor/Tr-no_1217.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1044.jpg
+Training/notumor/Tr-no_1220.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_1222.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_391.jpg
+Training/notumor/Tr-no_1224.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1118.jpg
+Training/notumor/Tr-no_1228.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1176.jpg
+Training/notumor/Tr-no_1229.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_123.jpg
+Training/notumor/Tr-no_1230.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Training/notumor/Tr-no_1231.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1074.jpg
+Training/notumor/Tr-no_1232.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_131.jpg
+Training/notumor/Tr-no_1233.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_348.jpg
+Training/notumor/Tr-no_1234.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1145.jpg
+Training/notumor/Tr-no_1235.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1154.jpg
+Training/notumor/Tr-no_1236.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_208.jpg
+Training/notumor/Tr-no_1237.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1095.jpg
+Training/notumor/Tr-no_1244.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_1247.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1023.jpg
+Training/notumor/Tr-no_1250.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_330.jpg
+Training/notumor/Tr-no_1251.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1047.jpg
+Training/notumor/Tr-no_1252.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_1253.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1194.jpg
+Training/notumor/Tr-no_1255.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1135.jpg
+Training/notumor/Tr-no_1256.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_46.jpg
+Training/notumor/Tr-no_1257.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_1259.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_36.jpg
+Training/notumor/Tr-no_1263.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1155.jpg
+Training/notumor/Tr-no_1265.jpg,no_tumor,exact copy of Training/notumor/Tr-no_112.jpg
+Training/notumor/Tr-no_1268.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_237.jpg
+Training/notumor/Tr-no_1272.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_277.jpg
+Training/notumor/Tr-no_1276.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_102.jpg
+Training/notumor/Tr-no_1277.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_8.jpg
+Training/notumor/Tr-no_1280.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_269.jpg
+Training/notumor/Tr-no_1281.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_332.jpg
+Training/notumor/Tr-no_129.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1079.jpg
+Training/notumor/Tr-no_1290.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1100.jpg
+Training/notumor/Tr-no_1294.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_282.jpg
+Training/notumor/Tr-no_1296.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_298.jpg
+Training/notumor/Tr-no_1299.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_44.jpg
+Training/notumor/Tr-no_130.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_56.jpg
+Training/notumor/Tr-no_1300.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_118.jpg
+Training/notumor/Tr-no_1301.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_321.jpg
+Training/notumor/Tr-no_1302.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_86.jpg
+Training/notumor/Tr-no_1303.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_118.jpg
+Training/notumor/Tr-no_1304.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_1306.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_332.jpg
+Training/notumor/Tr-no_1310.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_667.jpg
+Training/notumor/Tr-no_1313.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_157.jpg
+Training/notumor/Tr-no_1315.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_125.jpg
+Training/notumor/Tr-no_1316.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_295.jpg
+Training/notumor/Tr-no_1319.jpg,no_tumor,exact copy of Testing/notumor/Te-no_92.jpg
+Training/notumor/Tr-no_1320.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1179.jpg
+Training/notumor/Tr-no_1323.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1262.jpg
+Training/notumor/Tr-no_1325.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_375.jpg
+Training/notumor/Tr-no_1326.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1262.jpg
+Training/notumor/Tr-no_133.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1245.jpg
+Training/notumor/Tr-no_1330.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_31.jpg
+Training/notumor/Tr-no_1336.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1169.jpg
+Training/notumor/Tr-no_1337.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_156.jpg
+Training/notumor/Tr-no_1338.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_1339.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1015.jpg
+Training/notumor/Tr-no_1347.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1346.jpg
+Training/notumor/Tr-no_1349.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1118.jpg
+Training/notumor/Tr-no_1350.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_288.jpg
+Training/notumor/Tr-no_1353.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1269.jpg
+Training/notumor/Tr-no_1355.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_1356.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_185.jpg
+Training/notumor/Tr-no_1360.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1154.jpg
+Training/notumor/Tr-no_1361.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_292.jpg
+Training/notumor/Tr-no_1368.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_69.jpg
+Training/notumor/Tr-no_137.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_187.jpg
+Training/notumor/Tr-no_1370.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1202.jpg
+Training/notumor/Tr-no_1372.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_99.jpg
+Training/notumor/Tr-no_1375.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_1376.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1015.jpg
+Training/notumor/Tr-no_1379.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1343.jpg
+Training/notumor/Tr-no_1380.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1109.jpg
+Training/notumor/Tr-no_1381.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_248.jpg
+Training/notumor/Tr-no_1382.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1164.jpg
+Training/notumor/Tr-no_1383.jpg,no_tumor,exact copy of Training/notumor/Tr-no_138.jpg
+Training/notumor/Tr-no_1385.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1039.jpg
+Training/notumor/Tr-no_1388.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_215.jpg
+Training/notumor/Tr-no_1389.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_299.jpg
+Training/notumor/Tr-no_1392.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1244.jpg
+Training/notumor/Tr-no_1396.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_176.jpg
+Training/notumor/Tr-no_1399.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_199.jpg
+Training/notumor/Tr-no_1400.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1077.jpg
+Training/notumor/Tr-no_141.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1125.jpg
+Training/notumor/Tr-no_142.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_118.jpg
+Training/notumor/Tr-no_143.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_139.jpg
+Training/notumor/Tr-no_145.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_131.jpg
+Training/notumor/Tr-no_146.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_219.jpg
+Training/notumor/Tr-no_147.jpg,no_tumor,exact copy of Testing/notumor/Te-no_167.jpg
+Training/notumor/Tr-no_151.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_1.jpg
+Training/notumor/Tr-no_152.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_113.jpg
+Training/notumor/Tr-no_154.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1203.jpg
+Training/notumor/Tr-no_156.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1289.jpg
+Training/notumor/Tr-no_162.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1358.jpg
+Training/notumor/Tr-no_165.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1336.jpg
+Training/notumor/Tr-no_168.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1394.jpg
+Training/notumor/Tr-no_17.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1395.jpg
+Training/notumor/Tr-no_175.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_139.jpg
+Training/notumor/Tr-no_176.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1023.jpg
+Training/notumor/Tr-no_177.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_111.jpg
+Training/notumor/Tr-no_18.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1283.jpg
+Training/notumor/Tr-no_182.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Training/notumor/Tr-no_187.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_339.jpg
+Training/notumor/Tr-no_188.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_238.jpg
+Training/notumor/Tr-no_189.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1283.jpg
+Training/notumor/Tr-no_19.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_194.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_8.jpg
+Training/notumor/Tr-no_195.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1088.jpg
+Training/notumor/Tr-no_199.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_163.jpg
+Training/notumor/Tr-no_2.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_358.jpg
+Training/notumor/Tr-no_202.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_214.jpg
+Training/notumor/Tr-no_203.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_351.jpg
+Training/notumor/Tr-no_205.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_108.jpg
+Training/notumor/Tr-no_206.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_363.jpg
+Training/notumor/Tr-no_207.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_116.jpg
+Training/notumor/Tr-no_21.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_211.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_128.jpg
+Training/notumor/Tr-no_213.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_171.jpg
+Training/notumor/Tr-no_216.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1176.jpg
+Training/notumor/Tr-no_217.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1083.jpg
+Training/notumor/Tr-no_219.jpg,no_tumor,exact copy of Training/notumor/Tr-no_194.jpg
+Training/notumor/Tr-no_220.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_314.jpg
+Training/notumor/Tr-no_223.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_224.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_227.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_233.jpg
+Training/notumor/Tr-no_23.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_4.jpg
+Training/notumor/Tr-no_230.jpg,no_tumor,exact copy of Training/notumor/Tr-no_168.jpg
+Training/notumor/Tr-no_232.jpg,no_tumor,exact copy of Training/notumor/Tr-no_224.jpg
+Training/notumor/Tr-no_235.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1334.jpg
+Training/notumor/Tr-no_24.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_85.jpg
+Training/notumor/Tr-no_241.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_271.jpg
+Training/notumor/Tr-no_245.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1099.jpg
+Training/notumor/Tr-no_246.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_41.jpg
+Training/notumor/Tr-no_247.jpg,no_tumor,exact copy of Testing/notumor/Te-no_150.jpg
+Training/notumor/Tr-no_249.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_251.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_254.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_158.jpg
+Training/notumor/Tr-no_255.jpg,no_tumor,exact copy of Training/notumor/Tr-no_134.jpg
+Training/notumor/Tr-no_260.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1055.jpg
+Training/notumor/Tr-no_262.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1018.jpg
+Training/notumor/Tr-no_263.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_22.jpg
+Training/notumor/Tr-no_264.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_269.jpg
+Training/notumor/Tr-no_267.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_271.jpg
+Training/notumor/Tr-no_27.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_97.jpg
+Training/notumor/Tr-no_270.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_125.jpg
+Training/notumor/Tr-no_272.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_180.jpg
+Training/notumor/Tr-no_273.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1333.jpg
+Training/notumor/Tr-no_275.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1295.jpg
+Training/notumor/Tr-no_276.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_176.jpg
+Training/notumor/Tr-no_281.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1290.jpg
+Training/notumor/Tr-no_283.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1193.jpg
+Training/notumor/Tr-no_288.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1023.jpg
+Training/notumor/Tr-no_29.jpg,no_tumor,exact copy of Training/notumor/Tr-no_224.jpg
+Training/notumor/Tr-no_290.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_204.jpg
+Training/notumor/Tr-no_293.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_259.jpg
+Training/notumor/Tr-no_296.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1055.jpg
+Training/notumor/Tr-no_301.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_134.jpg
+Training/notumor/Tr-no_303.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1212.jpg
+Training/notumor/Tr-no_306.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_236.jpg
+Training/notumor/Tr-no_308.jpg,no_tumor,exact copy of Training/notumor/Tr-no_112.jpg
+Training/notumor/Tr-no_309.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_15.jpg
+Training/notumor/Tr-no_311.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_302.jpg
+Training/notumor/Tr-no_314.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_166.jpg
+Training/notumor/Tr-no_317.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1095.jpg
+Training/notumor/Tr-no_318.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_172.jpg
+Training/notumor/Tr-no_319.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_238.jpg
+Training/notumor/Tr-no_32.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_201.jpg
+Training/notumor/Tr-no_320.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_128.jpg
+Training/notumor/Tr-no_321.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1023.jpg
+Training/notumor/Tr-no_327.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1160.jpg
+Training/notumor/Tr-no_329.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1293.jpg
+Training/notumor/Tr-no_330.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1051.jpg
+Training/notumor/Tr-no_331.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_392.jpg
+Training/notumor/Tr-no_334.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_335.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_363.jpg
+Training/notumor/Tr-no_339.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_351.jpg
+Training/notumor/Tr-no_340.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_324.jpg
+Training/notumor/Tr-no_341.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1302.jpg
+Training/notumor/Tr-no_343.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1168.jpg
+Training/notumor/Tr-no_347.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_134.jpg
+Training/notumor/Tr-no_35.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_118.jpg
+Training/notumor/Tr-no_357.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_18.jpg
+Training/notumor/Tr-no_360.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_376.jpg
+Training/notumor/Tr-no_362.jpg,no_tumor,exact copy of Testing/notumor/Te-no_365.jpg
+Training/notumor/Tr-no_364.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_325.jpg
+Training/notumor/Tr-no_367.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_287.jpg
+Training/notumor/Tr-no_368.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_2.jpg
+Training/notumor/Tr-no_371.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_374.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1293.jpg
+Training/notumor/Tr-no_375.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1044.jpg
+Training/notumor/Tr-no_377.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_10.jpg
+Training/notumor/Tr-no_379.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_231.jpg
+Training/notumor/Tr-no_380.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1267.jpg
+Training/notumor/Tr-no_382.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_208.jpg
+Training/notumor/Tr-no_384.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_103.jpg
+Training/notumor/Tr-no_385.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_8.jpg
+Training/notumor/Tr-no_386.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_134.jpg
+Training/notumor/Tr-no_387.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1267.jpg
+Training/notumor/Tr-no_388.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_214.jpg
+Training/notumor/Tr-no_390.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_186.jpg
+Training/notumor/Tr-no_391.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_94.jpg
+Training/notumor/Tr-no_400.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1023.jpg
+Training/notumor/Tr-no_401.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_254.jpg
+Training/notumor/Tr-no_402.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1371.jpg
+Training/notumor/Tr-no_403.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_184.jpg
+Training/notumor/Tr-no_405.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1166.jpg
+Training/notumor/Tr-no_409.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_119.jpg
+Training/notumor/Tr-no_41.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_223.jpg
+Training/notumor/Tr-no_410.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1208.jpg
+Training/notumor/Tr-no_411.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1326.jpg
+Training/notumor/Tr-no_412.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1070.jpg
+Training/notumor/Tr-no_415.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_171.jpg
+Training/notumor/Tr-no_42.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1100.jpg
+Training/notumor/Tr-no_420.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1187.jpg
+Training/notumor/Tr-no_424.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_44.jpg
+Training/notumor/Tr-no_425.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Training/notumor/Tr-no_429.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_212.jpg
+Training/notumor/Tr-no_43.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1162.jpg
+Training/notumor/Tr-no_430.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1145.jpg
+Training/notumor/Tr-no_435.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_158.jpg
+Training/notumor/Tr-no_439.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1218.jpg
+Training/notumor/Tr-no_44.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1190.jpg
+Training/notumor/Tr-no_442.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_872.jpg
+Training/notumor/Tr-no_444.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_286.jpg
+Training/notumor/Tr-no_447.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_448.jpg,no_tumor,exact copy of Training/notumor/Tr-no_280.jpg
+Training/notumor/Tr-no_450.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_389.jpg
+Training/notumor/Tr-no_453.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1055.jpg
+Training/notumor/Tr-no_454.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1046.jpg
+Training/notumor/Tr-no_458.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_108.jpg
+Training/notumor/Tr-no_46.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_351.jpg
+Training/notumor/Tr-no_460.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_364.jpg
+Training/notumor/Tr-no_463.jpg,no_tumor,exact copy of Training/notumor/Tr-no_356.jpg
+Training/notumor/Tr-no_464.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_134.jpg
+Training/notumor/Tr-no_465.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1099.jpg
+Training/notumor/Tr-no_466.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1189.jpg
+Training/notumor/Tr-no_467.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_312.jpg
+Training/notumor/Tr-no_469.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_85.jpg
+Training/notumor/Tr-no_470.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_85.jpg
+Training/notumor/Tr-no_472.jpg,no_tumor,exact copy of Training/notumor/Tr-no_250.jpg
+Training/notumor/Tr-no_474.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_423.jpg
+Training/notumor/Tr-no_475.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1316.jpg
+Training/notumor/Tr-no_48.jpg,no_tumor,exact copy of Training/notumor/Tr-no_14.jpg
+Training/notumor/Tr-no_480.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_342.jpg
+Training/notumor/Tr-no_488.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1371.jpg
+Training/notumor/Tr-no_490.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1291.jpg
+Training/notumor/Tr-no_491.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_17.jpg
+Training/notumor/Tr-no_492.jpg,no_tumor,exact copy of Training/notumor/Tr-no_433.jpg
+Training/notumor/Tr-no_494.jpg,no_tumor,exact copy of Training/notumor/Tr-no_112.jpg
+Training/notumor/Tr-no_495.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_152.jpg
+Training/notumor/Tr-no_499.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_5.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_50.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1364.jpg
+Training/notumor/Tr-no_500.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_182.jpg
+Training/notumor/Tr-no_503.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1021.jpg
+Training/notumor/Tr-no_504.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_12.jpg
+Training/notumor/Tr-no_508.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_339.jpg
+Training/notumor/Tr-no_510.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_220.jpg
+Training/notumor/Tr-no_512.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_266.jpg
+Training/notumor/Tr-no_514.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_516.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1398.jpg
+Training/notumor/Tr-no_521.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_139.jpg
+Training/notumor/Tr-no_526.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1198.jpg
+Training/notumor/Tr-no_528.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1246.jpg
+Training/notumor/Tr-no_53.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_44.jpg
+Training/notumor/Tr-no_534.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1378.jpg
+Training/notumor/Tr-no_536.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1023.jpg
+Training/notumor/Tr-no_538.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_163.jpg
+Training/notumor/Tr-no_540.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_205.jpg
+Training/notumor/Tr-no_543.jpg,no_tumor,exact copy of Training/notumor/Tr-no_539.jpg
+Training/notumor/Tr-no_544.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_385.jpg
+Training/notumor/Tr-no_545.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_135.jpg
+Training/notumor/Tr-no_547.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_511.jpg
+Training/notumor/Tr-no_55.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1074.jpg
+Training/notumor/Tr-no_550.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1281.jpg
+Training/notumor/Tr-no_552.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1023.jpg
+Training/notumor/Tr-no_554.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_263.jpg
+Training/notumor/Tr-no_556.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_188.jpg
+Training/notumor/Tr-no_558.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Training/notumor/Tr-no_559.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_56.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1023.jpg
+Training/notumor/Tr-no_561.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_197.jpg
+Training/notumor/Tr-no_563.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_356.jpg
+Training/notumor/Tr-no_564.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1126.jpg
+Training/notumor/Tr-no_565.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1390.jpg
+Training/notumor/Tr-no_569.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1105.jpg
+Training/notumor/Tr-no_571.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_385.jpg
+Training/notumor/Tr-no_572.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1168.jpg
+Training/notumor/Tr-no_573.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_36.jpg
+Training/notumor/Tr-no_575.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1162.jpg
+Training/notumor/Tr-no_578.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1074.jpg
+Training/notumor/Tr-no_581.jpg,no_tumor,exact copy of Training/notumor/Tr-no_40.jpg
+Training/notumor/Tr-no_582.jpg,no_tumor,exact copy of Training/notumor/Tr-no_421.jpg
+Training/notumor/Tr-no_583.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1202.jpg
+Training/notumor/Tr-no_585.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_586.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_358.jpg
+Training/notumor/Tr-no_588.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1055.jpg
+Training/notumor/Tr-no_590.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_285.jpg
+Training/notumor/Tr-no_591.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1305.jpg
+Training/notumor/Tr-no_594.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1169.jpg
+Training/notumor/Tr-no_595.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_392.jpg
+Training/notumor/Tr-no_596.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_353.jpg
+Training/notumor/Tr-no_597.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_392.jpg
+Training/notumor/Tr-no_599.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_333.jpg
+Training/notumor/Tr-no_60.jpg,no_tumor,exact copy of Training/notumor/Tr-no_293.jpg
+Training/notumor/Tr-no_600.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1039.jpg
+Training/notumor/Tr-no_604.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_82.jpg
+Training/notumor/Tr-no_606.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1261.jpg
+Training/notumor/Tr-no_61.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1346.jpg
+Training/notumor/Tr-no_611.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_271.jpg
+Training/notumor/Tr-no_612.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1023.jpg
+Training/notumor/Tr-no_613.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_378.jpg
+Training/notumor/Tr-no_617.jpg,no_tumor,exact copy of Training/notumor/Tr-no_524.jpg
+Training/notumor/Tr-no_618.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_273.jpg
+Training/notumor/Tr-no_62.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1079.jpg
+Training/notumor/Tr-no_620.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_621.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_210.jpg
+Training/notumor/Tr-no_623.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1198.jpg
+Training/notumor/Tr-no_625.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1390.jpg
+Training/notumor/Tr-no_626.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_74.jpg
+Training/notumor/Tr-no_627.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_441.jpg
+Training/notumor/Tr-no_628.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_63.jpg,no_tumor,exact copy of Training/notumor/Tr-no_423.jpg
+Training/notumor/Tr-no_631.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_257.jpg
+Training/notumor/Tr-no_632.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_22.jpg
+Training/notumor/Tr-no_633.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_277.jpg
+Training/notumor/Tr-no_634.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_178.jpg
+Training/notumor/Tr-no_635.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_95.jpg
+Training/notumor/Tr-no_636.jpg,no_tumor,exact copy of Training/notumor/Tr-no_388.jpg
+Training/notumor/Tr-no_637.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_339.jpg
+Training/notumor/Tr-no_639.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1205.jpg
+Training/notumor/Tr-no_64.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_34.jpg
+Training/notumor/Tr-no_640.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1132.jpg
+Training/notumor/Tr-no_641.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_310.jpg
+Training/notumor/Tr-no_642.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1393.jpg
+Training/notumor/Tr-no_643.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_234.jpg
+Training/notumor/Tr-no_647.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1137.jpg
+Training/notumor/Tr-no_65.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_592.jpg
+Training/notumor/Tr-no_651.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_652.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_8.jpg
+Training/notumor/Tr-no_657.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1023.jpg
+Training/notumor/Tr-no_66.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_118.jpg
+Training/notumor/Tr-no_660.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1397.jpg
+Training/notumor/Tr-no_663.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_108.jpg
+Training/notumor/Tr-no_664.jpg,no_tumor,exact copy of Training/notumor/Tr-no_493.jpg
+Training/notumor/Tr-no_665.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_74.jpg
+Training/notumor/Tr-no_666.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_314.jpg
+Training/notumor/Tr-no_668.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_511.jpg
+Training/notumor/Tr-no_671.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_381.jpg
+Training/notumor/Tr-no_673.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_330.jpg
+Training/notumor/Tr-no_675.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_163.jpg
+Training/notumor/Tr-no_676.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_394.jpg
+Training/notumor/Tr-no_677.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1180.jpg
+Training/notumor/Tr-no_678.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_393.jpg
+Training/notumor/Tr-no_68.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_107.jpg
+Training/notumor/Tr-no_680.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_178.jpg
+Training/notumor/Tr-no_682.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1269.jpg
+Training/notumor/Tr-no_683.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_86.jpg
+Training/notumor/Tr-no_687.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_117.jpg
+Training/notumor/Tr-no_69.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1095.jpg
+Training/notumor/Tr-no_690.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_338.jpg
+Training/notumor/Tr-no_692.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1085.jpg
+Training/notumor/Tr-no_693.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_694.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_14.jpg
+Training/notumor/Tr-no_699.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1309.jpg
+Training/notumor/Tr-no_70.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_107.jpg
+Training/notumor/Tr-no_701.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_295.jpg
+Training/notumor/Tr-no_704.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_336.jpg
+Training/notumor/Tr-no_707.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1226.jpg
+Training/notumor/Tr-no_708.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1162.jpg
+Training/notumor/Tr-no_709.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_271.jpg
+Training/notumor/Tr-no_713.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_84.jpg
+Training/notumor/Tr-no_714.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_135.jpg
+Training/notumor/Tr-no_715.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_163.jpg
+Training/notumor/Tr-no_716.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_717.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_82.jpg
+Training/notumor/Tr-no_718.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1190.jpg
+Training/notumor/Tr-no_72.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_290.jpg
+Training/notumor/Tr-no_720.jpg,no_tumor,exact copy of Training/notumor/Tr-no_447.jpg
+Training/notumor/Tr-no_721.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_145.jpg
+Training/notumor/Tr-no_723.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_135.jpg
+Training/notumor/Tr-no_724.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_542.jpg
+Training/notumor/Tr-no_725.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1203.jpg
+Training/notumor/Tr-no_727.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_312.jpg
+Training/notumor/Tr-no_728.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1043.jpg
+Training/notumor/Tr-no_73.jpg,no_tumor,exact copy of Training/notumor/Tr-no_56.jpg
+Training/notumor/Tr-no_730.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_220.jpg
+Training/notumor/Tr-no_734.jpg,no_tumor,exact copy of Training/notumor/Tr-no_499.jpg
+Training/notumor/Tr-no_735.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_736.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1239.jpg
+Training/notumor/Tr-no_738.jpg,no_tumor,exact copy of Training/notumor/Tr-no_168.jpg
+Training/notumor/Tr-no_74.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_740.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Training/notumor/Tr-no_741.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1184.jpg
+Training/notumor/Tr-no_742.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_302.jpg
+Training/notumor/Tr-no_743.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_333.jpg
+Training/notumor/Tr-no_747.jpg,no_tumor,exact copy of Training/notumor/Tr-no_3.jpg
+Training/notumor/Tr-no_749.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1140.jpg
+Training/notumor/Tr-no_751.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_145.jpg
+Training/notumor/Tr-no_752.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_286.jpg
+Training/notumor/Tr-no_753.jpg,no_tumor,exact copy of Training/notumor/Tr-no_540.jpg
+Training/notumor/Tr-no_755.jpg,no_tumor,exact copy of Training/notumor/Tr-no_435.jpg
+Training/notumor/Tr-no_759.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_170.jpg
+Training/notumor/Tr-no_760.jpg,no_tumor,exact copy of Testing/notumor/Te-no_315.jpg
+Training/notumor/Tr-no_761.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_236.jpg
+Training/notumor/Tr-no_762.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_302.jpg
+Training/notumor/Tr-no_764.jpg,no_tumor,exact copy of Training/notumor/Tr-no_577.jpg
+Training/notumor/Tr-no_765.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_587.jpg
+Training/notumor/Tr-no_767.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1085.jpg
+Training/notumor/Tr-no_771.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Training/notumor/Tr-no_772.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_85.jpg
+Training/notumor/Tr-no_773.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_118.jpg
+Training/notumor/Tr-no_774.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1100.jpg
+Training/notumor/Tr-no_778.jpg,no_tumor,exact copy of Training/notumor/Tr-no_473.jpg
+Training/notumor/Tr-no_779.jpg,no_tumor,exact copy of Training/notumor/Tr-no_349.jpg
+Training/notumor/Tr-no_780.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_296.jpg
+Training/notumor/Tr-no_781.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1244.jpg
+Training/notumor/Tr-no_786.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_519.jpg
+Training/notumor/Tr-no_787.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_363.jpg
+Training/notumor/Tr-no_789.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1018.jpg
+Training/notumor/Tr-no_790.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_282.jpg
+Training/notumor/Tr-no_793.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_219.jpg
+Training/notumor/Tr-no_795.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1227.jpg
+Training/notumor/Tr-no_797.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_180.jpg
+Training/notumor/Tr-no_798.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_770.jpg
+Training/notumor/Tr-no_799.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1364.jpg
+Training/notumor/Tr-no_8.jpg,no_tumor,exact copy of Training/notumor/Tr-no_315.jpg
+Training/notumor/Tr-no_800.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_221.jpg
+Training/notumor/Tr-no_804.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_231.jpg
+Training/notumor/Tr-no_808.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_43.jpg
+Training/notumor/Tr-no_809.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_553.jpg
+Training/notumor/Tr-no_81.jpg,no_tumor,exact copy of Training/notumor/Tr-no_721.jpg
+Training/notumor/Tr-no_810.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1379.jpg
+Training/notumor/Tr-no_811.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_114.jpg
+Training/notumor/Tr-no_817.jpg,no_tumor,exact copy of Training/notumor/Tr-no_649.jpg
+Training/notumor/Tr-no_818.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1212.jpg
+Training/notumor/Tr-no_819.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1016.jpg
+Training/notumor/Tr-no_82.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1062.jpg
+Training/notumor/Tr-no_820.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_461.jpg
+Training/notumor/Tr-no_821.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_86.jpg
+Training/notumor/Tr-no_823.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_104.jpg
+Training/notumor/Tr-no_824.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_372.jpg
+Training/notumor/Tr-no_825.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1330.jpg
+Training/notumor/Tr-no_827.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_703.jpg
+Training/notumor/Tr-no_829.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_310.jpg
+Training/notumor/Tr-no_830.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_51.jpg
+Training/notumor/Tr-no_831.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1288.jpg
+Training/notumor/Tr-no_832.jpg,no_tumor,exact copy of Testing/notumor/Te-no_121.jpg
+Training/notumor/Tr-no_835.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_164.jpg
+Training/notumor/Tr-no_837.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_214.jpg
+Training/notumor/Tr-no_839.jpg,no_tumor,exact copy of Training/notumor/Tr-no_447.jpg
+Training/notumor/Tr-no_840.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1374.jpg
+Training/notumor/Tr-no_841.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_843.jpg,no_tumor,exact copy of Training/notumor/Tr-no_750.jpg
+Training/notumor/Tr-no_845.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_325.jpg
+Training/notumor/Tr-no_846.jpg,no_tumor,exact copy of Training/notumor/Tr-no_292.jpg
+Training/notumor/Tr-no_847.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_243.jpg
+Training/notumor/Tr-no_848.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_362.jpg
+Training/notumor/Tr-no_851.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_321.jpg
+Training/notumor/Tr-no_852.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1282.jpg
+Training/notumor/Tr-no_853.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1358.jpg
+Training/notumor/Tr-no_854.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1154.jpg
+Training/notumor/Tr-no_855.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_324.jpg
+Training/notumor/Tr-no_856.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1152.jpg
+Training/notumor/Tr-no_858.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1015.jpg
+Training/notumor/Tr-no_861.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1099.jpg
+Training/notumor/Tr-no_862.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_988.jpg
+Training/notumor/Tr-no_863.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1288.jpg
+Training/notumor/Tr-no_864.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1063.jpg
+Training/notumor/Tr-no_865.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_116.jpg
+Training/notumor/Tr-no_866.jpg,no_tumor,exact copy of Training/notumor/Tr-no_455.jpg
+Training/notumor/Tr-no_867.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_295.jpg
+Training/notumor/Tr-no_868.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_103.jpg
+Training/notumor/Tr-no_870.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_231.jpg
+Training/notumor/Tr-no_873.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_37.jpg
+Training/notumor/Tr-no_876.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1364.jpg
+Training/notumor/Tr-no_877.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_441.jpg
+Training/notumor/Tr-no_878.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_14.jpg
+Training/notumor/Tr-no_882.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1095.jpg
+Training/notumor/Tr-no_885.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_259.jpg
+Training/notumor/Tr-no_888.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_111.jpg
+Training/notumor/Tr-no_889.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1346.jpg
+Training/notumor/Tr-no_890.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_314.jpg
+Training/notumor/Tr-no_892.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_131.jpg
+Training/notumor/Tr-no_893.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1175.jpg
+Training/notumor/Tr-no_896.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_27.jpg
+Training/notumor/Tr-no_898.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_97.jpg
+Training/notumor/Tr-no_9.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_132.jpg
+Training/notumor/Tr-no_901.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_648.jpg
+Training/notumor/Tr-no_902.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1122.jpg
+Training/notumor/Tr-no_903.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_136.jpg
+Training/notumor/Tr-no_906.jpg,no_tumor,exact copy of Training/notumor/Tr-no_58.jpg
+Training/notumor/Tr-no_910.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_47.jpg
+Training/notumor/Tr-no_911.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1274.jpg
+Training/notumor/Tr-no_914.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_178.jpg
+Training/notumor/Tr-no_916.jpg,no_tumor,exact copy of Training/notumor/Tr-no_304.jpg
+Training/notumor/Tr-no_917.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1152.jpg
+Training/notumor/Tr-no_918.jpg,no_tumor,exact copy of Training/notumor/Tr-no_880.jpg
+Training/notumor/Tr-no_919.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_31.jpg
+Training/notumor/Tr-no_92.jpg,no_tumor,exact copy of Training/notumor/Tr-no_518.jpg
+Training/notumor/Tr-no_920.jpg,no_tumor,exact copy of Training/notumor/Tr-no_486.jpg
+Training/notumor/Tr-no_924.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1041.jpg
+Training/notumor/Tr-no_925.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1283.jpg
+Training/notumor/Tr-no_926.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1369.jpg
+Training/notumor/Tr-no_927.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_502.jpg
+Training/notumor/Tr-no_928.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_55.jpg
+Training/notumor/Tr-no_93.jpg,no_tumor,exact copy of Training/notumor/Tr-no_638.jpg
+Training/notumor/Tr-no_930.jpg,no_tumor,exact copy of Training/notumor/Tr-no_698.jpg
+Training/notumor/Tr-no_931.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1140.jpg
+Training/notumor/Tr-no_935.jpg,no_tumor,exact copy of Training/notumor/Tr-no_315.jpg
+Training/notumor/Tr-no_937.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_381.jpg
+Training/notumor/Tr-no_939.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_109.jpg
+Training/notumor/Tr-no_943.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_335.jpg
+Training/notumor/Tr-no_944.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_756.jpg
+Training/notumor/Tr-no_946.jpg,no_tumor,exact copy of Training/notumor/Tr-no_813.jpg
+Training/notumor/Tr-no_947.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_176.jpg
+Training/notumor/Tr-no_948.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_114.jpg
+Training/notumor/Tr-no_950.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_238.jpg
+Training/notumor/Tr-no_953.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_54.jpg
+Training/notumor/Tr-no_955.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_322.jpg
+Training/notumor/Tr-no_958.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_221.jpg
+Training/notumor/Tr-no_96.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_205.jpg
+Training/notumor/Tr-no_960.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1260.jpg
+Training/notumor/Tr-no_962.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1100.jpg
+Training/notumor/Tr-no_963.jpg,no_tumor,exact copy of Training/notumor/Tr-no_43.jpg
+Training/notumor/Tr-no_967.jpg,no_tumor,exact copy of Training/notumor/Tr-no_766.jpg
+Training/notumor/Tr-no_968.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_293.jpg
+Training/notumor/Tr-no_969.jpg,no_tumor,exact copy of Training/notumor/Tr-no_933.jpg
+Training/notumor/Tr-no_97.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_358.jpg
+Training/notumor/Tr-no_970.jpg,no_tumor,exact copy of Testing/notumor/Te-no_159.jpg
+Training/notumor/Tr-no_971.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_154.jpg
+Training/notumor/Tr-no_973.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_849.jpg
+Training/notumor/Tr-no_974.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_301.jpg
+Training/notumor/Tr-no_976.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1184.jpg
+Training/notumor/Tr-no_98.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1085.jpg
+Training/notumor/Tr-no_981.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_174.jpg
+Training/notumor/Tr-no_982.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_542.jpg
+Training/notumor/Tr-no_984.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_295.jpg
+Training/notumor/Tr-no_985.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1015.jpg
+Training/notumor/Tr-no_986.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_127.jpg
+Training/notumor/Tr-no_987.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_78.jpg
+Training/notumor/Tr-no_989.jpg,no_tumor,exact copy of Training/notumor/Tr-no_588.jpg
+Training/notumor/Tr-no_99.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_241.jpg
+Training/notumor/Tr-no_990.jpg,no_tumor,exact copy of Training/notumor/Tr-no_1240.jpg
+Training/notumor/Tr-no_991.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_17.jpg
+Training/notumor/Tr-no_992.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_568.jpg
+Training/notumor/Tr-no_993.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_1125.jpg
+Training/notumor/Tr-no_994.jpg,no_tumor,near copy (<=3 bits) of Testing/notumor/Te-no_336.jpg
+Training/notumor/Tr-no_995.jpg,no_tumor,exact copy of Training/notumor/Tr-no_673.jpg
+Training/notumor/Tr-no_996.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_513.jpg
+Training/notumor/Tr-no_997.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_140.jpg
+Training/notumor/Tr-no_999.jpg,no_tumor,near copy (<=3 bits) of Training/notumor/Tr-no_646.jpg
+Training/pituitary/Tr-pi_1071.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1023.jpg
+Training/pituitary/Tr-pi_1155.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1098.jpg
+Training/pituitary/Tr-pi_1187.jpg,pituitary,near copy (<=3 bits) of Training/pituitary/Tr-pi_1122.jpg
+Training/pituitary/Tr-pi_1196.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1122.jpg
+Training/pituitary/Tr-pi_1207.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1023.jpg
+Training/pituitary/Tr-pi_1211.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1154.jpg
+Training/pituitary/Tr-pi_1320.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1133.jpg
+Training/pituitary/Tr-pi_1339.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1154.jpg
+Training/pituitary/Tr-pi_1352.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1209.jpg
+Training/pituitary/Tr-pi_1380.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1098.jpg
+Training/pituitary/Tr-pi_160.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1154.jpg
+Training/pituitary/Tr-pi_195.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1399.jpg
+Training/pituitary/Tr-pi_261.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1309.jpg
+Training/pituitary/Tr-pi_306.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_17.jpg
+Training/pituitary/Tr-pi_320.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_311.jpg
+Training/pituitary/Tr-pi_384.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1187.jpg
+Training/pituitary/Tr-pi_397.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_286.jpg
+Training/pituitary/Tr-pi_405.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_206.jpg
+Training/pituitary/Tr-pi_430.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_221.jpg
+Training/pituitary/Tr-pi_461.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1252.jpg
+Training/pituitary/Tr-pi_476.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_396.jpg
+Training/pituitary/Tr-pi_504.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_163.jpg
+Training/pituitary/Tr-pi_515.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_410.jpg
+Training/pituitary/Tr-pi_528.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1252.jpg
+Training/pituitary/Tr-pi_564.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_132.jpg
+Training/pituitary/Tr-pi_634.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_206.jpg
+Training/pituitary/Tr-pi_668.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1181.jpg
+Training/pituitary/Tr-pi_698.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_246.jpg
+Training/pituitary/Tr-pi_75.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_464.jpg
+Training/pituitary/Tr-pi_759.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_356.jpg
+Training/pituitary/Tr-pi_763.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_120.jpg
+Training/pituitary/Tr-pi_77.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_356.jpg
+Training/pituitary/Tr-pi_812.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_193.jpg
+Training/pituitary/Tr-pi_857.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_542.jpg
+Training/pituitary/Tr-pi_863.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1187.jpg
+Training/pituitary/Tr-pi_878.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_805.jpg
+Training/pituitary/Tr-pi_883.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_221.jpg
+Training/pituitary/Tr-pi_928.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_206.jpg
+Training/pituitary/Tr-pi_943.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1122.jpg
+Training/pituitary/Tr-pi_960.jpg,pituitary,near copy (<=3 bits) of Training/pituitary/Tr-pi_541.jpg
+Training/pituitary/Tr-pi_962.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_285.jpg
+Training/pituitary/Tr-pi_969.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_246.jpg
+Training/pituitary/Tr-pi_984.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1323.jpg
+Training/pituitary/Tr-pi_991.jpg,pituitary,exact copy of Training/pituitary/Tr-pi_1023.jpg

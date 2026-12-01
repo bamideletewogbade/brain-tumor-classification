@@ -19,6 +19,8 @@ Usage
 from __future__ import annotations
 
 import argparse
+import fnmatch
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -75,12 +77,16 @@ def scan_images(raw_root: Path, hash_size: int) -> tuple[pd.DataFrame, np.ndarra
         try:
             with Image.open(path) as img:
                 img.load()
+                gray = img.convert("L")
                 rows.append({
                     "path": path.relative_to(raw_root).as_posix(),
                     "label": label,
                     "width": img.width,
                     "height": img.height,
                     "mode": img.mode,
+                    # Same decoded pixels = same image, even if the file bytes
+                    # differ (re-saved JPEG with different metadata).
+                    "pixel_md5": hashlib.md5(gray.tobytes() + f"{img.size}".encode()).hexdigest(),
                 })
                 hashes.append(dhash_bits(img, hash_size))
         except (UnidentifiedImageError, OSError):
@@ -178,6 +184,69 @@ def intensity_stats(df: pd.DataFrame, raw_root: Path, image_size: int, max_image
     return float(mean), float(std)
 
 
+def read_exclusions(path: Path | None) -> dict[str, str]:
+    """Exclusion file: one relative image path or glob pattern per line
+    (e.g. `*/meningioma/*-aug-*`), with '# reason' after it.
+
+    Lines starting with '#' are comments. Every exclusion needs a written
+    reason so the decision can be reviewed later.
+    """
+    if path is None:
+        return {}
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        rel, _, reason = line.partition("#")
+        out[rel.strip()] = reason.strip() or "excluded (no reason given)"
+    return out
+
+
+def clean(df: pd.DataFrame, bits: np.ndarray, exclusions: dict[str, str], dedupe_exact: bool, dedupe_near: int = 0):
+    """Drop excluded images, pixel-identical copies and (optionally) near-exact
+    copies within `dedupe_near` bits (resized / re-encoded versions) before grouping.
+
+    Copies would land in the same split anyway (distance 0), so this is not
+    about leakage. It's about weighting: a test image present three times
+    counts three times in every metric, and a duplicated training image is
+    seen three times as often.
+    """
+    reasons = pd.Series("", index=df.index)
+    for pattern, why in exclusions.items():
+        hit = df["path"].map(lambda p: fnmatch.fnmatchcase(p, pattern)) & (reasons == "")
+        if not hit.any() and not (df["path"] == pattern).any():
+            raise SystemExit(f"Exclusion '{pattern}' matches no image: typo, or a different dataset version?")
+        reasons[hit] = f"excluded: {why}"
+    excluded = reasons != ""
+
+    if dedupe_exact:
+        # Keep the first copy in path order (deterministic), drop the rest.
+        # Only among images that survived the exclusion list, so an excluded
+        # first copy can't take its duplicates down with it.
+        remaining = df[~excluded]
+        kept = remaining.drop_duplicates("pixel_md5").set_index("pixel_md5")["path"]
+        is_copy = pd.Series(False, index=df.index)
+        is_copy[remaining.index] = remaining.duplicated("pixel_md5", keep="first")
+        reasons[is_copy] = "exact copy of " + df.loc[is_copy, "pixel_md5"].map(kept)
+
+    if dedupe_near > 0:
+        # Same picture at another size or JPEG quality. Keep the largest
+        # version (most detail), ties broken by path.
+        alive = np.flatnonzero((reasons == "").to_numpy())
+        grp, _ = near_duplicate_groups(bits[alive], dedupe_near)
+        sub = df.iloc[alive].assign(_g=grp, _px=df["width"].iloc[alive] * df["height"].iloc[alive])
+        sub = sub.sort_values(["_g", "_px", "path"], ascending=[True, False, True])
+        keeper = sub.groupby("_g")["path"].transform("first")
+        near_copy = sub["path"] != keeper
+        reasons[sub.index[near_copy]] = f"near copy (<={dedupe_near} bits) of " + keeper[near_copy]
+
+    drop = reasons != ""
+    removed = df.loc[drop, ["path", "label"]].assign(reason=reasons[drop])
+    keep = ~drop.to_numpy()
+    return df[keep].reset_index(drop=True), bits[keep], removed
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raw-root", type=Path, required=True, help="Folder holding the class subfolders (any depth)")
@@ -191,9 +260,16 @@ def main() -> None:
     ap.add_argument("--val-frac", type=float, default=0.15)
     ap.add_argument("--image-size", type=int, default=224)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--exclude", type=Path, help="File of image paths to drop, each with a '# reason'")
+    ap.add_argument("--dedupe-exact", action=argparse.BooleanOptionalAction, default=True,
+                    help="Keep one copy of pixel-identical images (default on)")
+    ap.add_argument("--dedupe-near", type=int, default=3,
+                    help="Also keep one copy of images within this many bits (resized/re-encoded copies); 0 disables")
     args = ap.parse_args()
 
     df, bits, corrupted = scan_images(args.raw_root, args.hash_size)
+    n_scanned = len(df)
+    df, bits, removed = clean(df, bits, read_exclusions(args.exclude), args.dedupe_exact, args.dedupe_near)
     df["group"], df["nn_distance"] = near_duplicate_groups(bits, args.threshold)
     df["split"] = assign_splits(df, args.test_frac, args.val_frac, args.seed)
     df["label_idx"] = df["label"].map(CLASSES.index)
@@ -211,11 +287,21 @@ def main() -> None:
 
     args.out.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.out / "splits.csv", index=False)
+    removed.to_csv(args.out / "removed.csv", index=False)
     stats = {
         "classes": CLASSES,
         "mean": mean,
         "std": std,
         "image_size_for_stats": args.image_size,
+        "n_scanned": n_scanned,
+        "n_removed": int(len(removed)),
+        "removed_by_reason": {
+            "exact_copy": int(removed["reason"].str.startswith("exact copy").sum()),
+            "near_copy": int(removed["reason"].str.startswith("near copy").sum()),
+            "excluded": int(removed["reason"].str.startswith("excluded").sum()),
+        },
+        "dedupe_near_bits": args.dedupe_near,
+        "removed_by_class": dict(Counter(removed["label"])),
         "n_images": int(len(df)),
         "n_corrupted": len(corrupted),
         "corrupted": corrupted,
@@ -233,7 +319,10 @@ def main() -> None:
     }
     (args.out / "stats.json").write_text(json.dumps(stats, indent=2))
 
-    print(f"{len(df)} images, {len(corrupted)} corrupted (skipped)")
+    print(f"{n_scanned} images scanned, {len(corrupted)} corrupted (skipped), {len(removed)} removed "
+          f"({stats['removed_by_reason']['exact_copy']} exact copies, {stats['removed_by_reason']['near_copy']} near copies, "
+          f"{stats['removed_by_reason']['excluded']} excluded) "
+          f"-> {len(df)} kept")
     print(nn_distance_report(df["nn_distance"].to_numpy(), args.threshold, args.hash_size ** 2))
     print(f"{stats['n_duplicate_groups']} duplicate groups covering {stats['images_in_duplicate_groups']} images; "
           f"largest group {stats['largest_group']}")
@@ -243,7 +332,7 @@ def main() -> None:
         print("WARNING: a group holds >1% of the data; the threshold may be chaining unrelated images")
     print(pd.crosstab(df["label"], df["split"]).reindex(CLASSES))
     print(f"train intensity mean={mean:.4f} std={std:.4f}")
-    print(f"wrote {args.out / 'splits.csv'} and {args.out / 'stats.json'}")
+    print(f"wrote splits.csv, removed.csv and stats.json to {args.out}")
 
 
 if __name__ == "__main__":

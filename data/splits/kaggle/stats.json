@@ -1,0 +1,61 @@
+{
+  "classes": [
+    "glioma",
+    "meningioma",
+    "pituitary",
+    "no_tumor"
+  ],
+  "mean": 0.17861930252569794,
+  "std": 0.19493300211133952,
+  "image_size_for_stats": 224,
+  "n_scanned": 7200,
+  "n_removed": 1130,
+  "removed_by_reason": {
+    "exact_copy": 314,
+    "near_copy": 611,
+    "excluded": 205
+  },
+  "dedupe_near_bits": 3,
+  "removed_by_class": {
+    "glioma": 24,
+    "meningioma": 318,
+    "no_tumor": 744,
+    "pituitary": 44
+  },
+  "n_images": 6070,
+  "n_corrupted": 0,
+  "corrupted": [],
+  "hash_size": 16,
+  "threshold": 32,
+  "n_groups": 4207,
+  "n_duplicate_groups": 822,
+  "images_in_duplicate_groups": 2685,
+  "largest_group": 20,
+  "nn_distance_percentiles": {
+    "1": 4.0,
+    "5": 7.0,
+    "25": 26.0,
+    "50": 35.0
+  },
+  "mixed_label_groups": 6,
+  "counts": {
+    "train": {
+      "glioma": 1269,
+      "meningioma": 1058,
+      "no_tumor": 754,
+      "pituitary": 1254
+    },
+    "val": {
+      "glioma": 253,
+      "meningioma": 212,
+      "no_tumor": 151,
+      "pituitary": 251
+    },
+    "test": {
+      "glioma": 254,
+      "meningioma": 212,
+      "no_tumor": 151,
+      "pituitary": 251
+    }
+  }
+}

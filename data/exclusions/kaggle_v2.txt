@@ -1,0 +1,21 @@
+# Images dropped from the Kaggle "Brain Tumor MRI Dataset" (Masoud Nickparvar, v2)
+# before splitting. Format: relative path or glob pattern  # reason
+# Evidence: reports/kaggle_v2_audit/ (scripts/audit_duplicates.py).
+# Pixel-identical copies are removed separately by splits.py --dedupe-exact.
+
+# --- Augmented images (203: 100 Training, 103 Testing, all meningioma) ---
+# Named *-aug-* by the dataset author. They are rotated / flipped / shifted /
+# zoomed versions of other meningioma scans, not independent scans: 71 match an
+# original within 32 bits once the flip or rotation is undone, 25 of them being
+# Testing copies of Training images. The rest are mostly rotated by odd angles,
+# which the hash cannot undo. Augmentation belongs in our training pipeline,
+# never in a test set.
+*-aug-*  # augmented copy, not an independent scan
+
+# --- Label conflicts: same scan, different labels in different folders ---
+# At least one label is wrong; we cannot tell which without a radiologist, so
+# the minority-label copy goes.
+Testing/glioma/Te-gl_160.jpg  # label conflict: same scan as Te-me_159, Tr-me_1122 (meningioma)
+Testing/glioma/Te-gl_68.jpg  # label conflict: same scan as Te-me_50/61/96, Tr-me_458/468/714 (meningioma)
+# Te-aug-me_35 (meningioma) is the same coronal slice as Tr-pi_1309 and
+# Tr-pi_261 (pituitary); it is already covered by the *-aug-* rule above.

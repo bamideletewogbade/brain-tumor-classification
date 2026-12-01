@@ -4,6 +4,7 @@ __pycache__/
 data/raw/*
 data/processed/*
 data/synthetic/
+data/splits/synthetic/
 !data/**/.gitkeep
 checkpoints/
 experiments/

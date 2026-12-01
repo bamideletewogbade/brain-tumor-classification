@@ -9,7 +9,8 @@ from scratch, then transfer learning, Grad-CAM, segmentation, and an API.
 
 | File | What it does |
 |---|---|
-| `src/data/splits.py` | Scans the images, fingerprints each one, groups near-duplicates, writes leakage-aware train/val/test splits and train-only normalisation stats |
+| `scripts/audit_duplicates.py` | Audits a dataset as distributed: exact and near duplicates, cross-folder leakage, label conflicts, with contact sheets |
+| `src/data/splits.py` | Removes copies and listed exclusions, fingerprints each image, groups near-duplicates, writes leakage-aware train/val/test splits and train-only normalisation stats |
 | `src/data/dataset.py` | Dataset, augmentation, dataloaders, class weights |
 | `src/models/custom_cnn.py` | Experiment A: 4-block CNN, ~1.2M parameters (`python -m src.models.custom_cnn` prints the shape trace) |
 | `src/evaluation/metrics.py` | Precision, recall, specificity, F1 from a confusion matrix, plus tumour-vs-no-tumour sensitivity |
@@ -56,17 +57,51 @@ python -m src.training.vanilla_train --splits data/splits/synthetic --raw-root d
 python -m src.training.lit_train --splits data/splits/synthetic --raw-root data/synthetic --image-size 128 --epochs 3 --num-workers 0 --out experiments/smoke_lit
 ```
 
-## Real data
+## Real data: Kaggle "Brain Tumor MRI Dataset" v2
 
-1. Download the Kaggle "Brain Tumor MRI Dataset" (7,023 images) and/or BRISC
-   2025, and unzip into `data/raw/kaggle` / `data/raw/brisc`.
-2. `python -m src.data.splits --raw-root data/raw/kaggle --out data/splits/kaggle`
-   and read what it prints: the nearest-neighbour distance histogram (if the
-   gap between the duplicate hump and the rest isn't where `--threshold` sits,
-   rerun with a new threshold), duplicate groups, mixed-label groups (label
-   noise), and the per-class counts in each split.
-3. Train with `--splits data/splits/kaggle --raw-root data/raw/kaggle`. On a
-   laptop CPU this is slow; use Colab or Kaggle Notebooks with a GPU.
+Masoud Nickparvar, 7,200 images, CC BY 4.0. Unzip into `data/raw/kaggle`, then:
+
+```powershell
+python scripts/audit_duplicates.py --raw-root data/raw/kaggle --out reports/kaggle_v2_audit
+python -m src.data.splits --raw-root data/raw/kaggle --out data/splits/kaggle --threshold 32 --exclude data/exclusions/kaggle_v2.txt
+```
+
+The resulting `data/splits/kaggle/` is committed, so everyone trains and tests
+on exactly the same images.
+
+### What the audit found
+
+v2 claims duplicates were removed and Training/Testing overlap eliminated. Neither holds:
+
+| Finding | Count |
+|---|---|
+| Pixel-identical redundant copies | 322 |
+| ...of which sets sit in both Training and Testing | 111 sets |
+| Near-identical (resized / re-encoded, <=3 of 256 bits) groups spanning Training and Testing | 270 |
+| Augmented meningioma images (`*-aug-*`), 103 of them in Testing | 203 |
+| Same scan carrying two different labels | 3 |
+
+So scores on the official Testing folder are partly scores on training images.
+Full report with contact sheets: [`reports/kaggle_v2_audit/`](reports/kaggle_v2_audit/README.md).
+
+### What we removed (see `data/splits/kaggle/removed.csv`, one reason per image)
+
+- 314 pixel-identical copies and 611 near copies (<=3 bits), keeping the largest version
+- 203 augmented images and 2 label-conflict images (`data/exclusions/kaggle_v2.txt`, each with a reason)
+
+7,200 -> **6,070** images. No-tumour drops from 1,800 to 1,056: most of the
+removed copies were there. Train with `--class-weights`.
+
+### What we could not fix
+
+The grouping threshold (32 bits) keeps same-scan copies and most neighbouring
+slices together, but same-patient slices can sit up to ~42 bits apart while
+different patients start at ~40, so no threshold is perfect. Some same-patient
+leakage may remain. The figshare subset has patient IDs in its original release;
+matching back to it would close this gap. The honest test of generalisation is
+a different dataset (BRISC).
+
+Training on CPU is slow; use Colab or Kaggle Notebooks with a GPU for full runs.
 
 ## Next
 
