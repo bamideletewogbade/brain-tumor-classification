@@ -1,0 +1,16 @@
+# Install PyTorch first from https://pytorch.org/get-started/locally/ so you get
+# the right CPU or CUDA build, e.g. (CPU only):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.3
+torchvision>=0.18
+lightning>=2.3
+torchmetrics>=1.4
+numpy>=1.26
+pandas>=2.1
+pillow>=10.0
+scikit-learn>=1.4
+matplotlib>=3.8
+
+# Optional, added when we need them
+# wandb          # experiment tracking (lit_train.py --logger wandb)
+# hydra-core     # config management once we compare several architectures
