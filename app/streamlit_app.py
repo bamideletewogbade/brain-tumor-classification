@@ -77,9 +77,6 @@ with st.sidebar:
 
 # ---------------------------------------------------------------- main
 st.title("Brain tumour MRI classifier")
-st.error(card["disclaimer"] if card else
-         "Research and educational prototype. Not a medical device, not clinically validated, "
-         "and must not be used to diagnose, triage or treat anyone.", icon="⚠️")
 st.write("Upload a single grayscale MRI slice, or try a sample. The model predicts one of four classes "
          "and can show which regions drove its answer.")
 
