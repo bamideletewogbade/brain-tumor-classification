@@ -1,0 +1,26 @@
+{
+  "missed tumours": {
+    "n": 14,
+    "heat_outside_head_mean": 0.20896099195150392,
+    "background_area_mean": 0.2943325209548105,
+    "heat_to_area_ratio_median": 0.6521929712189737
+  },
+  "correct tumours, 512x512": {
+    "n": 667,
+    "heat_outside_head_mean": 0.17275303901791728,
+    "background_area_mean": 0.42502836791106996,
+    "heat_to_area_ratio_median": 0.36154088970824694
+  },
+  "correct tumours, other size": {
+    "n": 16,
+    "heat_outside_head_mean": 0.09341787395533174,
+    "background_area_mean": 0.26969193439094385,
+    "heat_to_area_ratio_median": 0.24278738644080888
+  },
+  "correct no tumour": {
+    "n": 150,
+    "heat_outside_head_mean": 0.24142650396563112,
+    "background_area_mean": 0.369811862244898,
+    "heat_to_area_ratio_median": 0.6191412855500211
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "stratified": {
+    "512x512": {
+      "tumours": 683,
+      "missed_as_no_tumour": 1,
+      "no_tumour": 4,
+      "no_tumour_called_tumour": 0
+    },
+    "other size": {
+      "tumours": 33,
+      "missed_as_no_tumour": 13,
+      "no_tumour": 147,
+      "no_tumour_called_tumour": 1
+    }
+  },
+  "intervention": {
+    "unchanged": {
+      "n": 667,
+      "to_no_tumour": 0,
+      "still_correct": 667,
+      "by_class_to_no_tumour": {
+        "glioma": 0,
+        "meningioma": 0,
+        "pituitary": 0
+      }
+    },
+    "JPEG q75 only (control)": {
+      "n": 667,
+      "to_no_tumour": 0,
+      "still_correct": 667,
+      "by_class_to_no_tumour": {
+        "glioma": 0,
+        "meningioma": 0,
+        "pituitary": 0
+      }
+    },
+    "downscale to 225 px only": {
+      "n": 667,
+      "to_no_tumour": 11,
+      "still_correct": 612,
+      "by_class_to_no_tumour": {
+        "glioma": 2,
+        "meningioma": 0,
+        "pituitary": 9
+      }
+    },
+    "downscale to 225 px + JPEG q75": {
+      "n": 667,
+      "to_no_tumour": 26,
+      "still_correct": 573,
+      "by_class_to_no_tumour": {
+        "glioma": 2,
+        "meningioma": 3,
+        "pituitary": 21
+      }
+    },
+    "downscale to 160 px + JPEG q60": {
+      "n": 667,
+      "to_no_tumour": 79,
+      "still_correct": 404,
+      "by_class_to_no_tumour": {
+        "glioma": 2,
+        "meningioma": 4,
+        "pituitary": 73
+      }
+    }
+  }
+}

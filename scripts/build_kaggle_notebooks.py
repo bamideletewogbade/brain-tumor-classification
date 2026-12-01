@@ -27,6 +27,8 @@ SOURCE_FILES = [
     "src/models/custom_cnn.py",
     "src/evaluation/metrics.py",
     "src/evaluation/evaluate.py",
+    "src/evaluation/shortcut_analysis.py",
+    "src/explainability/gradcam.py",
     "src/training/vanilla_train.py",
     "src/training/lit_module.py",
     "src/training/lit_train.py",
@@ -179,6 +181,21 @@ for ax in axes.flat[len(wrong):]:
 plt.tight_layout(); plt.show()
 """)
     nb.md("""
+## Is it detecting tumours, or the image source?
+
+In this dataset almost all no-tumour images come from one source (Br35H, small
+images) and almost all tumour images from another (figshare, 512x512). The first
+model learned that: see `reports/custom_cnn_v1/` in the repo. These two analyses
+measure it for whatever model you just trained.
+""")
+    nb.code("""
+!python -m src.evaluation.shortcut_analysis --checkpoint "{CKPT}" --splits {SPLITS} --raw-root "{RAW}" \\
+    --predictions {OUT}/eval_val/predictions.csv --image-size {IMAGE_SIZE} --out {OUT}/shortcut
+!python -m src.explainability.gradcam --checkpoint "{CKPT}" --splits {SPLITS} --raw-root "{RAW}" \\
+    --predictions {OUT}/eval_val/predictions.csv --image-size {IMAGE_SIZE} --out {OUT}/gradcam
+display(Show(filename=str(OUT / "gradcam" / "gradcam_gallery.png"), width=900))
+""")
+    nb.md("""
 ## Test set: run once, when you are done changing things
 
 Every look at the test set and every change made in response to it turns the
@@ -308,9 +325,9 @@ Then **Run All**. Training takes roughly 15–30 minutes. The test split is not 
 import os
 os.makedirs("/kaggle/working/btc", exist_ok=True)
 os.chdir("/kaggle/working/btc")
-for d in ("src/data", "src/models", "src/evaluation", "src/training", "data/splits/kaggle"):
+for d in ("src/data", "src/models", "src/evaluation", "src/training", "src/explainability", "data/splits/kaggle"):
     os.makedirs(d, exist_ok=True)
-for pkg in ("src", "src/data", "src/models", "src/evaluation", "src/training"):
+for pkg in ("src", "src/data", "src/models", "src/evaluation", "src/training", "src/explainability"):
     open(f"{pkg}/__init__.py", "a").close()
 print(os.getcwd())
 """)

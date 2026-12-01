@@ -17,6 +17,8 @@ from scratch, then transfer learning, Grad-CAM, segmentation, and an API.
 | `src/training/vanilla_train.py` | The training loop written by hand |
 | `src/training/lit_module.py`, `lit_train.py` | The same model and loop in PyTorch Lightning |
 | `src/evaluation/evaluate.py` | Scores any checkpoint (vanilla `.pt` or Lightning `.ckpt`) on one split: metrics, confusion matrix, per-image predictions |
+| `src/evaluation/shortcut_analysis.py` | Per-source metrics with confidence intervals, plus an intervention test: does changing only resolution/JPEG quality flip predictions? |
+| `src/explainability/gradcam.py` | Grad-CAM gallery and how much of the model's attention falls outside the head |
 | `notebooks/train_kaggle_gpu.ipynb` | Full training run on a free Kaggle GPU, with a dataset-version check, curves, validation evaluation and error gallery (clones the repo, so needs Kaggle internet) |
 | `notebooks/train_kaggle_gpu_offline.ipynb` | Same run with no internet: source files and splits embedded |
 | `scripts/build_kaggle_notebooks.py` | Generates both notebooks from `src/` and the committed splits. Rerun after changing either |
@@ -105,7 +107,17 @@ leakage may remain. The figshare subset has patient IDs in its original release;
 matching back to it would close this gap. The honest test of generalisation is
 a different dataset (BRISC).
 
-### Training on a GPU
+## Results so far
+
+| model | val accuracy | val macro-F1 | tumour sensitivity | report |
+|---|---|---|---|---|
+| Custom CNN v1 (from scratch) | 0.961 | 0.959 | 0.980 overall, but **~61% on non-512x512 tumour images** | [`reports/custom_cnn_v1/`](reports/custom_cnn_v1/README.md) |
+
+The v1 model partly learned the image *source* (no-tumour images are almost all
+Br35H) rather than the tumour: see the report for the three checks. Test split
+not yet used.
+
+## Training on a GPU
 
 Training on CPU is slow (~15 min per epoch at 224 px). Use a Kaggle notebook:
 on kaggle.com, **Create → New Notebook → File → Import Notebook → Link**, paste one of
