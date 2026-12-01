@@ -61,8 +61,10 @@ python -m src.training.lit_train --splits data/splits/synthetic --raw-root data/
 1. Download the Kaggle "Brain Tumor MRI Dataset" (7,023 images) and/or BRISC
    2025, and unzip into `data/raw/kaggle` / `data/raw/brisc`.
 2. `python -m src.data.splits --raw-root data/raw/kaggle --out data/splits/kaggle`
-   and read what it prints: duplicate groups, mixed-label groups (label noise),
-   and the per-class counts in each split.
+   and read what it prints: the nearest-neighbour distance histogram (if the
+   gap between the duplicate hump and the rest isn't where `--threshold` sits,
+   rerun with a new threshold), duplicate groups, mixed-label groups (label
+   noise), and the per-class counts in each split.
 3. Train with `--splits data/splits/kaggle --raw-root data/raw/kaggle`. On a
    laptop CPU this is slow; use Colab or Kaggle Notebooks with a GPU.
 

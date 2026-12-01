@@ -90,15 +90,20 @@ def scan_images(raw_root: Path, hash_size: int) -> tuple[pd.DataFrame, np.ndarra
     return pd.DataFrame(rows), np.stack(hashes), corrupted
 
 
-def near_duplicate_groups(bits: np.ndarray, threshold: int, chunk: int = 1024) -> np.ndarray:
+def near_duplicate_groups(bits: np.ndarray, threshold: int, chunk: int = 1024) -> tuple[np.ndarray, np.ndarray]:
     """Union-find over all pairs with Hamming distance <= threshold.
 
     Hamming distance via one matrix product: for 0/1 vectors a and b,
     |a xor b| = sum(a) + sum(b) - 2 * (a . b). That keeps 7,000 images
     (24M pairs) to a few seconds on a CPU.
+
+    Returns (group id per image, distance from each image to its nearest
+    other image). The second array is what tells you where to put the
+    threshold: see nn_distance_report().
     """
     n = len(bits)
     parent = np.arange(n)
+    nn_dist = np.full(n, np.inf)
 
     def find(i: int) -> int:
         while parent[i] != i:
@@ -111,13 +116,34 @@ def near_duplicate_groups(bits: np.ndarray, threshold: int, chunk: int = 1024) -
     for start in range(0, n, chunk):
         block = b[start:start + chunk]
         ham = ones[start:start + chunk, None] + ones[None, :] - 2.0 * (block @ b.T)
+        local = np.arange(len(block))
+        ham[local, local + start] = np.inf  # ignore each image's distance to itself
+        nn_dist[start:start + len(block)] = ham.min(axis=1)
         rows, cols = np.nonzero(ham <= threshold)
         for r, c in zip(rows + start, cols):
             if c > r:
                 ra, rb = find(r), find(c)
                 if ra != rb:
                     parent[rb] = ra
-    return np.array([find(i) for i in range(n)])
+    return np.array([find(i) for i in range(n)]), np.rint(nn_dist).astype(int)
+
+
+def nn_distance_report(nn_dist: np.ndarray, threshold: int, n_bits: int, bin_width: int = 4) -> str:
+    """Text histogram of nearest-neighbour distances.
+
+    Real duplicates pile up near 0; distinct images sit far away. A good
+    threshold falls in the empty gap between the two humps. If there is no
+    gap, no threshold is safe and the hash needs rethinking.
+    """
+    top = min(n_bits, int(nn_dist.max()) + bin_width)
+    edges = np.arange(0, top + bin_width, bin_width)
+    counts, _ = np.histogram(nn_dist, bins=edges)
+    scale = max(1, counts.max() // 40)
+    lines = [f"nearest-neighbour Hamming distance (of {n_bits} bits), '|' marks the threshold {threshold}:"]
+    for lo, hi, c in zip(edges[:-1], edges[1:], counts):
+        mark = " |" if lo <= threshold < hi else "  "
+        lines.append(f"  {lo:4d}-{hi - 1:<4d}{mark} {c:6d} {'#' * int(np.ceil(c / scale))}")
+    return "\n".join(lines)
 
 
 def assign_splits(df: pd.DataFrame, test_frac: float, val_frac: float, seed: int) -> pd.Series:
@@ -157,7 +183,10 @@ def main() -> None:
     ap.add_argument("--raw-root", type=Path, required=True, help="Folder holding the class subfolders (any depth)")
     ap.add_argument("--out", type=Path, required=True, help="Where to write splits.csv and stats.json")
     ap.add_argument("--hash-size", type=int, default=16)
-    ap.add_argument("--threshold", type=int, default=12, help="Max differing bits (of hash_size^2) to call two images duplicates")
+    # 20 of 256 bits: re-encoded, re-brightened copies differed by up to 16 bits
+    # in the synthetic test, distinct images by 42+. Check the printed histogram
+    # on every new dataset and move this into the gap it shows.
+    ap.add_argument("--threshold", type=int, default=20, help="Max differing bits (of hash_size^2) to call two images duplicates")
     ap.add_argument("--test-frac", type=float, default=0.15)
     ap.add_argument("--val-frac", type=float, default=0.15)
     ap.add_argument("--image-size", type=int, default=224)
@@ -165,7 +194,7 @@ def main() -> None:
     args = ap.parse_args()
 
     df, bits, corrupted = scan_images(args.raw_root, args.hash_size)
-    df["group"] = near_duplicate_groups(bits, args.threshold)
+    df["group"], df["nn_distance"] = near_duplicate_groups(bits, args.threshold)
     df["split"] = assign_splits(df, args.test_frac, args.val_frac, args.seed)
     df["label_idx"] = df["label"].map(CLASSES.index)
 
@@ -196,12 +225,16 @@ def main() -> None:
         "n_duplicate_groups": int(len(dup_groups)),
         "images_in_duplicate_groups": int(dup_groups.sum()),
         "largest_group": int(group_sizes.max()),
+        "nn_distance_percentiles": {
+            str(p): float(np.percentile(df["nn_distance"], p)) for p in (1, 5, 25, 50)
+        },
         "mixed_label_groups": int(len(mixed_label_groups)),
         "counts": {s: dict(Counter(df.loc[df["split"] == s, "label"])) for s in ("train", "val", "test")},
     }
     (args.out / "stats.json").write_text(json.dumps(stats, indent=2))
 
     print(f"{len(df)} images, {len(corrupted)} corrupted (skipped)")
+    print(nn_distance_report(df["nn_distance"].to_numpy(), args.threshold, args.hash_size ** 2))
     print(f"{stats['n_duplicate_groups']} duplicate groups covering {stats['images_in_duplicate_groups']} images; "
           f"largest group {stats['largest_group']}")
     if len(mixed_label_groups):
