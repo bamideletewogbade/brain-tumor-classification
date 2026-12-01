@@ -16,6 +16,8 @@ from scratch, then transfer learning, Grad-CAM, segmentation, and an API.
 | `src/evaluation/metrics.py` | Precision, recall, specificity, F1 from a confusion matrix, plus tumour-vs-no-tumour sensitivity |
 | `src/training/vanilla_train.py` | The training loop written by hand |
 | `src/training/lit_module.py`, `lit_train.py` | The same model and loop in PyTorch Lightning |
+| `src/evaluation/evaluate.py` | Scores any checkpoint (vanilla `.pt` or Lightning `.ckpt`) on one split: metrics, confusion matrix, per-image predictions |
+| `notebooks/train_kaggle_gpu.ipynb` | Full training run on a free Kaggle GPU, with a dataset-version check, curves, validation evaluation and error gallery |
 | `scripts/make_synthetic_data.py` | Fake images to test the pipeline end to end |
 
 Read `vanilla_train.py` and `lit_module.py` side by side: the docstring at the
@@ -101,7 +103,12 @@ leakage may remain. The figshare subset has patient IDs in its original release;
 matching back to it would close this gap. The honest test of generalisation is
 a different dataset (BRISC).
 
-Training on CPU is slow; use Colab or Kaggle Notebooks with a GPU for full runs.
+### Training on a GPU
+
+Training on CPU is slow (~15 min per epoch at 224 px). Use the Kaggle notebook:
+on kaggle.com, **Create → New Notebook → File → Import Notebook**, paste
+`https://github.com/bamideletewogbade/brain-tumor-classification/blob/main/notebooks/train_kaggle_gpu.ipynb`,
+then follow the three setup steps at its top (add the dataset, GPU on, internet on) and Run All.
 
 ## Next
 

@@ -34,7 +34,9 @@ class LitClassifier(L.LightningModule):
         self.save_hyperparameters(ignore=["class_weights"])  # goes into every checkpoint
         self.model = BrainTumorCNN(num_classes=num_classes, dropout=dropout)
         # A buffer moves to the GPU with the module but is not a trainable weight.
-        self.register_buffer("class_weights", class_weights)
+        # persistent=False keeps it out of checkpoints, so a checkpoint trained
+        # with class weights still loads into a module built without them.
+        self.register_buffer("class_weights", class_weights, persistent=False)
 
         metrics = MetricCollection({
             "acc": MulticlassAccuracy(num_classes, average="micro"),
