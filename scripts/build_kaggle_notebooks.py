@@ -87,18 +87,49 @@ print("dataset root:", RAW)
 """)
 
 
+def v1_reference() -> dict:
+    """v1's numbers from its committed report, so the notebook can compare against them."""
+    rep = ROOT / "reports" / "custom_cnn_v1"
+    m = json.loads((rep / "metrics.json").read_text())
+    s = json.loads((rep / "shortcut.json").read_text())
+    st, iv = s["stratified"], s["intervention"]
+    return {
+        "val acc": round(m["accuracy"], 4),
+        "val macro-F1": round(m["macro_f1"], 4),
+        "tumour sensitivity": round(m["tumour_detection_sensitivity"], 4),
+        "missed, 512x512": round(st["512x512"]["missed_as_no_tumour"] / st["512x512"]["tumours"], 4),
+        "missed, other size": round(st["other size"]["missed_as_no_tumour"] / st["other size"]["tumours"], 4),
+        "225px: answers changed": round(1 - iv["downscale to 225 px only"]["still_correct"] / iv["downscale to 225 px only"]["n"], 4),
+        "225px+JPEG: -> no tumour": round(iv["downscale to 225 px + JPEG q75"]["to_no_tumour"] / iv["downscale to 225 px + JPEG q75"]["n"], 4),
+    }
+
+
 def config(nb: Notebook):
-    nb.md("## Configure")
+    nb.md("""
+## Configure the experiments
+
+Two ways of removing the source shortcut found in v1 (`reports/custom_cnn_v1/`),
+trained with identical settings so the difference is attributable:
+
+- **v2a_crop**: crop every image to the head and pad to a square, so framing and
+  borders stop differing by source.
+- **v2b_crop_style**: v2a plus random downscale / blur / JPEG during training, so
+  sharpness and compression stop being usable cues.
+""")
     nb.code("""
 import os
+EXPERIMENTS = {
+    "v2a_crop": "--crop-head",
+    "v2b_crop_style": "--crop-head --style-aug",
+}
 EPOCHS = 40          # Lightning stops early (patience 10); the vanilla loop runs all epochs
 BATCH = 64
 LR = 1e-3
 IMAGE_SIZE = 224
 WORKERS = min(4, os.cpu_count())
 SPLITS = "data/splits/kaggle"
-OUT = Path("/kaggle/working/experiments/" + ("lit_cnn_224" if USE_LIGHTNING else "vanilla_cnn_224"))
-print("output:", OUT)
+OUT_ROOT = Path("/kaggle/working/experiments")
+print("experiments:", list(EXPERIMENTS), "| trainer:", "Lightning" if USE_LIGHTNING else "vanilla loop")
 """)
 
 
@@ -107,17 +138,21 @@ def train(nb: Notebook):
 ## Train
 
 Class weights are on: after cleaning, no-tumour has 1,056 images against 1,776 glioma.
-The best checkpoint is chosen on validation macro-F1.
+Each run keeps the checkpoint with the best validation macro-F1. Expect roughly
+20-30 minutes per experiment on a T4.
 """)
     nb.code("""
-if USE_LIGHTNING:
-    !python -m src.training.lit_train --splits {SPLITS} --raw-root "{RAW}" \\
-        --epochs {EPOCHS} --batch-size {BATCH} --lr {LR} --image-size {IMAGE_SIZE} \\
-        --num-workers {WORKERS} --class-weights --patience 10 --out {OUT}
-else:
-    !python -m src.training.vanilla_train --splits {SPLITS} --raw-root "{RAW}" \\
-        --epochs {EPOCHS} --batch-size {BATCH} --lr {LR} --image-size {IMAGE_SIZE} \\
-        --num-workers {WORKERS} --class-weights --out {OUT}
+for name, flags in EXPERIMENTS.items():
+    out = OUT_ROOT / name
+    print(f"\\n===== {name}: {flags} =====")
+    if USE_LIGHTNING:
+        !python -m src.training.lit_train --splits {SPLITS} --raw-root "{RAW}" \\
+            --epochs {EPOCHS} --batch-size {BATCH} --lr {LR} --image-size {IMAGE_SIZE} \\
+            --num-workers {WORKERS} --class-weights --patience 10 {flags} --out {out}
+    else:
+        !python -m src.training.vanilla_train --splits {SPLITS} --raw-root "{RAW}" \\
+            --epochs {EPOCHS} --batch-size {BATCH} --lr {LR} --image-size {IMAGE_SIZE} \\
+            --num-workers {WORKERS} --class-weights {flags} --out {out}
 """)
 
 
@@ -128,86 +163,95 @@ import json
 import matplotlib.pyplot as plt
 import pandas as pd
 
-if USE_LIGHTNING:
-    log = sorted(OUT.glob("logs/version_*/metrics.csv"))[-1]
-    m = pd.read_csv(log).groupby("epoch").mean(numeric_only=True)
-    m = m.rename(columns={"train/loss": "train_loss", "val/loss": "val_loss", "train/acc": "train_acc",
-                          "val/acc": "val_acc", "val/macro_f1": "val_macro_f1"})
-else:
-    m = pd.DataFrame(json.loads((OUT / "history.json").read_text())).set_index("epoch")
+def history(out):
+    if USE_LIGHTNING:
+        log = sorted(out.glob("logs/version_*/metrics.csv"))[-1]
+        m = pd.read_csv(log).groupby("epoch").mean(numeric_only=True)
+        return m.rename(columns={"train/loss": "train_loss", "val/loss": "val_loss", "train/acc": "train_acc",
+                                 "val/acc": "val_acc", "val/macro_f1": "val_macro_f1"})
+    return pd.DataFrame(json.loads((out / "history.json").read_text())).set_index("epoch")
 
-fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
-ax[0].plot(m.index, m["train_loss"], label="train")
-ax[0].plot(m.index, m["val_loss"], label="val")
-ax[0].set_title("loss"); ax[0].set_xlabel("epoch"); ax[0].legend()
-ax[1].plot(m.index, m["train_acc"], label="train acc")
-ax[1].plot(m.index, m["val_acc"], label="val acc")
-ax[1].plot(m.index, m["val_macro_f1"], label="val macro-F1")
-ax[1].set_title("accuracy / F1"); ax[1].set_xlabel("epoch"); ax[1].legend()
-plt.tight_layout(); plt.savefig(OUT / "curves.png", dpi=120); plt.show()
-best = m["val_macro_f1"].idxmax()
-print(f"best epoch {best}: val macro-F1 {m.loc[best, 'val_macro_f1']:.4f}, val acc {m.loc[best, 'val_acc']:.4f}")
+fig, ax = plt.subplots(1, 2, figsize=(12, 3.8))
+for name in EXPERIMENTS:
+    m = history(OUT_ROOT / name)
+    ax[0].plot(m.index, m["train_loss"], "--", label=f"{name} train")
+    ax[0].plot(m.index, m["val_loss"], label=f"{name} val")
+    ax[1].plot(m.index, m["val_macro_f1"], label=name)
+    best = m["val_macro_f1"].idxmax()
+    print(f"{name}: best epoch {best}, val macro-F1 {m.loc[best, 'val_macro_f1']:.4f}, val acc {m.loc[best, 'val_acc']:.4f}")
+ax[0].set_title("loss"); ax[0].legend(fontsize=7); ax[1].set_title("validation macro-F1"); ax[1].legend()
+for a in ax: a.set_xlabel("epoch")
+plt.tight_layout(); plt.savefig(OUT_ROOT / "curves.png", dpi=120); plt.show()
 """)
 
 
 def evaluate_and_rest(nb: Notebook):
-    nb.md("## Evaluate the best checkpoint on validation")
+    nb.md("""
+## Evaluate on validation and re-run the three shortcut checks
+
+For each experiment: validation metrics, per-source metrics plus the
+resolution/JPEG intervention (`shortcut_analysis.py`), and Grad-CAM.
+""")
     nb.code("""
 from IPython.display import Image as Show, display
 
-CKPT = sorted((OUT / "checkpoints").glob("best-*.ckpt"))[-1] if USE_LIGHTNING else OUT / "best.pt"
-print("checkpoint:", CKPT)
-!python -m src.evaluation.evaluate --checkpoint "{CKPT}" --splits {SPLITS} --raw-root "{RAW}" \\
-    --split val --image-size {IMAGE_SIZE} --num-workers {WORKERS} --out {OUT}/eval_val
-display(Show(filename=str(OUT / "eval_val" / "confusion_matrix.png"), width=420))
+def ckpt_of(out):
+    return sorted((out / "checkpoints").glob("best-*.ckpt"))[-1] if USE_LIGHTNING else out / "best.pt"
+
+for name in EXPERIMENTS:
+    out, ckpt = OUT_ROOT / name, ckpt_of(OUT_ROOT / name)
+    print(f"\\n===== {name} =====")
+    !python -m src.evaluation.evaluate --checkpoint "{ckpt}" --splits {SPLITS} --raw-root "{RAW}" \\
+        --split val --num-workers {WORKERS} --out {out}/eval_val
+    !python -m src.evaluation.shortcut_analysis --checkpoint "{ckpt}" --splits {SPLITS} --raw-root "{RAW}" \\
+        --predictions {out}/eval_val/predictions.csv --out {out}/shortcut > {out}/shortcut_log.txt
+    !python -m src.explainability.gradcam --checkpoint "{ckpt}" --splits {SPLITS} --raw-root "{RAW}" \\
+        --predictions {out}/eval_val/predictions.csv --out {out}/gradcam
 """)
     nb.md("""
-## Look at the mistakes
+## Comparison with v1
 
-The most confident wrong answers are the most informative: label noise,
-a confusing image, or the model latching onto the wrong thing (Grad-CAM, Milestone 4).
+Success means the *other size* miss rate and the 225 px sensitivity fall while
+validation accuracy holds up. v1's row comes from `reports/custom_cnn_v1/`.
 """)
-    nb.code("""
-from PIL import Image
+    nb.code(f"""
+V1 = json.loads({json.dumps(json.dumps(v1_reference()))})
 
-preds = pd.read_csv(OUT / "eval_val" / "predictions.csv")
-wrong = preds[preds["true"] != preds["pred"]].sort_values("confidence", ascending=False).head(12)
-fig, axes = plt.subplots(2, 6, figsize=(16, 6))
-for ax, (_, r) in zip(axes.flat, wrong.iterrows()):
-    ax.imshow(Image.open(RAW / r["path"]).convert("L"), cmap="gray")
-    ax.set_title(f"true {r['true']}\\npred {r['pred']} ({r['confidence']:.0%})", fontsize=9)
-    ax.set_xlabel(r["path"].split("/")[-1], fontsize=7); ax.set_xticks([]); ax.set_yticks([])
-for ax in axes.flat[len(wrong):]:
-    ax.axis("off")
-plt.tight_layout(); plt.show()
-""")
-    nb.md("""
-## Is it detecting tumours, or the image source?
+def row(name):
+    out = OUT_ROOT / name
+    m = json.loads((out / "eval_val" / "metrics.json").read_text())
+    s = json.loads((out / "shortcut" / "shortcut.json").read_text())
+    st, iv = s["stratified"], s["intervention"]
+    rate = lambda g: st[g]["missed_as_no_tumour"] / st[g]["tumours"]
+    a, b = iv["downscale to 225 px only"], iv["downscale to 225 px + JPEG q75"]
+    return {{"val acc": m["accuracy"], "val macro-F1": m["macro_f1"],
+            "tumour sensitivity": m["tumour_detection_sensitivity"],
+            "missed, 512x512": rate("512x512"), "missed, other size": rate("other size"),
+            "225px: answers changed": 1 - a["still_correct"] / a["n"],
+            "225px+JPEG: -> no tumour": b["to_no_tumour"] / b["n"]}}
 
-In this dataset almost all no-tumour images come from one source (Br35H, small
-images) and almost all tumour images from another (figshare, 512x512). The first
-model learned that: see `reports/custom_cnn_v1/` in the repo. These two analyses
-measure it for whatever model you just trained.
-""")
-    nb.code("""
-!python -m src.evaluation.shortcut_analysis --checkpoint "{CKPT}" --splits {SPLITS} --raw-root "{RAW}" \\
-    --predictions {OUT}/eval_val/predictions.csv --image-size {IMAGE_SIZE} --out {OUT}/shortcut
-!python -m src.explainability.gradcam --checkpoint "{CKPT}" --splits {SPLITS} --raw-root "{RAW}" \\
-    --predictions {OUT}/eval_val/predictions.csv --image-size {IMAGE_SIZE} --out {OUT}/gradcam
-display(Show(filename=str(OUT / "gradcam" / "gradcam_gallery.png"), width=900))
+table = pd.DataFrame({{"v1 (baseline)": V1, **{{name: row(name) for name in EXPERIMENTS}}}}).T
+table.to_csv(OUT_ROOT / "comparison.csv")
+display(table.style.format("{{:.1%}}"))
+for name in EXPERIMENTS:
+    print(name)
+    display(Show(filename=str(OUT_ROOT / name / "gradcam" / "gradcam_gallery.png"), width=900))
 """)
     nb.md("""
 ## Test set: run once, when you are done changing things
 
 Every look at the test set and every change made in response to it turns the
-test set into a second validation set. Flip this to `True` only for the final number.
+test set into a second validation set. Set `FINAL_MODEL` to one experiment and
+flip `RUN_TEST` only for the final number.
 """)
     nb.code("""
 RUN_TEST = False
+FINAL_MODEL = "v2b_crop_style"
 if RUN_TEST:
-    !python -m src.evaluation.evaluate --checkpoint "{CKPT}" --splits {SPLITS} --raw-root "{RAW}" \\
-        --split test --image-size {IMAGE_SIZE} --num-workers {WORKERS} --out {OUT}/eval_test
-    display(Show(filename=str(OUT / "eval_test" / "confusion_matrix.png"), width=420))
+    out = OUT_ROOT / FINAL_MODEL
+    !python -m src.evaluation.evaluate --checkpoint "{ckpt_of(out)}" --splits {SPLITS} --raw-root "{RAW}" \\
+        --split test --num-workers {WORKERS} --out {out}/eval_test
+    display(Show(filename=str(out / "eval_test" / "confusion_matrix.png"), width=420))
 else:
     print("test split untouched")
 """)
@@ -215,11 +259,11 @@ else:
 ## Save the results
 
 Download `results.zip` from the **Output** panel (or *Save Version* so the
-outputs persist). It holds the checkpoint, logs, curves, metrics and per-image predictions.
+outputs persist): checkpoints, logs, curves, metrics, shortcut checks and Grad-CAM for every experiment.
 """)
     nb.code("""
 import shutil
-shutil.make_archive("/kaggle/working/results", "zip", OUT)
+shutil.make_archive("/kaggle/working/results", "zip", OUT_ROOT)
 print("wrote /kaggle/working/results.zip")
 """)
 

@@ -184,9 +184,11 @@ def main() -> None:
     fig.savefig(args.out / "gradcam_gallery.png", dpi=110)
     (args.out / "gradcam_summary.json").write_text(json.dumps(summary, indent=2))
     print(f"{'population':32s} {'n':>4s}  {'heat outside head':>17s}  {'background area':>15s}  {'heat/area (median)':>18s}")
+    def fmt(x, spec):
+        return format(x, spec) if x is not None and not np.isnan(x) else "n/a".rjust(int(spec.split(".")[0]))
     for k, v in summary.items():
-        print(f"{k:32s} {v['n']:4d}  {v['heat_outside_head_mean']:17.3f}  {v['background_area_mean']:15.3f}  "
-              f"{v['heat_to_area_ratio_median']:18.2f}")
+        print(f"{k:32s} {v['n']:4d}  {fmt(v['heat_outside_head_mean'], '17.3f')}  "
+              f"{fmt(v['background_area_mean'], '15.3f')}  {fmt(v['heat_to_area_ratio_median'], '18.2f')}")
     print(f"wrote {args.out / 'gradcam_gallery.png'}")
 
 

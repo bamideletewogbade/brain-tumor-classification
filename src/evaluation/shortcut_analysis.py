@@ -96,6 +96,9 @@ def predict_images(model, images: list[Image.Image], transform, device, batch: i
 def intervention(model, preds, raw_root, transform, classes, device) -> tuple[list[str], dict]:
     nt = classes.index("no_tumor")
     base = preds[(preds["group"] == "512x512") & preds["true"].isin(TUMOURS) & (preds["true"] == preds["pred"])]
+    if base.empty:
+        return (["## 2. Intervention", "", "Skipped: the model classified no 512x512 tumour image correctly.", ""],
+                {})
     originals = []
     for p in base["path"]:
         with Image.open(raw_root / p) as im:
