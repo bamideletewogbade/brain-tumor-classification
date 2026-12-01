@@ -17,7 +17,9 @@ from scratch, then transfer learning, Grad-CAM, segmentation, and an API.
 | `src/training/vanilla_train.py` | The training loop written by hand |
 | `src/training/lit_module.py`, `lit_train.py` | The same model and loop in PyTorch Lightning |
 | `src/evaluation/evaluate.py` | Scores any checkpoint (vanilla `.pt` or Lightning `.ckpt`) on one split: metrics, confusion matrix, per-image predictions |
-| `notebooks/train_kaggle_gpu.ipynb` | Full training run on a free Kaggle GPU, with a dataset-version check, curves, validation evaluation and error gallery |
+| `notebooks/train_kaggle_gpu.ipynb` | Full training run on a free Kaggle GPU, with a dataset-version check, curves, validation evaluation and error gallery (clones the repo, so needs Kaggle internet) |
+| `notebooks/train_kaggle_gpu_offline.ipynb` | Same run with no internet: source files and splits embedded |
+| `scripts/build_kaggle_notebooks.py` | Generates both notebooks from `src/` and the committed splits. Rerun after changing either |
 | `scripts/make_synthetic_data.py` | Fake images to test the pipeline end to end |
 
 Read `vanilla_train.py` and `lit_module.py` side by side: the docstring at the
@@ -105,10 +107,15 @@ a different dataset (BRISC).
 
 ### Training on a GPU
 
-Training on CPU is slow (~15 min per epoch at 224 px). Use the Kaggle notebook:
-on kaggle.com, **Create → New Notebook → File → Import Notebook**, paste
-`https://github.com/bamideletewogbade/brain-tumor-classification/blob/main/notebooks/train_kaggle_gpu.ipynb`,
-then follow the three setup steps at its top (add the dataset, GPU on, internet on) and Run All.
+Training on CPU is slow (~15 min per epoch at 224 px). Use a Kaggle notebook:
+on kaggle.com, **Create → New Notebook → File → Import Notebook → Link**, paste one of
+
+- `https://raw.githubusercontent.com/bamideletewogbade/brain-tumor-classification/main/notebooks/train_kaggle_gpu.ipynb`
+  (needs internet in the notebook, which needs a phone-verified Kaggle account)
+- `https://raw.githubusercontent.com/bamideletewogbade/brain-tumor-classification/main/notebooks/train_kaggle_gpu_offline.ipynb`
+  (no internet needed)
+
+then follow the setup steps at its top (add the dataset, GPU on) and Run All.
 
 ## Next
 
